@@ -1,0 +1,2697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>California 2026 Voter Guide Dashboard — June 2 Primary</title>
+<style>
+  :root {
+    --bg: #f7f5ef;
+    --surface: #ffffff;
+    --ink: #1a1a1a;
+    --muted: #5b5b5b;
+    --line: #e2dfd4;
+    --accent: #b8252b;        /* CA flag red */
+    --gold: #f4b400;
+    --dem: #2353a5;
+    --rep: #b8252b;
+    --npp: #6b6b6b;
+    --green: #2e8b57;
+    --pf:    #7c4dff;
+    --lib:   #d4a017;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  header.hero {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2b2b2b 60%, #b8252b 200%);
+    color: #fff;
+    padding: 36px 28px 28px;
+    border-bottom: 6px solid var(--gold);
+  }
+  header.hero .wrap { max-width: 1180px; margin: 0 auto; }
+  header.hero h1 {
+    margin: 0 0 6px;
+    font-size: clamp(28px, 4vw, 44px);
+    letter-spacing: -0.5px;
+    font-weight: 800;
+  }
+  header.hero .sub {
+    color: #f3e7d6;
+    font-size: 16px;
+    margin: 0 0 18px;
+  }
+  .keyfacts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .keyfacts .fact {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .keyfacts .fact .label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #f4b400; }
+  .keyfacts .fact .value { font-size: 18px; font-weight: 600; margin-top: 4px; }
+
+  main { max-width: 1180px; margin: 0 auto; padding: 24px 20px 80px; }
+
+  nav.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 6px;
+    position: sticky;
+    top: 10px;
+    z-index: 20;
+    margin-bottom: 22px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  }
+  nav.tabs button {
+    flex: 1 1 auto;
+    background: transparent;
+    border: 0;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background .15s, color .15s;
+    min-width: 110px;
+  }
+  nav.tabs button:hover { background: #f0ebde; color: var(--ink); }
+  nav.tabs button.active {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  h2.section {
+    font-size: 22px;
+    margin: 4px 0 14px;
+    letter-spacing: -0.3px;
+  }
+  p.lede { color: var(--muted); margin-top: 0; }
+
+  /* Candidate grid */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform .12s, box-shadow .12s;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 4px 18px rgba(0,0,0,0.06); }
+  .card h3 { margin: 0; font-size: 18px; }
+  .card .meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
+  .pill {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: #fff;
+  }
+  .pill.dem { background: var(--dem); }
+  .pill.rep { background: var(--rep); }
+  .pill.npp { background: var(--npp); }
+  .pill.green { background: var(--green); }
+  .pill.pf { background: var(--pf); }
+  .pill.lib { background: var(--lib); }
+  .pill.gold { background: var(--gold); color: #1a1a1a; }
+  .pill.ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+
+  .poll-bar {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: var(--muted);
+  }
+  .poll-bar .track {
+    flex: 1; height: 8px; background: #efeadb; border-radius: 999px; overflow: hidden;
+  }
+  .poll-bar .fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--gold)); }
+
+  .summary { font-size: 14px; color: #2c2c2c; }
+
+  details.issues {
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+    margin-top: 4px;
+  }
+  details.issues summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--accent);
+    list-style: none;
+  }
+  details.issues summary::-webkit-details-marker { display: none; }
+  details.issues summary::after { content: " ▸"; transition: transform .2s; display: inline-block; }
+  details.issues[open] summary::after { content: " ▾"; }
+  details.issues ul { padding-left: 18px; margin: 10px 0 0; }
+  details.issues li { font-size: 13px; margin-bottom: 5px; }
+  details.issues li b { color: var(--ink); }
+
+  .card .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .card .links a {
+    font-size: 12px;
+    color: var(--dem);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--dem);
+  }
+  .card .links a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* Compare table */
+  .compare-wrap {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    position: relative;
+  }
+  .scroll-hint {
+    display: none;
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 8px;
+    padding: 6px 10px;
+    background: #fff8e1;
+    border-radius: 6px;
+    border-left: 3px solid var(--gold);
+  }
+  .scroll-hint::before { content: "← swipe → "; margin-right: 4px; }
+  table.compare {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 900px;
+    font-size: 13px;
+  }
+  table.compare th, table.compare td {
+    padding: 12px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+  table.compare th {
+    background: #faf6e9;
+    font-weight: 700;
+    color: #2b2b2b;
+    position: sticky; top: 0;
+  }
+  table.compare th:first-child, table.compare td:first-child {
+    position: sticky; left: 0; background: var(--surface); z-index: 2;
+    border-right: 1px solid var(--line);
+    min-width: 150px;
+    font-weight: 600;
+  }
+  table.compare th:first-child { background: #faf6e9; }
+  table.compare td .stance { font-weight: 600; }
+  .stance.for { color: #2e7d32; }
+  .stance.against { color: #c62828; }
+  .stance.mixed { color: #ef6c00; }
+  .stance.na { color: var(--muted); font-style: italic; }
+
+  /* Polling chart */
+  .poll-chart {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 18px;
+  }
+  .poll-row {
+    display: grid;
+    grid-template-columns: minmax(0, 200px) 1fr 60px;
+    gap: 10px;
+    align-items: center;
+    margin: 8px 0;
+    font-size: 14px;
+  }
+  .poll-row .name { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .poll-row .name small { color: var(--muted); font-weight: 400; margin-left: 4px; }
+  .poll-row .bar { height: 22px; background: #efeadb; border-radius: 6px; overflow: hidden; position: relative; }
+  .poll-row .bar > div {
+    height: 100%;
+    transition: width .8s ease-out;
+    border-radius: 6px;
+  }
+  .poll-row .pct { text-align: right; font-weight: 700; }
+
+  /* Other races */
+  .race-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+  .race-card h3 { margin: 0 0 4px; font-size: 16px; }
+  .race-card .who { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+  .race-card .candlist { display: flex; flex-wrap: wrap; gap: 6px; }
+  .race-card .candlist button {
+    background: #faf6e9;
+    border: 1px solid var(--line);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background .12s, border-color .12s, transform .08s;
+  }
+  .race-card .candlist button:hover {
+    background: #fff;
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+  .race-card .candlist button b { color: var(--ink); }
+  .race-card .candlist button .dot {
+    width: 7px; height: 7px; border-radius: 50%; display: inline-block;
+  }
+  .race-card .candlist button .dot.dem { background: var(--dem); }
+  .race-card .candlist button .dot.rep { background: var(--rep); }
+  .race-card .candlist button .dot.green { background: var(--green); }
+  .race-card .candlist button .dot.pf { background: var(--pf); }
+  .race-card .candlist button .dot.lib { background: var(--lib); }
+  .race-card .candlist button .dot.npp { background: var(--npp); }
+  .race-card .candlist button .dot.np { background: #777; }
+  .race-card .candlist span.more {
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 6px 4px;
+    font-style: italic;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0;
+    background: rgba(20, 20, 20, 0.55);
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    z-index: 50;
+    padding: 40px 16px;
+    overflow-y: auto;
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+  }
+  .modal-backdrop.active { display: flex; }
+  .modal {
+    background: var(--surface);
+    border-radius: 14px;
+    max-width: 640px;
+    width: 100%;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.25);
+    overflow: hidden;
+    animation: modalIn .18s ease-out;
+  }
+  @keyframes modalIn {
+    from { transform: translateY(10px); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+  }
+  .modal-header {
+    padding: 20px 24px 14px;
+    background: linear-gradient(180deg, #faf6e9 0%, #fff 100%);
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .modal-header h2 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    letter-spacing: -0.3px;
+  }
+  .modal-header .role {
+    color: var(--muted); font-size: 13px; margin-bottom: 8px;
+  }
+  .modal-header .meta { display: flex; flex-wrap: wrap; gap: 6px; }
+  .modal-close {
+    position: absolute;
+    top: 14px; right: 14px;
+    background: transparent;
+    border: 0;
+    font-size: 22px;
+    color: var(--muted);
+    cursor: pointer;
+    line-height: 1;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+  }
+  .modal-close:hover { background: var(--line); color: var(--ink); }
+  .modal-body { padding: 18px 24px 24px; }
+  .modal-body h3 {
+    font-size: 13px;
+    text-transform: uppercase;
+    color: var(--accent);
+    letter-spacing: .8px;
+    margin: 14px 0 4px;
+  }
+  .modal-body p { margin: 6px 0; font-size: 14px; }
+  .modal-body ul { padding-left: 20px; margin: 6px 0; font-size: 14px; }
+  .modal-body ul li { margin-bottom: 4px; }
+  .modal-body .web { font-size: 13px; margin-top: 14px; }
+  .modal-body .web a { color: var(--dem); text-decoration: none; border-bottom: 1px dotted; }
+  .modal-body .no-info {
+    background: #fbf8ee;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--muted);
+    border-left: 3px solid var(--gold);
+  }
+
+  /* Props */
+  .prop {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--gold);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+  }
+  .prop h3 { margin: 0 0 4px; font-size: 16px; }
+  .prop .what { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .prop p { margin: 6px 0; font-size: 14px; }
+  .prop .yes-no { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .prop .yes-no div {
+    background: #faf6e9; padding: 10px; border-radius: 8px; font-size: 13px;
+  }
+  .prop .yes-no .y { border-left: 3px solid #2e7d32; }
+  .prop .yes-no .n { border-left: 3px solid #c62828; }
+
+  /* Voting info */
+  .vote-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .vote-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .vote-card h4 { margin: 0 0 4px; font-size: 14px; color: var(--accent); text-transform: uppercase; letter-spacing: .5px; }
+  .vote-card p { margin: 4px 0; font-size: 14px; }
+  .vote-card a { color: var(--dem); }
+
+  /* Search/filter */
+  .filter-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; align-items: center;
+  }
+  .filter-bar input[type="text"] {
+    flex: 1 1 220px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 14px;
+    background: var(--surface);
+  }
+  .filter-bar .chip {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .filter-bar .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  .footer-note {
+    margin-top: 30px;
+    padding: 14px 16px;
+    background: #fbf8ee;
+    border: 1px dashed var(--line);
+    border-radius: 10px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .footer-note a { color: var(--dem); }
+
+  /* Sources & Bias section */
+  .sources {
+    margin-top: 30px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .sources h3 {
+    margin: 0 0 4px;
+    font-size: 17px;
+    letter-spacing: -0.2px;
+  }
+  .sources > p.intro {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0 0 14px;
+  }
+  .sources details {
+    border-top: 1px solid var(--line);
+    padding: 10px 0 4px;
+  }
+  .sources details:first-of-type { border-top: 0; padding-top: 4px; }
+  .sources details summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--ink);
+    list-style: none;
+    padding: 6px 0;
+  }
+  .sources details summary::-webkit-details-marker { display: none; }
+  .sources details summary::before {
+    content: "▸ ";
+    transition: transform .2s;
+    color: var(--accent);
+  }
+  .sources details[open] summary::before { content: "▾ "; }
+  .sources details > div { padding: 6px 0 10px; }
+  table.bias {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-top: 6px;
+  }
+  table.bias th, table.bias td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  table.bias th {
+    background: #faf6e9;
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+  }
+  table.bias .lean { white-space: nowrap; font-weight: 600; font-size: 11px; padding: 2px 8px; border-radius: 999px; display: inline-block; }
+  .lean.center      { background: #e8f5e9; color: #2e7d32; }
+  .lean.lean-left   { background: #eaf3fb; color: #2353a5; }
+  .lean.left        { background: #d4e4f5; color: #1a3d7a; }
+  .lean.lean-right  { background: #fdecea; color: #c62828; }
+  .lean.right       { background: #f5cdc9; color: #8b1a14; }
+  .lean.partisan    { background: #fff4d6; color: #a07000; }
+  .lean.official    { background: #efefef; color: #444; }
+
+  .callout {
+    background: #fff8e1;
+    border-left: 4px solid var(--gold);
+    padding: 10px 14px;
+    margin: 12px 0 18px;
+    border-radius: 6px;
+    font-size: 13px;
+  }
+
+  /* Expandable theme cards */
+  .themes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .theme {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: box-shadow .15s, transform .12s;
+  }
+  .theme:hover { box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
+  .theme-head {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: 0;
+    padding: 16px 18px;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--ink);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .theme-head .icon { font-size: 22px; line-height: 1; }
+  .theme-head .text { flex: 1; }
+  .theme-head h3 { margin: 0 0 4px; font-size: 16px; }
+  .theme-head .blurb { font-size: 13px; color: var(--muted); }
+  .theme-head .chev {
+    color: var(--accent);
+    font-size: 18px;
+    transition: transform .2s;
+    flex-shrink: 0;
+    align-self: center;
+  }
+  .theme.open .theme-head .chev { transform: rotate(180deg); }
+  .theme-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .3s ease;
+  }
+  .theme.open .theme-body { max-height: 3000px; }
+  .theme-inner {
+    padding: 4px 18px 18px;
+    border-top: 1px dashed var(--line);
+  }
+  .theme-inner > p.context {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 12px 0 14px;
+  }
+  .stance-block {
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+  .stance-block .stance-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .stance-block.left  { background: #eaf3fb; border-left: 3px solid var(--dem); }
+  .stance-block.left  .stance-label { color: var(--dem); }
+  .stance-block.right { background: #fbeceb; border-left: 3px solid var(--rep); }
+  .stance-block.right .stance-label { color: var(--rep); }
+  .stance-block.mid   { background: #fff4d6; border-left: 3px solid var(--gold); }
+  .stance-block.mid   .stance-label { color: #a07000; }
+  .stance-block ul { margin: 0; padding-left: 0; list-style: none; }
+  .stance-block ul li {
+    padding: 6px 0;
+    border-top: 1px solid rgba(255,255,255,0.5);
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .stance-block ul li:first-child { border-top: 0; }
+  .stance-block ul li b {
+    flex-shrink: 0;
+    color: var(--ink);
+    min-width: 110px;
+    max-width: 100%;
+  }
+  .stance-block ul li span { color: #2c2c2c; }
+
+  /* Ballot measure expandable text */
+  .prop-fulltext {
+    margin-top: 12px;
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+  }
+  .prop-fulltext summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--accent);
+    list-style: none;
+    padding: 6px 0;
+  }
+  .prop-fulltext summary::-webkit-details-marker { display: none; }
+  .prop-fulltext summary::before {
+    content: "▸ ";
+    transition: transform .2s;
+    display: inline-block;
+  }
+  .prop-fulltext[open] summary::before { content: "▾ "; }
+  .prop-fulltext .legal {
+    background: #fbf8ee;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-top: 10px;
+    font-size: 13px;
+    line-height: 1.55;
+    max-height: 480px;
+    overflow-y: auto;
+  }
+  .prop-fulltext .legal h4 {
+    margin: 12px 0 4px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: var(--accent);
+  }
+  .prop-fulltext .legal h4:first-child { margin-top: 0; }
+  .prop-fulltext .legal p { margin: 6px 0; }
+  .prop-fulltext .legal pre {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 10px 12px;
+    overflow-x: auto;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 12px;
+    white-space: pre-wrap;
+    margin: 6px 0;
+  }
+  .prop-fulltext .source-link {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--dem);
+  }
+
+  /* ============ Tablet ============ */
+  @media (max-width: 820px) {
+    header.hero { padding: 28px 18px 22px; }
+    header.hero h1 { font-size: 28px; }
+    header.hero .sub { font-size: 14px; }
+    main { padding: 18px 14px 60px; }
+    h2.section { font-size: 19px; }
+    .keyfacts { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .keyfacts .fact .value { font-size: 16px; }
+    nav.tabs { padding: 4px; gap: 2px; top: 6px; }
+    nav.tabs button { padding: 9px 10px; font-size: 13px; min-width: 0; }
+    .cards { grid-template-columns: 1fr; gap: 12px; }
+    .themes { grid-template-columns: 1fr; gap: 10px; }
+    .race-card { padding: 14px; }
+    .race-card .candlist button { padding: 8px 12px; font-size: 12px; min-height: 36px; }
+    .prop { padding: 14px 16px; }
+    .prop .yes-no { grid-template-columns: 1fr; }
+    .vote-grid { grid-template-columns: 1fr; }
+    .compare-wrap { border-radius: 10px; }
+    table.compare th:first-child, table.compare td:first-child { min-width: 130px; }
+    .scroll-hint { display: block; }
+  }
+
+  /* ============ Phone ============ */
+  @media (max-width: 600px) {
+    header.hero { padding: 24px 16px 18px; border-bottom-width: 4px; }
+    header.hero h1 { font-size: 24px; letter-spacing: -0.3px; }
+    header.hero .sub { font-size: 13px; }
+    .keyfacts .fact { padding: 10px 12px; }
+    .keyfacts .fact .label { font-size: 10px; }
+    .keyfacts .fact .value { font-size: 14px; }
+
+    nav.tabs {
+      position: sticky;
+      top: 4px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    nav.tabs::-webkit-scrollbar { display: none; }
+    nav.tabs button {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      padding: 9px 14px;
+      font-size: 13px;
+    }
+
+    h2.section { font-size: 18px; }
+    p.lede { font-size: 14px; }
+
+    .poll-chart { padding: 14px; }
+    .poll-row { grid-template-columns: minmax(0, 1fr) 70px; gap: 6px; font-size: 13px; }
+    .poll-row .bar { grid-column: 1 / -1; height: 18px; }
+    .poll-row .name { font-size: 13px; }
+    .poll-row .pct { text-align: right; }
+
+    .card { padding: 14px; }
+    .card h3 { font-size: 17px; }
+
+    .filter-bar { gap: 6px; }
+    .filter-bar input[type="text"] { flex: 1 1 100%; }
+    .filter-bar .chip { font-size: 12px; padding: 7px 10px; }
+
+    .theme-head { padding: 14px; gap: 8px; }
+    .theme-head .icon { font-size: 18px; }
+    .theme-head h3 { font-size: 15px; }
+    .theme-head .blurb { font-size: 12px; }
+    .theme-inner { padding: 4px 14px 14px; }
+    .stance-block { padding: 10px; font-size: 13px; }
+    .stance-block ul li { flex-direction: column; gap: 2px; padding: 8px 0; }
+    .stance-block ul li b { min-width: 0; font-size: 13px; }
+
+    .race-card h3 { font-size: 15px; }
+    .race-card .who { font-size: 12px; }
+    .race-card .candlist { gap: 6px; }
+    .race-card .candlist button {
+      padding: 10px 12px;
+      font-size: 12px;
+      min-height: 40px;
+      max-width: 100%;
+    }
+    .race-card .candlist button b { white-space: normal; word-break: break-word; }
+
+    .prop h3 { font-size: 15px; }
+    .prop .yes-no div { padding: 10px; font-size: 12px; }
+    .prop-fulltext .legal { font-size: 12px; padding: 12px; max-height: 360px; }
+    .prop-fulltext .legal pre { font-size: 11px; }
+
+    /* Modal — full-screen sheet on phones */
+    .modal-backdrop { padding: 0; align-items: stretch; }
+    .modal {
+      border-radius: 14px 14px 0 0;
+      max-width: 100%;
+      min-height: 100%;
+      margin-top: 24px;
+      box-shadow: 0 -6px 24px rgba(0,0,0,0.25);
+    }
+    .modal-header { padding: 18px 18px 12px; }
+    .modal-header h2 { font-size: 19px; }
+    .modal-body { padding: 14px 18px 28px; }
+    .modal-body h3 { font-size: 12px; margin: 12px 0 4px; }
+
+    table.compare { font-size: 12px; }
+    table.compare th, table.compare td { padding: 9px 8px; }
+    table.compare th:first-child, table.compare td:first-child { min-width: 110px; padding-right: 10px; }
+    .stance.for, .stance.against, .stance.mixed { font-size: 12px; }
+
+    .vote-card { padding: 14px; }
+    .vote-card h4 { font-size: 12px; }
+    .vote-card p { font-size: 13px; }
+
+    .footer-note { font-size: 11px; padding: 12px; }
+  }
+
+  /* ============ Very small phones ============ */
+  @media (max-width: 380px) {
+    header.hero h1 { font-size: 22px; }
+    .keyfacts .fact .value { font-size: 13px; }
+    nav.tabs button { padding: 8px 11px; font-size: 12px; }
+    h2.section { font-size: 17px; }
+    .modal-header h2 { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>California 2026 Voter Guide</h1>
+    <p class="sub">Your plain-English dashboard for the <b>June 2, 2026 Primary Election</b> — Governor, statewide races, and ballot measures.</p>
+    <div class="keyfacts">
+      <div class="fact"><div class="label">Election Day</div><div class="value">Tue, June 2, 2026</div></div>
+      <div class="fact"><div class="label">Register By</div><div class="value">May 18, 2026</div></div>
+      <div class="fact"><div class="label">Ballots Mailed</div><div class="value">Starting May 4</div></div>
+      <div class="fact"><div class="label">Governor Candidates</div><div class="value">63 on the ballot</div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-target="overview">Overview</button>
+    <button class="tab" data-target="candidates">Governor Candidates</button>
+    <button class="tab" data-target="compare">Compare Issues</button>
+    <button class="tab" data-target="races">Other Races</button>
+    <button class="tab" data-target="props">Ballot Measures</button>
+    <button class="tab" data-target="vote">How to Vote</button>
+  </nav>
+
+  <!-- OVERVIEW -->
+  <section id="overview" class="panel active">
+    <h2 class="section">The Race at a Glance</h2>
+    <p class="lede">Gov. Gavin Newsom is term-limited, leaving California's top job wide open for the first time since 2018. With 63 names on the gubernatorial ballot, the top-two primary on June 2 will narrow the field to two finalists, regardless of party.</p>
+
+    <div class="callout">
+      <b>How California's primary works:</b> All candidates appear on a single ballot. The <b>top two vote-getters</b> — even if they're from the same party — advance to the November general election.
+    </div>
+
+    <div class="poll-chart">
+      <h3 style="margin-top:0;">Latest Polling — Top of the Field</h3>
+      <p style="color: var(--muted); font-size: 13px; margin-top:0;">Based on the most recent Emerson College poll and tracking from RealClearPolling (May 2026). Numbers reflect support among likely primary voters.</p>
+
+      <div class="poll-row"><div class="name">Xavier Becerra <small>D</small></div><div class="bar"><div style="width:0%; background:var(--dem);" data-pct="19"></div></div><div class="pct">19%</div></div>
+      <div class="poll-row"><div class="name">Steve Hilton <small>R</small></div><div class="bar"><div style="width:0%; background:var(--rep);" data-pct="17"></div></div><div class="pct">17%</div></div>
+      <div class="poll-row"><div class="name">Tom Steyer <small>D</small></div><div class="bar"><div style="width:0%; background:var(--dem);" data-pct="17"></div></div><div class="pct">17%</div></div>
+      <div class="poll-row"><div class="name">Chad Bianco <small>R</small></div><div class="bar"><div style="width:0%; background:var(--rep);" data-pct="12"></div></div><div class="pct">~12%</div></div>
+      <div class="poll-row"><div class="name">Katie Porter <small>D</small></div><div class="bar"><div style="width:0%; background:var(--dem);" data-pct="10"></div></div><div class="pct">10%</div></div>
+      <div class="poll-row"><div class="name">Matt Mahan <small>D</small></div><div class="bar"><div style="width:0%; background:var(--dem);" data-pct="8"></div></div><div class="pct">8%</div></div>
+      <div class="poll-row"><div class="name">Tony Thurmond <small>D</small></div><div class="bar"><div style="width:0%; background:var(--dem);" data-pct="4"></div></div><div class="pct">~4%</div></div>
+      <div class="poll-row"><div class="name">Antonio Villaraigosa <small>D</small></div><div class="bar"><div style="width:0%; background:var(--dem);" data-pct="1"></div></div><div class="pct">1%</div></div>
+
+      <p style="color: var(--muted); font-size: 12px; margin-top: 14px;">Polling numbers are approximate and change weekly. Roughly 1 in 5 likely voters remain undecided. Different polls disagree significantly — most apparent leads here are inside the ±3% margin of error. <b>Two candidates have suspended their campaigns but remain on the ballot:</b> Eric Swalwell (April 2026, after misconduct allegations reported by CNN and the SF Chronicle) and Betty Yee (April 2026, citing fundraising challenges).</p>
+      <p style="color: var(--muted); font-size: 11px; margin-top: 4px;"><b>Polling source:</b> Emerson College Polling (Media Bias/Fact Check rating: <em>Least Biased</em>, with a historical ~0.8-point Democratic lean) and the RealClearPolling primary average.</p>
+    </div>
+
+    <div class="callout" style="margin-top: 18px;">
+      <b>📰 Recent developments (April–May 2026):</b>
+      <ul style="margin: 6px 0 0; padding-left: 18px; font-size: 13px;">
+        <li><b>Apr 6:</b> President Trump endorses Steve Hilton, the first Trump endorsement in the race (per CNN, NBC News).</li>
+        <li><b>Apr 10:</b> Rep. Eric Swalwell suspends campaign after CNN and SF Chronicle publish sexual-misconduct allegations from four women. Allegations remain unproven; Swalwell denies them.</li>
+        <li><b>Apr (late):</b> Former Controller Betty Yee suspends her campaign, citing fundraising shortfalls (CalMatters).</li>
+        <li><b>Feb 2026:</b> California Democratic Party convention failed to endorse any gubernatorial candidate — no one cleared the 60% threshold.</li>
+        <li><b>May 5:</b> CNN hosted the first major primary debate. Becerra came under coordinated attack from rivals over a former chief of staff who pleaded guilty in 2025 to theft of Becerra campaign funds (Becerra has not been charged).</li>
+        <li><b>Mid-May:</b> A final debate took place, with Porter widely judged a standout performer.</li>
+        <li><b>May:</b> San Francisco Chronicle and McClatchy California papers (Sacramento Bee + 4 others) endorse Katie Porter.</li>
+      </ul>
+    </div>
+
+    <h2 class="section" style="margin-top: 26px;">The Big Themes of 2026</h2>
+    <p class="lede" style="margin-top:-8px;">Click any theme to expand a breakdown of who-thinks-what. Positions are grouped by approach so you can scan the field quickly.</p>
+
+    <div class="themes" id="themesGrid">
+
+      <!-- AFFORDABILITY -->
+      <div class="theme">
+        <button class="theme-head" aria-expanded="false">
+          <span class="icon">💰</span>
+          <span class="text">
+            <h3>Affordability &amp; Taxes</h3>
+            <span class="blurb">Income taxes, wealth taxes, gas taxes, and price gouging.</span>
+          </span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="theme-body">
+          <div class="theme-inner">
+            <p class="context">California is the most expensive state to live in, and every serious candidate has a plan to bring costs down — but the approaches differ dramatically, from tax cuts to taxing billionaires.</p>
+
+            <div class="stance-block left">
+              <div class="stance-label">Tax the wealthy / progressive revenue</div>
+              <ul>
+                <li><b>Tom Steyer:</b> <span>Backs a state billionaires&apos; tax and a tax on oil-company profits.</span></li>
+                <li><b>Tony Thurmond:</b> <span>Tax on billionaires to fund schools and services.</span></li>
+                <li><b>Xavier Becerra:</b> <span>Declare emergency to freeze utility &amp; insurance rates; go after price gouging.</span></li>
+                <li><b>Katie Porter:</b> <span>Refuses corporate PAC money; eliminate income tax under $100K (funded by closing loopholes).</span></li>
+                <li><b>Betty Yee:</b> <span>Says she ruled against corporations at BOE to make them pay their fair share.</span></li>
+              </ul>
+            </div>
+
+            <div class="stance-block right">
+              <div class="stance-label">Cut taxes / shrink state spending</div>
+              <ul>
+                <li><b>Steve Hilton:</b> <span>Eliminate income tax on the first $100K; return spending to pre-pandemic levels.</span></li>
+                <li><b>Chad Bianco:</b> <span>Suspend the state gas tax; prevent toll increases; strip CEQA &amp; CARB regulations.</span></li>
+                <li><b>Antonio Villaraigosa:</b> <span>Hold the line on property taxes; pragmatic moderate on revenue.</span></li>
+              </ul>
+            </div>
+
+            <div class="stance-block mid">
+              <div class="stance-label">Middle ground / pragmatic</div>
+              <ul>
+                <li><b>Matt Mahan:</b> <span>Oppose new taxes; suspend gas tax temporarily, restructure so EV owners pay their share.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HOUSING -->
+      <div class="theme">
+        <button class="theme-head" aria-expanded="false">
+          <span class="icon">🏠</span>
+          <span class="text">
+            <h3>Housing &amp; Homelessness</h3>
+            <span class="blurb">Build more, faster — but on what land, and what to do about people on the streets.</span>
+          </span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="theme-body">
+          <div class="theme-inner">
+            <p class="context">There&apos;s surprising YIMBY consensus that California needs to build more housing. The sharp disagreements are about <em>where</em> to build, <em>who</em> pays, and whether to force unhoused people into treatment.</p>
+
+            <div class="stance-block left">
+              <div class="stance-label">Build affordable housing + housing-first</div>
+              <ul>
+                <li><b>Xavier Becerra:</b> <span>Treat housing as essential infrastructure; no currently-housed person loses their roof on his watch.</span></li>
+                <li><b>Tony Thurmond:</b> <span>2 million new units; open spare school-district land for housing.</span></li>
+                <li><b>Tom Steyer:</b> <span>"Largest housing-building effort in state history"; break up utility monopolies.</span></li>
+                <li><b>Katie Porter:</b> <span>Build at the pace of competitor states; support density near transit.</span></li>
+                <li><b>Michael Tubbs (LG):</b> <span>"Outside-the-box" affordable housing; guaranteed-income approach to homelessness prevention.</span></li>
+              </ul>
+            </div>
+
+            <div class="stance-block right">
+              <div class="stance-label">Deregulate + mandatory treatment</div>
+              <ul>
+                <li><b>Steve Hilton:</b> <span>Cap developer fees, strip regulations, expand into suburban &amp; natural land.</span></li>
+                <li><b>Chad Bianco:</b> <span>Homelessness is a drug-and-mental-health crisis; force people into treatment.</span></li>
+                <li><b>Matt Mahan:</b> <span>Expand mandatory inpatient treatment; build hundreds more state mental-hospital beds.</span></li>
+              </ul>
+            </div>
+
+            <div class="stance-block mid">
+              <div class="stance-label">Permitting reform / pragmatic</div>
+              <ul>
+                <li><b>Antonio Villaraigosa:</b> <span>California Middle-Class Homeownership Act; expand CalHFA; fix CEQA.</span></li>
+                <li><b>Janelle Kellman (LG):</b> <span>Climate-risk approach: cut fire-prevention costs that drive insurance rates.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ENERGY -->
+      <div class="theme">
+        <button class="theme-head" aria-expanded="false">
+          <span class="icon">⚡</span>
+          <span class="text">
+            <h3>Energy &amp; Gas Prices</h3>
+            <span class="blurb">More oil drilling? Faster clean-energy build-out? Both?</span>
+          </span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="theme-body">
+          <div class="theme-inner">
+            <p class="context">California has the country&apos;s highest gas prices and rising electricity costs. The field splits clearly between drill-more conservatives, climate-doubling-down progressives, and a Democratic moderate flank that wants to <em>revisit</em> the state&apos;s climate goals.</p>
+
+            <div class="stance-block left">
+              <div class="stance-label">Double down on clean energy</div>
+              <ul>
+                <li><b>Tom Steyer:</b> <span>Lifelong climate investor; tax oil-company profits; defend climate goals.</span></li>
+                <li><b>Tony Thurmond:</b> <span>Oppose expanded oil drilling; fund renewable transition.</span></li>
+                <li><b>Katie Porter:</b> <span>Protect the environment; oppose offshore drilling.</span></li>
+                <li><b>Josh Fryday (LG):</b> <span>Double clean-energy production; block new offshore oil drilling via Coastal Commission.</span></li>
+              </ul>
+            </div>
+
+            <div class="stance-block right">
+              <div class="stance-label">More drilling, lower fuel cost</div>
+              <ul>
+                <li><b>Steve Hilton:</b> <span>Expand oil drilling &amp; refinery capacity; issue more CalGEM permits; target $3 gas.</span></li>
+                <li><b>Chad Bianco:</b> <span>Strip CARB; allow more in-state production; suspend gas tax.</span></li>
+              </ul>
+            </div>
+
+            <div class="stance-block mid">
+              <div class="stance-label">Revisit climate goals (moderate D)</div>
+              <ul>
+                <li><b>Xavier Becerra:</b> <span>Open to <em>revising</em> California&apos;s climate timeline to keep fuel affordable for the middle class.</span></li>
+                <li><b>Antonio Villaraigosa:</b> <span>Use oil/gas as a "transition fuel"; moratorium on new climate regulations.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PUBLIC SAFETY -->
+      <div class="theme">
+        <button class="theme-head" aria-expanded="false">
+          <span class="icon">🚨</span>
+          <span class="text">
+            <h3>Public Safety &amp; Prop 36</h3>
+            <span class="blurb">Reverse Prop 47, implement Prop 36 — or focus on root causes?</span>
+          </span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="theme-body">
+          <div class="theme-inner">
+            <p class="context">Voters passed Prop 36 in 2024 (tougher penalties for theft and drug crimes). The race-defining question now: how aggressively to implement it, and whether to also reverse the older Prop 47 (which had reclassified some felonies as misdemeanors back in 2014).</p>
+
+            <div class="stance-block left">
+              <div class="stance-label">Root-cause approach</div>
+              <ul>
+                <li><b>Tony Thurmond:</b> <span>Get weapons of war off the streets; reject mass incarceration.</span></li>
+                <li><b>Katie Porter:</b> <span>Doesn&apos;t lead on punitive measures; focuses on affordability as crime-prevention.</span></li>
+                <li><b>Tom Steyer:</b> <span>Housing-first; opposes reopening prisons.</span></li>
+              </ul>
+            </div>
+
+            <div class="stance-block right">
+              <div class="stance-label">Tough-on-crime / reverse Prop 47</div>
+              <ul>
+                <li><b>Chad Bianco:</b> <span>Fully reverse Prop 47; tougher penalties; reopen closed prisons.</span></li>
+                <li><b>Steve Hilton:</b> <span>Reverse prison closures, expand capacity, implement Prop 36 aggressively.</span></li>
+                <li><b>Michael Gates (AG):</b> <span>"Make crime illegal again"; enforce Prop 36 across the state.</span></li>
+              </ul>
+            </div>
+
+            <div class="stance-block mid">
+              <div class="stance-label">Implement Prop 36 carefully</div>
+              <ul>
+                <li><b>Xavier Becerra:</b> <span>Voluntary-first treatment; implement Prop 36 within civil-rights guardrails.</span></li>
+                <li><b>Matt Mahan:</b> <span>Made shelter-rejection grounds for arrest in San Jose; implement Prop 36.</span></li>
+                <li><b>Antonio Villaraigosa:</b> <span>Public-safety focus; price-gouging crackdown via AG.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ICE / IMMIGRATION -->
+      <div class="theme">
+        <button class="theme-head" aria-expanded="false">
+          <span class="icon">🛂</span>
+          <span class="text">
+            <h3>ICE &amp; Immigration</h3>
+            <span class="blurb">The clearest left/right line in the race.</span>
+          </span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="theme-body">
+          <div class="theme-inner">
+            <p class="context">With the Trump administration aggressively expanding ICE operations, this is the most polarizing issue of 2026. Democrats range from "limit cooperation" to "abolish ICE in California"; Republicans want full local–federal coordination.</p>
+
+            <div class="stance-block left">
+              <div class="stance-label">Abolish or block ICE in CA</div>
+              <ul>
+                <li><b>Tom Steyer:</b> <span>Wants to abolish ICE; proposed CA criminally prosecute ICE leadership.</span></li>
+                <li><b>Tony Thurmond:</b> <span>Abolish ICE; sponsored the law keeping ICE out of CA schools.</span></li>
+                <li><b>Rob Bonta (AG):</b> <span>50+ lawsuits filed against the second Trump administration.</span></li>
+              </ul>
+            </div>
+
+            <div class="stance-block right">
+              <div class="stance-label">Full ICE cooperation</div>
+              <ul>
+                <li><b>Chad Bianco:</b> <span>End sanctuary-state policies; full sheriff/ICE coordination.</span></li>
+                <li><b>Steve Hilton:</b> <span>Cooperate with federal immigration enforcement.</span></li>
+                <li><b>Michael Gates (AG):</b> <span>Implements Prop 36 alongside federal enforcement.</span></li>
+              </ul>
+            </div>
+
+            <div class="stance-block mid">
+              <div class="stance-label">Limit but don&apos;t abolish</div>
+              <ul>
+                <li><b>Xavier Becerra:</b> <span>Defining issue; protect immigrants while litigating federal overreach.</span></li>
+                <li><b>Katie Porter:</b> <span>Criticizes "immoral ICE raids"; would limit cooperation.</span></li>
+                <li><b>Matt Mahan:</b> <span>Pragmatic — limit ICE cooperation but no abolition.</span></li>
+                <li><b>Antonio Villaraigosa:</b> <span>Limit cooperation; coalition-building approach.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HEALTHCARE -->
+      <div class="theme">
+        <button class="theme-head" aria-expanded="false">
+          <span class="icon">🩺</span>
+          <span class="text">
+            <h3>Healthcare</h3>
+            <span class="blurb">Single-payer or strengthen what we have?</span>
+          </span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="theme-body">
+          <div class="theme-inner">
+            <p class="context">Democrats split on whether to commit fully to single-payer or to first stabilize Medi-Cal and the ACA. Republicans focus on lowering Medi-Cal spending and unwinding coverage for undocumented residents.</p>
+
+            <div class="stance-block left">
+              <div class="stance-label">Build toward single-payer</div>
+              <ul>
+                <li><b>Xavier Becerra:</b> <span>"Health Care Governor"; build toward single-payer; strengthen Medi-Cal.</span></li>
+                <li><b>Tony Thurmond:</b> <span>Healthcare for all (single-payer).</span></li>
+                <li><b>Tom Steyer:</b> <span>Supports single-payer.</span></li>
+                <li><b>Jane Kim (Ins. Comm.):</b> <span>Fight for guaranteed healthcare for every child in California.</span></li>
+              </ul>
+            </div>
+
+            <div class="stance-block right">
+              <div class="stance-label">Roll back coverage expansion</div>
+              <ul>
+                <li><b>Steve Hilton:</b> <span>Cut Medi-Cal spending; opposes single-payer.</span></li>
+                <li><b>Chad Bianco:</b> <span>Opposes single-payer.</span></li>
+              </ul>
+            </div>
+
+            <div class="stance-block mid">
+              <div class="stance-label">Strengthen what works</div>
+              <ul>
+                <li><b>Katie Porter:</b> <span>Guarantee quality healthcare; doesn&apos;t lead on single-payer.</span></li>
+                <li><b>Matt Mahan:</b> <span>Cautious on single-payer; pragmatic stabilization.</span></li>
+                <li><b>Antonio Villaraigosa:</b> <span>Cautious; coalition approach.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CANDIDATES -->
+  <section id="candidates" class="panel">
+    <h2 class="section">Governor Candidates (Top-Polling)</h2>
+    <p class="lede">Detailed profiles for the candidates polling above 1% — sorted by current standing. Click any candidate to expand their full positions on key issues.</p>
+
+    <div class="filter-bar">
+      <input type="text" id="candSearch" placeholder="Search candidates by name…" />
+      <span class="chip active" data-party="all">All parties</span>
+      <span class="chip" data-party="dem">Democrats</span>
+      <span class="chip" data-party="rep">Republicans</span>
+    </div>
+
+    <div class="cards" id="candCards">
+      <!-- BECERRA -->
+      <div class="card" data-party="dem" data-name="xavier becerra">
+        <div class="meta"><span class="pill dem">Democratic</span><span class="pill gold">Polling Leader</span></div>
+        <h3>Xavier Becerra</h3>
+        <div class="summary"><b>Background:</b> Former U.S. Secretary of Health & Human Services under President Biden; former California Attorney General who sued the first Trump administration 122 times; 12-term Congressman from Los Angeles.</div>
+        <div class="poll-bar"><span>Polling</span><div class="track"><div class="fill" style="width:19%"></div></div><span><b>~19%</b></span></div>
+        <details class="issues">
+          <summary>See positions on key issues</summary>
+          <ul>
+            <li><b>Healthcare:</b> Calls himself the "Health Care Governor." Wants to strengthen Medi-Cal and build toward single-payer.</li>
+            <li><b>Housing:</b> Treat housing as essential infrastructure; promises no one already housed loses their roof on his watch.</li>
+            <li><b>Cost of Living:</b> Would declare a state of emergency to freeze utility and insurance rates; take on price gouging.</li>
+            <li><b>Energy:</b> Open to <em>revising</em> California's climate goals to keep fuel affordable for the middle class.</li>
+            <li><b>Trump:</b> Built reputation as legal counter-puncher to Trump — argues he's the best-prepared to fight federal overreach.</li>
+            <li><b>Reproductive Rights:</b> Strong defender of abortion access.</li>
+          </ul>
+        </details>
+        <div class="links">
+          <a href="https://www.xavierbecerra2026.com/priorities/" target="_blank">Campaign site</a>
+          <a href="https://ballotpedia.org/Xavier_Becerra" target="_blank">Ballotpedia</a>
+        </div>
+      </div>
+
+      <!-- HILTON -->
+      <div class="card" data-party="rep" data-name="steve hilton">
+        <div class="meta"><span class="pill rep">Republican</span><span class="pill gold">Trump-endorsed</span></div>
+        <h3>Steve Hilton</h3>
+        <div class="summary"><b>Background:</b> British-American entrepreneur, former senior adviser to UK PM David Cameron, former Fox News host ("The Next Revolution"). Became a U.S. citizen in 2021; endorsed by President Trump in April 2026.</div>
+        <div class="poll-bar"><span>Polling</span><div class="track"><div class="fill" style="width:17%"></div></div><span><b>~17%</b></span></div>
+        <details class="issues">
+          <summary>See positions on key issues</summary>
+          <ul>
+            <li><b>"Califordable" Plan:</b> $3 gas, electric bills cut in half, no state income tax on first $100K, cheaper homes.</li>
+            <li><b>Taxes:</b> Pay for cuts by returning state spending to pre-pandemic levels.</li>
+            <li><b>Housing:</b> Cap developer fees, strip regulations, expand into suburban and natural lands.</li>
+            <li><b>Public Safety:</b> Reverse prison closures, expand capacity, implement Prop 36 aggressively.</li>
+            <li><b>Energy:</b> Expand oil drilling and refinery capacity; issue more permits via CalGEM.</li>
+            <li><b>Immigration:</b> Cooperate with federal immigration enforcement.</li>
+          </ul>
+        </details>
+        <div class="links">
+          <a href="https://stevehiltonforgovernor.com/" target="_blank">Campaign site</a>
+        </div>
+      </div>
+
+      <!-- STEYER -->
+      <div class="card" data-party="dem" data-name="tom steyer">
+        <div class="meta"><span class="pill dem">Democratic</span></div>
+        <h3>Tom Steyer</h3>
+        <div class="summary"><b>Background:</b> Billionaire former hedge-fund manager turned climate philanthropist; ran for the 2020 Democratic presidential nomination. Now self-styled as "the billionaire who wants to tax other billionaires."</div>
+        <div class="poll-bar"><span>Polling</span><div class="track"><div class="fill" style="width:17%"></div></div><span><b>~17%</b></span></div>
+        <details class="issues">
+          <summary>See positions on key issues</summary>
+          <ul>
+            <li><b>Taxes:</b> Backs a state wealth tax on billionaires and a tax on oil company profits.</li>
+            <li><b>Healthcare:</b> Supports single-payer.</li>
+            <li><b>Housing:</b> "Largest housing-building effort in state history" and breaking up utility monopolies to cut electric bills 25%.</li>
+            <li><b>Immigration:</b> Wants to abolish ICE; has proposed CA criminally prosecute ICE leadership and end racial profiling.</li>
+            <li><b>Climate:</b> Doubles down on clean energy — his signature issue going back two decades.</li>
+            <li><b>Education:</b> Make corporations pay more; channel funds to make CA a top-10 state for K-12.</li>
+          </ul>
+        </details>
+        <div class="links">
+          <a href="https://www.tomsteyer.com/issues" target="_blank">Issues page</a>
+          <a href="https://en.wikipedia.org/wiki/Tom_Steyer" target="_blank">Wikipedia</a>
+        </div>
+      </div>
+
+      <!-- BIANCO -->
+      <div class="card" data-party="rep" data-name="chad bianco">
+        <div class="meta"><span class="pill rep">Republican</span></div>
+        <h3>Chad Bianco</h3>
+        <div class="summary"><b>Background:</b> Sheriff of Riverside County since 2019 — California's fourth-largest sheriff's department. Strongly identified with the conservative law-and-order wing of the state GOP.</div>
+        <div class="poll-bar"><span>Polling</span><div class="track"><div class="fill" style="width:12%"></div></div><span><b>~12%</b></span></div>
+        <details class="issues">
+          <summary>See positions on key issues</summary>
+          <ul>
+            <li><b>Crime:</b> Fully reverse Prop 47; tougher penalties for theft and drug crimes.</li>
+            <li><b>Homelessness:</b> Frames it as drug-and-mental-health crisis; would <em>force</em> people into treatment.</li>
+            <li><b>Regulation:</b> Strip back CEQA, CARB, and the Coastal Commission.</li>
+            <li><b>Cost of Living:</b> Prevent toll increases; suspend the state gas tax.</li>
+            <li><b>Immigration:</b> End sanctuary-state policies; full sheriff/ICE cooperation.</li>
+            <li><b>Wildfires:</b> Blames overgrowth and logging restrictions for fire severity.</li>
+          </ul>
+        </details>
+        <div class="links">
+          <a href="https://biancoforgovernor.com/priorities/" target="_blank">Campaign site</a>
+        </div>
+      </div>
+
+      <!-- PORTER -->
+      <div class="card" data-party="dem" data-name="katie porter">
+        <div class="meta"><span class="pill dem">Democratic</span></div>
+        <h3>Katie Porter</h3>
+        <div class="summary"><b>Background:</b> Former three-term Congresswoman from Orange County, famous for her whiteboard grillings of CEOs in committee hearings. Law professor (UC Irvine) and consumer-protection expert who studied under Elizabeth Warren.</div>
+        <div class="poll-bar"><span>Polling</span><div class="track"><div class="fill" style="width:10%"></div></div><span><b>~10%</b></span></div>
+        <details class="issues">
+          <summary>See positions on key issues</summary>
+          <ul>
+            <li><b>Taxes:</b> Eliminate state income tax for anyone earning under $100,000.</li>
+            <li><b>Housing:</b> Build housing at the pace of competitor states; supports density near transit.</li>
+            <li><b>Education:</b> End tuition at public universities; make childcare free statewide.</li>
+            <li><b>Special Interests:</b> Refuses corporate and lobbyist PAC money.</li>
+            <li><b>Healthcare:</b> Guarantee quality healthcare; protect the ACA in California.</li>
+            <li><b>Trump:</b> Will "go toe-to-toe" with the Trump administration.</li>
+          </ul>
+        </details>
+        <div class="links">
+          <a href="https://katieporter.com" target="_blank">Campaign site</a>
+        </div>
+      </div>
+
+      <!-- MAHAN -->
+      <div class="card" data-party="dem" data-name="matt mahan">
+        <div class="meta"><span class="pill dem">Democratic</span><span class="pill ghost">Moderate</span></div>
+        <h3>Matt Mahan</h3>
+        <div class="summary"><b>Background:</b> Mayor of San Jose since 2023 (age 43); former tech executive backed by Silicon Valley money. Self-styled pragmatic problem-solver running a "back to basics" campaign.</div>
+        <div class="poll-bar"><span>Polling</span><div class="track"><div class="fill" style="width:8%"></div></div><span><b>~8%</b></span></div>
+        <details class="issues">
+          <summary>See positions on key issues</summary>
+          <ul>
+            <li><b>Housing:</b> Cut red tape and fees; build more tiny homes for unhoused residents (over 1,000 added in San Jose).</li>
+            <li><b>Homelessness:</b> Expand mandatory inpatient treatment; build hundreds more state mental-health hospital beds.</li>
+            <li><b>Taxes:</b> Opposes new taxes; suspend gas tax temporarily; restructure for EV drivers to pay their share.</li>
+            <li><b>Tech/Education:</b> Ban cell phones in K-12; require parental consent for under-16 social media use.</li>
+            <li><b>Accountability:</b> Tie government leaders' pay to performance metrics.</li>
+            <li><b>Public Safety:</b> Made shelter rejection grounds for arrest in San Jose.</li>
+          </ul>
+        </details>
+        <div class="links">
+          <a href="https://www.mahanforcalifornia.com/" target="_blank">Campaign site</a>
+        </div>
+      </div>
+
+      <!-- THURMOND -->
+      <div class="card" data-party="dem" data-name="tony thurmond">
+        <div class="meta"><span class="pill dem">Democratic</span></div>
+        <h3>Tony Thurmond</h3>
+        <div class="summary"><b>Background:</b> Current California Superintendent of Public Instruction (since 2019), overseeing the state's $150B K-12 system. Former state Assemblymember, social worker, and school board member from Richmond.</div>
+        <div class="poll-bar"><span>Polling</span><div class="track"><div class="fill" style="width:4%"></div></div><span><b>~4%</b></span></div>
+        <details class="issues">
+          <summary>See positions on key issues</summary>
+          <ul>
+            <li><b>Taxes:</b> Tax on billionaires to fund schools and services.</li>
+            <li><b>Immigration:</b> Wants to abolish ICE; sponsored the law keeping ICE out of CA schools.</li>
+            <li><b>Housing:</b> Build 2 million new units; open spare school-district land for housing.</li>
+            <li><b>Healthcare:</b> Single-payer "healthcare for all."</li>
+            <li><b>Education:</b> Fully fund public schools; expand his existing universal preschool and free school meals work.</li>
+            <li><b>Guns:</b> Get "weapons of war" off the streets.</li>
+          </ul>
+        </details>
+        <div class="links">
+          <a href="https://tonythurmond.com" target="_blank">Campaign site</a>
+        </div>
+      </div>
+
+      <!-- VILLARAIGOSA -->
+      <div class="card" data-party="dem" data-name="antonio villaraigosa">
+        <div class="meta"><span class="pill dem">Democratic</span><span class="pill ghost">Moderate</span></div>
+        <h3>Antonio Villaraigosa</h3>
+        <div class="summary"><b>Background:</b> Former two-term Mayor of Los Angeles (2005–2013) and former Assembly Speaker. Second run for Governor after finishing third in the 2018 primary. Building a multi-ethnic coalition.</div>
+        <div class="poll-bar"><span>Polling</span><div class="track"><div class="fill" style="width:1%; min-width:6px;"></div></div><span><b>~1%</b></span></div>
+        <details class="issues">
+          <summary>See positions on key issues</summary>
+          <ul>
+            <li><b>Housing:</b> California Middle-Class Homeownership Act; expand CalHFA lending; fix CEQA.</li>
+            <li><b>Energy:</b> Skeptical of strict climate goals; use oil/gas as a "transition fuel"; moratorium on new climate regulations.</li>
+            <li><b>Public Safety:</b> Top priority alongside housing and affordability.</li>
+            <li><b>Taxes:</b> Hold the line on property taxes; pursue price-gougers via Attorney General.</li>
+            <li><b>Style:</b> Self-described pragmatist; emphasizes Black/Brown coalition building.</li>
+          </ul>
+        </details>
+        <div class="links">
+          <a href="https://www.antonio2026.com/plan" target="_blank">My Plan</a>
+          <a href="https://ballotpedia.org/Antonio_Villaraigosa" target="_blank">Ballotpedia</a>
+        </div>
+      </div>
+
+      <!-- YEE -->
+      <div class="card" data-party="dem" data-name="betty yee">
+        <div class="meta"><span class="pill dem">Democratic</span><span class="pill" style="background:#888;">Withdrew Apr 2026</span></div>
+        <h3>Betty T. Yee</h3>
+        <div class="summary"><b>Background:</b> Former California State Controller (2015–2023) and Board of Equalization member. <b>Dropped out of the race in April 2026</b>, citing lack of donor support and undecided-voter movement. Per CalMatters, she missed the state filing deadline to be removed from the ballot, so her name remains.</div>
+        <div class="poll-bar"><span>Polling pre-exit</span><div class="track"><div class="fill" style="width:2%; min-width:6px;"></div></div><span><b>~2%</b></span></div>
+        <details class="issues">
+          <summary>See her platform when she was running</summary>
+          <ul>
+            <li><b>Budget:</b> Only candidate who's been budget director, BOE member, and Controller. Touts $7.3B in misspending uncovered.</li>
+            <li><b>Taxes:</b> Says she ruled against corporations and the wealthy to make them pay their fair share.</li>
+            <li><b>Schools/Health:</b> Protect investments in schools, healthcare, childcare, seniors, and the environment.</li>
+            <li><b>Endorsements (pre-exit):</b> Progressive Democrats of America, AAPI Victory Fund, California Women's List.</li>
+          </ul>
+        </details>
+        <div class="links">
+          <a href="https://www.bettyyee.com" target="_blank">Campaign site</a>
+        </div>
+      </div>
+
+    </div>
+
+    <p style="margin-top:18px; font-size:13px; color: var(--muted);">
+      <b>Suspended campaigns (still on ballot):</b> Eric Swalwell (D) — withdrew Apr 2026 after sexual-misconduct allegations; Betty Yee (D) — withdrew Apr 2026 due to fundraising challenges. Per CalMatters, both missed the state filing deadline so their names remain on the ballot.
+    </p>
+    <p style="margin-top:8px; font-size:13px; color: var(--muted);">
+      <b>Other candidates on the ballot</b> (each under 1% in current polling): Akinyemi Agbede, Mohammad Arif, Larry Azevedo, Naomi Bar-Lev, Carolina Buhler, Joseph Cabrera, Elaine Culotti, Louis A. DeBarraicua, Randeep S. Dhillon, Don J. Grundmann, Lewis Herms, Jon Henderson, Rafael M. Hernandez, Joel Jacob, Dawit E. Kellel, Gary H. Kidgell, Anne Komarovsk, Alicia O. Lapp, Matthew Chase Levy, Duane T. Loynes Jr., Amanda Martin, Brent Maupin, Daniel Mercuri, Leo Naranjo IV, Tim Nelson, Barack D. Obama Shaw, Mauro A. Orozco, Thunder Parley, Raji Rab, Satish Rao, Ramsey Robinson (P&amp;F), Reza Safarnejad, Sam Sandak, Christine R. Sarmiento, Frederic C. Schultz, Scott P. Shields, Gretha Solórzano, Ebony Taylor, Margaret Trowe (SWP), Tom Woodard (Libertarian), Nancy D. Young, Leo S. Zacky, Erin "Zez" Zezulak, David Zickefoose, and others.
+    </p>
+  </section>
+
+  <!-- COMPARE -->
+  <section id="compare" class="panel">
+    <h2 class="section">Side-by-Side: Where the Top Candidates Stand</h2>
+    <p class="lede">A quick scan of the top eight polling candidates across the issues defining the 2026 race.</p>
+    <p class="scroll-hint">Swipe horizontally to see all candidates. The Issue column stays pinned.</p>
+
+    <div class="compare-wrap">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th>Issue</th>
+            <th>Becerra (D)</th>
+            <th>Hilton (R)</th>
+            <th>Steyer (D)</th>
+            <th>Bianco (R)</th>
+            <th>Porter (D)</th>
+            <th>Mahan (D)</th>
+            <th>Thurmond (D)</th>
+            <th>Villaraigosa (D)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Single-payer healthcare</td>
+            <td><span class="stance for">Supports</span><div>Build toward single-payer</div></td>
+            <td><span class="stance against">Opposes</span><div>Cut Medi-Cal spending</div></td>
+            <td><span class="stance for">Supports</span></td>
+            <td><span class="stance against">Opposes</span></td>
+            <td><span class="stance mixed">Universal access</span><div>Doesn't lead on single-payer</div></td>
+            <td><span class="stance mixed">Cautious</span></td>
+            <td><span class="stance for">Supports</span></td>
+            <td><span class="stance mixed">Cautious</span></td>
+          </tr>
+          <tr>
+            <td>Wealth tax / tax billionaires</td>
+            <td><span class="stance mixed">Mixed</span><div>Targets price gouging</div></td>
+            <td><span class="stance against">Cuts taxes</span></td>
+            <td><span class="stance for">Lead supporter</span></td>
+            <td><span class="stance against">Opposes</span></td>
+            <td><span class="stance for">Supports (no PAC$)</span></td>
+            <td><span class="stance against">Opposes new taxes</span></td>
+            <td><span class="stance for">Supports</span></td>
+            <td><span class="stance against">Hold the line</span></td>
+          </tr>
+          <tr>
+            <td>Cut income tax on first $100K</td>
+            <td><span class="stance na">—</span></td>
+            <td><span class="stance for">Signature plan</span></td>
+            <td><span class="stance na">—</span></td>
+            <td><span class="stance mixed">Suspend gas tax</span></td>
+            <td><span class="stance for">Signature plan</span></td>
+            <td><span class="stance mixed">Suspend gas tax</span></td>
+            <td><span class="stance na">—</span></td>
+            <td><span class="stance against">No new tax cuts</span></td>
+          </tr>
+          <tr>
+            <td>Expand oil drilling</td>
+            <td><span class="stance against">Opposes</span></td>
+            <td><span class="stance for">Yes — more permits</span></td>
+            <td><span class="stance against">Opposes</span></td>
+            <td><span class="stance for">Yes</span></td>
+            <td><span class="stance against">Opposes</span></td>
+            <td><span class="stance against">Opposes</span></td>
+            <td><span class="stance against">Opposes</span></td>
+            <td><span class="stance mixed">Transition fuel</span></td>
+          </tr>
+          <tr>
+            <td>Reverse Prop 47 / harsher penalties</td>
+            <td><span class="stance mixed">Implement Prop 36</span></td>
+            <td><span class="stance for">Yes — reopen prisons</span></td>
+            <td><span class="stance against">Opposes</span></td>
+            <td><span class="stance for">Fully reverse</span></td>
+            <td><span class="stance against">Opposes</span></td>
+            <td><span class="stance mixed">Implement Prop 36</span></td>
+            <td><span class="stance against">Opposes</span></td>
+            <td><span class="stance mixed">Public safety focus</span></td>
+          </tr>
+          <tr>
+            <td>Cooperate with ICE</td>
+            <td><span class="stance against">Limit ICE</span></td>
+            <td><span class="stance for">Full cooperation</span></td>
+            <td><span class="stance against">Abolish ICE</span></td>
+            <td><span class="stance for">Full cooperation</span></td>
+            <td><span class="stance against">Limit ICE</span></td>
+            <td><span class="stance against">Limit ICE</span></td>
+            <td><span class="stance against">Abolish ICE</span></td>
+            <td><span class="stance against">Limit ICE</span></td>
+          </tr>
+          <tr>
+            <td>Force homeless into treatment</td>
+            <td><span class="stance mixed">Voluntary-first</span></td>
+            <td><span class="stance for">Yes</span></td>
+            <td><span class="stance against">Housing-first</span></td>
+            <td><span class="stance for">Yes — mandatory</span></td>
+            <td><span class="stance against">Housing-first</span></td>
+            <td><span class="stance for">Expand mandatory</span></td>
+            <td><span class="stance against">Housing-first</span></td>
+            <td><span class="stance mixed">Focus on treatment beds</span></td>
+          </tr>
+          <tr>
+            <td>Free public college / childcare</td>
+            <td><span class="stance for">Expand aid</span></td>
+            <td><span class="stance against">Opposes</span></td>
+            <td><span class="stance for">Supports</span></td>
+            <td><span class="stance against">Opposes</span></td>
+            <td><span class="stance for">Signature plan</span></td>
+            <td><span class="stance mixed">K-12 focus</span></td>
+            <td><span class="stance for">Universal preschool</span></td>
+            <td><span class="stance mixed">Expand homeownership</span></td>
+          </tr>
+          <tr>
+            <td>Strong opposition to Trump admin</td>
+            <td><span class="stance for">Defining issue</span></td>
+            <td><span class="stance against">Trump-endorsed</span></td>
+            <td><span class="stance for">Strong</span></td>
+            <td><span class="stance against">Aligned</span></td>
+            <td><span class="stance for">Strong</span></td>
+            <td><span class="stance mixed">Pragmatist</span></td>
+            <td><span class="stance for">Strong</span></td>
+            <td><span class="stance for">Strong</span></td>
+          </tr>
+          <tr>
+            <td>Abortion access</td>
+            <td><span class="stance for">Protect</span></td>
+            <td><span class="stance mixed">Defers to states</span></td>
+            <td><span class="stance for">Protect</span></td>
+            <td><span class="stance mixed">Defers to law</span></td>
+            <td><span class="stance for">Protect</span></td>
+            <td><span class="stance for">Protect</span></td>
+            <td><span class="stance for">Protect</span></td>
+            <td><span class="stance for">Protect</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12px; color:var(--muted); margin-top:10px;">Positions distilled from campaign websites, candidate statements, and recent reporting (CalMatters, KQED, KPBS, CNN, NBC). "Mixed" indicates partial agreement or nuance; "—" means the candidate has not taken a clear public position.</p>
+  </section>
+
+  <!-- OTHER RACES -->
+  <section id="races" class="panel">
+    <h2 class="section">Other Statewide Races on the Ballot</h2>
+    <p class="lede">Beyond Governor, Californians choose a new Lieutenant Governor, Secretary of State, Controller, Treasurer, Attorney General, Insurance Commissioner, Superintendent of Public Instruction, and Board of Equalization members.</p>
+
+    <p class="callout" style="margin-top:0;"><b>Tip:</b> Click any candidate's name below for a detailed profile — background, key positions, and campaign website.</p>
+
+    <div class="race-card">
+      <h3>Lieutenant Governor</h3>
+      <div class="who">Succeeds the Governor; presides over the State Senate; sits on UC/CSU boards and the Coastal Commission.</div>
+      <div class="candlist">
+        <button data-cand="fiona-ma"><span class="dot dem"></span><b>Fiona Ma</b> (D)</button>
+        <button data-cand="josh-fryday"><span class="dot dem"></span><b>Josh Fryday</b> (D)</button>
+        <button data-cand="janelle-kellman"><span class="dot dem"></span><b>Janelle Kellman</b> (D)</button>
+        <button data-cand="michael-tubbs"><span class="dot dem"></span><b>Michael Tubbs</b> (D)</button>
+        <button data-cand="tim-myers"><span class="dot dem"></span><b>Tim Myers</b> (D)</button>
+        <button data-cand="david-fennell"><span class="dot rep"></span><b>David Fennell</b> (R)</button>
+        <button data-cand="ebie-lynch"><span class="dot rep"></span><b>Ebie Lynch</b> (R)</button>
+        <button data-cand="alice-stek"><span class="dot pf"></span><b>Alice Stek</b> (P&amp;F)</button>
+        <span class="more">+ Jeyson Lopez (D), Oliver Ma (D), Rakesh Christian (R), David Collenberg (R), Sean Collinson (NPP)</span>
+      </div>
+    </div>
+
+    <div class="race-card">
+      <h3>Attorney General</h3>
+      <div class="who">California's top lawyer; defends state laws; can sue federal government; oversees DOJ and county DAs.</div>
+      <div class="candlist">
+        <button data-cand="rob-bonta"><span class="dot dem"></span><b>Rob Bonta</b> (D) — incumbent</button>
+        <button data-cand="michael-gates"><span class="dot rep"></span><b>Michael E. Gates</b> (R)</button>
+        <button data-cand="marjorie-mikels"><span class="dot green"></span><b>Marjorie Mikels</b> (Green)</button>
+      </div>
+    </div>
+
+    <div class="race-card">
+      <h3>Secretary of State</h3>
+      <div class="who">Chief elections officer; oversees voter registration and campaign finance disclosure.</div>
+      <div class="candlist">
+        <button data-cand="shirley-weber"><span class="dot dem"></span><b>Shirley N. Weber</b> (D) — incumbent</button>
+        <button data-cand="don-wagner"><span class="dot rep"></span><b>Don Wagner</b> (R)</button>
+        <button data-cand="michael-feinstein"><span class="dot green"></span><b>Michael Feinstein</b> (Green)</button>
+        <button data-cand="gary-blenner"><span class="dot green"></span><b>Gary N. Blenner</b> (Green)</button>
+      </div>
+    </div>
+
+    <div class="race-card">
+      <h3>Controller</h3>
+      <div class="who">State's chief fiscal officer; bookkeeper of all public funds; administers payroll and unclaimed property.</div>
+      <div class="candlist">
+        <button data-cand="malia-cohen"><span class="dot dem"></span><b>Malia M. Cohen</b> (D) — incumbent</button>
+        <button data-cand="herb-morgan"><span class="dot rep"></span><b>Herb W. Morgan</b> (R)</button>
+        <button data-cand="meghann-adams"><span class="dot pf"></span><b>Meghann Adams</b> (P&amp;F)</button>
+      </div>
+    </div>
+
+    <div class="race-card">
+      <h3>Treasurer</h3>
+      <div class="who">State's banker; manages investments, bond sales, and pays out state funds.</div>
+      <div class="candlist">
+        <button data-cand="eleni-kounalakis"><span class="dot dem"></span><b>Eleni Kounalakis</b> (D)</button>
+        <button data-cand="anna-caballero"><span class="dot dem"></span><b>Anna M. Caballero</b> (D)</button>
+        <button data-cand="tony-vazquez"><span class="dot dem"></span><b>Tony Vazquez</b> (D)</button>
+        <button data-cand="jennifer-hawks"><span class="dot rep"></span><b>Jennifer Hawks</b> (R)</button>
+        <button data-cand="david-serpa"><span class="dot rep"></span><b>David Serpa</b> (R)</button>
+        <button data-cand="glenn-turner"><span class="dot green"></span><b>Glenn Turner</b> (Green)</button>
+      </div>
+    </div>
+
+    <div class="race-card">
+      <h3>Insurance Commissioner</h3>
+      <div class="who">Regulates the state's $300+ billion insurance industry — increasingly critical given the home insurance crisis.</div>
+      <div class="candlist">
+        <button data-cand="ben-allen"><span class="dot dem"></span><b>Ben Allen</b> (D)</button>
+        <button data-cand="steven-bradford"><span class="dot dem"></span><b>Steven Bradford</b> (D)</button>
+        <button data-cand="jane-kim"><span class="dot dem"></span><b>Jane Kim</b> (D)</button>
+        <button data-cand="patrick-wolff"><span class="dot dem"></span><b>Patrick Wolff</b> (D)</button>
+        <button data-cand="stacy-korsgaden"><span class="dot rep"></span><b>Stacy Korsgaden</b> (R)</button>
+        <button data-cand="merritt-farren"><span class="dot rep"></span><b>Merritt Farren</b> (R)</button>
+        <button data-cand="robert-howell"><span class="dot rep"></span><b>Robert P. Howell</b> (R)</button>
+        <button data-cand="sean-lee"><span class="dot rep"></span><b>Sean Lee</b> (R)</button>
+        <button data-cand="eric-aarnio"><span class="dot rep"></span><b>Eric Thor Aarnio</b> (R)</button>
+        <button data-cand="lalo-vargas"><span class="dot pf"></span><b>Eduardo "Lalo" Vargas</b> (P&amp;F)</button>
+      </div>
+    </div>
+
+    <div class="race-card">
+      <h3>Superintendent of Public Instruction</h3>
+      <div class="who">Nonpartisan office leading California's $150B K-12 system. Tony Thurmond is termed out.</div>
+      <div class="candlist">
+        <button data-cand="richard-barrera"><span class="dot np"></span><b>Richard Barrera</b></button>
+        <button data-cand="al-muratsuchi"><span class="dot np"></span><b>Al Muratsuchi</b></button>
+        <button data-cand="josh-newman"><span class="dot np"></span><b>Josh Newman</b></button>
+        <button data-cand="anthony-rendon"><span class="dot np"></span><b>Anthony Rendon</b></button>
+        <button data-cand="sonja-shaw"><span class="dot np"></span><b>Sonja Shaw</b></button>
+        <button data-cand="gus-mattammal"><span class="dot np"></span><b>Gus Mattammal</b></button>
+        <button data-cand="ainye-long"><span class="dot np"></span><b>Ainye Long</b></button>
+        <button data-cand="frank-lara"><span class="dot np"></span><b>Frank Lara</b></button>
+        <button data-cand="nichelle-henderson"><span class="dot np"></span><b>Nichelle M. Henderson</b></button>
+        <span class="more">+ Wendy Castaneda Leal</span>
+      </div>
+    </div>
+
+    <div class="race-card">
+      <h3>Board of Equalization</h3>
+      <div class="who">Elected tax commission with four district seats; oversees property tax assessment and special taxes (alcohol, insurers, railroads). Click candidates for full profiles.</div>
+      <div class="candlist">
+        <button data-cand="nelson-esparza"><span class="dot dem"></span><b>Nelson Esparza</b> (D, Dist 1)</button>
+        <button data-cand="shannon-grove"><span class="dot rep"></span><b>Shannon Grove</b> (R, Dist 1)</button>
+        <button data-cand="donald-williamson"><span class="dot dem"></span><b>Donald Williamson</b> (D, Dist 1)</button>
+        <button data-cand="sally-lieber"><span class="dot dem"></span><b>Sally J. Lieber</b> (D, Dist 2)</button>
+        <button data-cand="john-pimentel"><span class="dot dem"></span><b>John Pimentel</b> (D, Dist 2)</button>
+        <button data-cand="bill-shireman"><span class="dot rep"></span><b>Bill Shireman</b> (R, Dist 2)</button>
+        <button data-cand="mike-gipson"><span class="dot dem"></span><b>Mike Gipson</b> (D, Dist 3)</button>
+        <button data-cand="yvonne-yiu"><span class="dot dem"></span><b>Yvonne Yiu</b> (D, Dist 3)</button>
+        <button data-cand="tom-umberg"><span class="dot dem"></span><b>Tom Umberg</b> (D, Dist 4)</button>
+        <button data-cand="cody-petterson"><span class="dot dem"></span><b>Cody Petterson</b> (D, Dist 4)</button>
+        <button data-cand="martin-arias"><span class="dot dem"></span><b>Martín Arias</b> (D, Dist 4)</button>
+        <button data-cand="denis-bilodeau"><span class="dot rep"></span><b>Denis Bilodeau</b> (R, Dist 4)</button>
+        <button data-cand="gardner-osborne"><span class="dot lib"></span><b>Gardner Osborne</b> (Lib, Dist 4)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="candModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle"></h2>
+        <div class="role" id="modalRole"></div>
+        <div class="meta" id="modalMeta"></div>
+        <button class="modal-close" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- PROPS -->
+  <section id="props" class="panel">
+    <h2 class="section">Statewide Ballot Measures</h2>
+    <div class="callout">
+      <b>Heads up — these are on the November 3, 2026 General Election ballot, not the June primary.</b> California&apos;s June 2 primary contains <em>no statewide ballot measures</em> — only candidates. The three measures below have been certified by the Secretary of State for the November ballot.
+    </div>
+    <p class="lede">All three measures are legislatively referred (placed by the Legislature, not by signature petition). Click "Read the full text" on any measure to see the official bill text from the California Secretary of State.</p>
+
+    <div class="prop">
+      <h3>ACA 13 — Voting Thresholds for Initiatives</h3>
+      <div class="what">Assembly Constitutional Amendment by Asm. Chris Ward (D-San Diego). Officially titled "Protect and Retain the Majority Vote Act."</div>
+      <p><b>What it does:</b> If voters pass a future initiative that would require a higher-than-majority vote to approve other state or local measures, that same higher threshold would also apply to the initiative itself. Also constitutionally authorizes local governments to put advisory questions on the ballot.</p>
+      <div class="yes-no">
+        <div class="y"><b>A YES vote means:</b> Initiatives that raise voting thresholds (above a simple majority) must themselves clear that higher threshold to pass.</div>
+        <div class="n"><b>A NO vote means:</b> Such initiatives can still pass with a simple majority — even if they would require future measures to need supermajorities.</div>
+      </div>
+      <details class="prop-fulltext">
+        <summary>Read the full text of ACA 13</summary>
+        <div class="legal">
+          <h4>Legislative Counsel's Digest</h4>
+          <p>The California Constitution provides that a proposed constitutional amendment and a statewide initiative measure each take effect only if approved by a majority of the votes cast on the amendment or measure.</p>
+          <p>This measure would further provide that an initiative measure that includes one or more provisions that would amend the Constitution to increase the voter approval requirement to adopt any state or local measure would be approved by the voters only if the proportion of votes cast in favor of the initiative measure is equal to or greater than the highest voter approval requirement that the initiative measure would impose. The measure would specify that this voter approval requirement would apply to statewide initiative measures that appear on the ballot on or after January 1, 2024.</p>
+          <p>The California Constitution also permits initiative and referendum powers to be exercised by the voters of each city or county under procedures provided by the Legislature.</p>
+          <p>This measure would expressly authorize a local governing body to hold an advisory vote concerning any issue of governance for the purpose of allowing voters within the jurisdiction to voice their opinions on the issue. The measure would specify that an advisory question is approved only if a majority of the votes cast on the question are in favor.</p>
+          <p>This measure would further declare that its provisions are severable and that if any provision is held invalid, the other provisions of the act remain valid, as specified.</p>
+
+          <h4>Findings (WHEREAS clauses)</h4>
+          <p>"In an era of special interests and others attempting to manipulate the electoral process, it is important to preserve the fundamental right of California citizens to approve statewide initiative statutes and referenda by a majority vote;</p>
+          <p>Initiative measures proposing to amend the Constitution to increase the vote requirement above a majority vote to pass other state and local measures violate the principle of majority rule;</p>
+          <p>Citizens have a substantial interest in voicing their opinions on issues of local governance and must be allowed to approve local advisory measures by majority vote;</p>
+          <p>The provisions of this measure are not intended to reverse or invalidate provisions of the Constitution in effect before January 1, 2024, including the provisions of Proposition 13 of 1978."</p>
+
+          <h4>New Constitutional Text — Article II, Section 10.5 (added)</h4>
+          <pre>Sec. 10.5. (a) Except as provided in subdivision (b), a statewide initiative statute or referendum is approved if a majority of the votes cast on the measure are in favor.
+
+(b) Notwithstanding Section 4 of Article XVIII or any other provision of the Constitution, an initiative measure that includes one or more provisions that amend the Constitution to increase the voter approval requirement to adopt any state or local measure is approved by the voters only if the proportion of votes cast in favor of the initiative measure is equal to or greater than the highest voter approval requirement that the initiative measure would impose for the adoption of any state or local measure.
+
+(c) This section applies to all statewide initiative measures submitted to the electors on or after January 1, 2024, including measures that appear on the ballot at the same election at which the measure adding this section is approved by the electors.</pre>
+
+          <h4>New Constitutional Text — Article XI, Section 7.8 (added)</h4>
+          <pre>Sec. 7.8. At any election, pursuant to procedures that the Legislature shall provide, a local governing body may hold an advisory vote concerning any issue of governance for the purpose of allowing voters within the jurisdiction to voice their opinions on the issue. An advisory question is approved only if a majority of the votes cast on the question are in favor. The results of the advisory vote shall in no manner be controlling on the sponsoring local governing body.</pre>
+
+          <a class="source-link" href="https://elections.cdn.sos.ca.gov/ballot-measures/pdf/aca-13.pdf" target="_blank" rel="noopener">Official PDF from CA Secretary of State →</a>
+        </div>
+      </details>
+    </div>
+
+    <div class="prop">
+      <h3>SCA 1 — Recall Reform for State Officers</h3>
+      <div class="what">Senate Constitutional Amendment by Sen. Josh Newman (D-Fullerton). Amends Sections 15 and 17 of Article II and Section 10 of Article V of the California Constitution.</div>
+      <p><b>What it does:</b> Eliminates the simultaneous "successor election" when a state officer is recalled. A recall ballot would now ask only one question: should this person be recalled? If yes, the vacancy is filled the same way it would be if the official died or resigned — for the Governor, that means the Lieutenant Governor succeeds for the remainder of the term. Also removes the prohibition against the recalled officer running again at any special election.</p>
+      <div class="yes-no">
+        <div class="y"><b>A YES vote means:</b> Recall elections become a single yes/no vote; gubernatorial succession follows the same rules as any other vacancy (Lt. Gov. takes over).</div>
+        <div class="n"><b>A NO vote means:</b> Keep the current two-part recall ballot (oust the incumbent + pick replacement on the same ballot — the system that gave California Gov. Schwarzenegger in 2003).</div>
+      </div>
+      <details class="prop-fulltext">
+        <summary>Read the full text of SCA 1</summary>
+        <div class="legal">
+          <h4>Legislative Counsel's Digest (summarized from official bill)</h4>
+          <p>The California Constitution provides that an election to determine whether to recall an officer and, if appropriate, to elect a successor shall be called by the Governor and held not less than 60 days nor more than 80 days from the date of certification of sufficient signatures.</p>
+          <p>This measure would <b>eliminate the successor election</b> for a recalled state officer and would instead provide, in the event an officer is removed in a recall election, that <b>the office will remain vacant until it is filled in accordance with the Constitution and statute.</b> The measure would also repeal the prohibition against the recalled state officer from being a candidate to fill the office at a special election.</p>
+
+          <h4>Key Provisions</h4>
+          <p><b>Article II, Section 15 (amended):</b> Recall ballots will contain only one question — whether to recall the officer. If recall succeeds, the office is filled per ordinary succession rules. If a recall of the Governor and Secretary of State are initiated at the same time, the recall duties of both offices shall be performed by the Controller.</p>
+          <p><b>Article II, Section 17 (amended):</b> Reassigns recall-administration duties when the officer being recalled is the one who would normally administer the recall (Governor or Secretary of State).</p>
+          <p><b>Article V, Section 10 (amended):</b> If the Governor is removed from office by recall, the Lieutenant Governor shall become Governor for the remainder of the unexpired term.</p>
+
+          <h4>Why this matters</h4>
+          <p>Under current law (last used in the 2003 Schwarzenegger recall of Gov. Davis, and the 2021 unsuccessful attempt to recall Gov. Newsom), recall ballots contain two questions: (1) should the official be removed, and (2) who should replace them? This creates a scenario where a replacement could win with far fewer votes than the incumbent received in opposing recall. SCA 1 ends that.</p>
+
+          <h4>Supporters & Opponents</h4>
+          <p>Supporters: Lt. Governor Eleni Kounalakis (D), Secretary of State Shirley Weber (D), California Common Cause, League of Women Voters of California.</p>
+          <p>Opponents: Election Integrity Project California, Inc.</p>
+          <p>Legislative vote: Senate 31–7 (Feb 2024) and 32–8 (Aug 2024); Assembly 59–17 (Aug 2024).</p>
+
+          <a class="source-link" href="https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240SCA1" target="_blank" rel="noopener">Official bill text on leginfo.legislature.ca.gov →</a>
+          <br>
+          <a class="source-link" href="https://elections.cdn.sos.ca.gov/ballot-measures/pdf/sca-1-24.pdf" target="_blank" rel="noopener">Official Secretary of State PDF →</a>
+        </div>
+      </details>
+    </div>
+
+    <div class="prop">
+      <h3>SB 42 — California Fair Elections Act of 2026 (Public Campaign Financing)</h3>
+      <div class="what">Statute by Sen. Tom Umberg (D-Santa Ana), Sen. Ben Allen, and Asm. Alex Lee. Amends Sections 85300 and 85320 of the Government Code. Sponsored by the California Clean Money Campaign, Common Cause, and League of Women Voters.</div>
+      <p><b>What it does:</b> Repeals California&apos;s 1988 statewide ban (Prop 73) on public financing of political campaigns. Authorizes — but does not require — state and local governments to set up public-financing programs, provided they include spending limits, strict eligibility criteria (small-dollar contributions from district residents), and bans on using public funds for legal fees or personal-loan repayments. Also strengthens penalties for foreign-government interference in California elections.</p>
+      <div class="yes-no">
+        <div class="y"><b>A YES vote means:</b> Public funding of campaigns becomes legal across California; cities, counties, and the state can adopt their own programs with required safeguards.</div>
+        <div class="n"><b>A NO vote means:</b> The 1988 statewide ban stays in place; only the five existing charter cities with grandfathered programs can keep theirs.</div>
+      </div>
+      <details class="prop-fulltext">
+        <summary>Read the full text of SB 42</summary>
+        <div class="legal">
+          <h4>Legislative Counsel's Digest</h4>
+          <p>Existing law, the Political Reform Act of 1974, prohibits a public officer from expending, and a candidate from accepting, public moneys for the purpose of seeking elective office.</p>
+          <p>This bill would <b>remove prohibitions imposed on a public officer or candidate to expend or accept public funds</b> for the purpose of seeking elective office unless the funds are earmarked by a state or local entity for education, transportation, or public safety. The bill would require candidates to abide by specified expenditure limits and meet strict criteria to qualify for public funds. The bill would <b>prohibit public funds from being used to pay legal defense fees or fines or to repay personal loans to their campaign.</b></p>
+          <p>The bill would permit a statute, ordinance, or charter to establish standards to increase the expenditure limits for each qualified, voluntarily participating candidate pursuant to a specified formula. The bill would provide that the Fair Political Practices Commission is not responsible for administering or enforcing a system of public funding of candidates established by a local governmental agency.</p>
+          <p>Existing law prohibits a foreign government or foreign principal from making a contribution, expenditure, or independent expenditure in connection with the qualification or support of, or opposition to, any state or local ballot measure or in connection with the election of a candidate to state or local office. This bill would <b>increase the misdemeanor fine to be at least equal to the amount contributed or expended, up to three times that amount.</b></p>
+
+          <h4>Findings &amp; Declarations (excerpts)</h4>
+          <p>"All citizens should be able to make their voices heard in the political process and hold their elected officials accountable... Elections for local or state elective office should be fair, open, and competitive."</p>
+          <p>"The increasing costs of political campaigns can force candidates to rely on large contributions from wealthy donors and special interests, which can give those wealthy donors and special interests disproportionate influence over governmental decisions... Such disproportionate influence can undermine the public&apos;s trust that public officials are performing their duties in an impartial manner."</p>
+          <p>"Citizen-funded election programs encourage competition by reducing the financial advantages of incumbency and making it possible for citizens from all walks of life, not only those with connections to wealthy donors or special interests, to run for office."</p>
+
+          <h4>Key Statutory Text — Government Code §85300 (amended)</h4>
+          <pre>(a) A public officer shall not expend, and a candidate shall not accept, any public funds for the purpose of seeking elective office if the funds are earmarked by any state or local entity for education, transportation, or public safety.
+
+(b) Candidates shall abide by expenditure limits and meet strict criteria to qualify for public funds.
+
+(c) Public funds shall not be utilized to pay legal defense fees or fines.
+
+(d)(1) A candidate shall not, at any time, use public funds to repay a personal loan to their campaign.
+   (2) A candidate who receives public funds for their campaign shall not, after their campaign ends, use any source of funds to repay a personal loan to their campaign.</pre>
+
+          <h4>"Strict criteria" requirement (§85300(e)(7))</h4>
+          <p>To qualify for public funds, candidates must demonstrate broad-based support — for example, by receiving small-dollar contributions or vouchers from a specified number of voting-age residents. The largest contribution that can be counted toward a small-dollar threshold is <b>$10</b>. Statutes cannot require candidates to collect signatures or raise a specified total dollar amount of more than $10 per contributor.</p>
+
+          <h4>Non-discrimination &amp; agency role</h4>
+          <p><b>(g)</b> Public-funding statutes, charters, ordinances, and resolutions <b>shall not discriminate based on party or according to whether a candidate is a challenger or an incumbent.</b></p>
+          <p><b>(h)</b> The Fair Political Practices Commission is not responsible for the administration or enforcement of a local public-funding system.</p>
+
+          <h4>Foreign-influence enforcement — Government Code §85320 (amended)</h4>
+          <p>Strengthens existing ban on contributions from foreign governments, foreign principals, and (under the AB 953 conforming amendment) foreign nationals. Violations remain misdemeanors but now carry a fine of <b>at least the amount contributed/expended, up to three times that amount.</b></p>
+
+          <a class="source-link" href="https://elections.cdn.sos.ca.gov/ballot-measures/pdf/sb-42.pdf" target="_blank" rel="noopener">Official PDF from CA Secretary of State →</a>
+        </div>
+      </details>
+    </div>
+
+    <div class="callout">
+      <b>Local June 2 measures:</b> While there are no statewide measures on the June primary, 113 separate local ballot measures will appear in 34 California counties — school bonds, parcel taxes, data-center moratoriums, election-administration rules, and more. Check your county registrar&apos;s site for items specific to your address.
+    </div>
+  </section>
+
+  <!-- HOW TO VOTE -->
+  <section id="vote" class="panel">
+    <h2 class="section">How to Vote</h2>
+    <p class="lede">California makes it easy. Every active registered voter automatically receives a vote-by-mail ballot, with multiple ways to return it.</p>
+
+    <div class="vote-grid">
+      <div class="vote-card">
+        <h4>📅 Key Dates</h4>
+        <p><b>May 4:</b> County registrars start mailing ballots.</p>
+        <p><b>May 18:</b> Last day to register to vote.</p>
+        <p><b>June 2:</b> Election Day — polls open 7 a.m. – 8 p.m.</p>
+      </div>
+      <div class="vote-card">
+        <h4>✅ Am I Registered?</h4>
+        <p>Check status anytime at <a href="https://voterstatus.sos.ca.gov" target="_blank">voterstatus.sos.ca.gov</a></p>
+        <p>Same-day registration is available at any voting location.</p>
+      </div>
+      <div class="vote-card">
+        <h4>📬 Vote by Mail</h4>
+        <p>Drop your ballot in any USPS mailbox (postage paid) — postmarked by June 2.</p>
+        <p>Or use an official drop box — open until 8 p.m. on Election Day.</p>
+      </div>
+      <div class="vote-card">
+        <h4>🗳 Vote in Person</h4>
+        <p>Find your polling place: <a href="https://www.sos.ca.gov/elections/polling-place" target="_blank">sos.ca.gov/elections/polling-place</a></p>
+        <p>You can vote at any vote center in your county (in counties that use them).</p>
+      </div>
+      <div class="vote-card">
+        <h4>📖 Official Voter Guide</h4>
+        <p>The full state guide is at <a href="https://voterguide.sos.ca.gov/" target="_blank">voterguide.sos.ca.gov</a></p>
+        <p>Available in 10 languages plus audio + ASL versions.</p>
+      </div>
+      <div class="vote-card">
+        <h4>⚖️ Top-Two Rules</h4>
+        <p>The two highest vote-getters in each race advance to November — regardless of party.</p>
+        <p>You may vote for any candidate, regardless of your own party registration.</p>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h3>📚 Sources &amp; Bias Transparency</h3>
+      <p class="intro">This dashboard combines official government sources, nonpartisan reference outlets, news reporting, candidates' own campaign sites, and polling. Below is a transparent accounting of every source class used — including the political lean of each — so you can weigh the information accordingly.</p>
+
+      <details open>
+        <summary>How sources are rated</summary>
+        <div>
+          <p style="font-size:13px; margin:6px 0;">Bias and reliability ratings below come from two independent media-watchdog organizations: <a href="https://www.allsides.com/media-bias/media-bias-chart" target="_blank">AllSides</a> (uses editorial review + blind reader surveys to place outlets on a left↔right scale, rated Center themselves) and <a href="https://mediabiasfactcheck.com/" target="_blank">Media Bias/Fact Check</a> (rates both bias and factual reliability). Where the two disagree, both are noted.</p>
+          <p style="font-size:13px; margin:6px 0; color:var(--muted);"><b>Important:</b> "Lean Left" or "Lean Right" describes editorial tendency — not unreliability. Most outlets cited here are rated <em>High</em> or <em>Very High</em> on factual reporting. The point of labeling lean is so you can read accordingly, not to dismiss any source.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Official / nonpartisan sources (used for facts &amp; ballot text)</summary>
+        <div>
+          <table class="bias">
+            <thead><tr><th>Source</th><th>Lean</th><th>Used For</th></tr></thead>
+            <tbody>
+              <tr><td><a href="https://voterguide.sos.ca.gov/" target="_blank">CA Secretary of State Voter Guide</a></td><td><span class="lean official">Official</span></td><td>Candidate list, candidate statements, election dates</td></tr>
+              <tr><td><a href="https://leginfo.legislature.ca.gov/" target="_blank">leginfo.legislature.ca.gov</a></td><td><span class="lean official">Official</span></td><td>Full bill text of ACA 13, SCA 1, SB 42</td></tr>
+              <tr><td><a href="https://elections.cdn.sos.ca.gov/ballot-measures/" target="_blank">CA SoS Ballot Measure PDFs</a></td><td><span class="lean official">Official</span></td><td>Authoritative measure text and digests</td></tr>
+              <tr><td><a href="https://ballotpedia.org/" target="_blank">Ballotpedia</a></td><td><span class="lean center">Center / Least Biased</span></td><td>Candidate biographies, election history, incumbents</td></tr>
+              <tr><td><a href="https://calmatters.org/" target="_blank">CalMatters</a></td><td><span class="lean center">Center (AllSides, low conf.)</span></td><td>California-focused nonprofit reporting; race overviews, dropouts</td></tr>
+              <tr><td><a href="https://www.kqed.org/" target="_blank">KQED</a></td><td><span class="lean center">Center (AllSides, low conf.)</span></td><td>Bay Area NPR affiliate; race coverage, polling explainers</td></tr>
+              <tr><td><a href="https://www.kpbs.org/" target="_blank">KPBS</a></td><td><span class="lean lean-left">Lean Left (public radio)</span></td><td>San Diego PBS/NPR affiliate; race explainers</td></tr>
+              <tr><td><a href="https://laist.com/" target="_blank">LAist (KPCC)</a></td><td><span class="lean lean-left">Lean Left (public radio)</span></td><td>LA public-radio voter guides</td></tr>
+              <tr><td><a href="https://edsource.org/" target="_blank">EdSource</a></td><td><span class="lean center">Center (education-focused)</span></td><td>Superintendent of Public Instruction race profiles</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details>
+        <summary>News sources (national &amp; California-focused)</summary>
+        <div>
+          <p style="font-size:12px; color:var(--muted); margin: 6px 0;">All rated High or Very High on factual reporting by Media Bias/Fact Check.</p>
+          <table class="bias">
+            <thead><tr><th>Source</th><th>Lean (AllSides / MBFC)</th><th>Used For</th></tr></thead>
+            <tbody>
+              <tr><td>CNN</td><td><span class="lean left">Left</span></td><td>Trump endorsement of Hilton; Swalwell scandal reporting; debate recaps</td></tr>
+              <tr><td>NBC News</td><td><span class="lean lean-left">Lean Left</span></td><td>Debate coverage; race developments</td></tr>
+              <tr><td>San Francisco Chronicle</td><td><span class="lean left">Left (low conf.)</span></td><td>Endorsement of Porter; Swalwell investigative reporting</td></tr>
+              <tr><td>Sacramento Bee / McClatchy CA</td><td><span class="lean lean-left">Lean Left (low conf.)</span></td><td>Editorial board endorsement of Porter</td></tr>
+              <tr><td>SF Standard</td><td><span class="lean center">Center</span></td><td>Final-debate analysis</td></tr>
+              <tr><td>ABC News (ABC7)</td><td><span class="lean lean-left">Lean Left</span></td><td>Hilton interview; race coverage</td></tr>
+              <tr><td>PBS NewsHour</td><td><span class="lean center">Center (Lean Left per some raters)</span></td><td>Race overviews</td></tr>
+              <tr><td>Fortune</td><td><span class="lean center">Center</span></td><td>Steyer billionaire-tax profile</td></tr>
+              <tr><td>Deadline</td><td><span class="lean center">Center / entertainment</span></td><td>Becerra Hollywood/film-incentive coverage</td></tr>
+              <tr><td>CBS Los Angeles</td><td><span class="lean lean-left">Lean Left</span></td><td>Newsom election bill signings</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details>
+        <summary>Polling sources</summary>
+        <div>
+          <table class="bias">
+            <thead><tr><th>Source</th><th>Lean / Reliability</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td><a href="https://emersoncollegepolling.com/" target="_blank">Emerson College Polling</a></td><td><span class="lean center">Least Biased (MBFC); A-/High reliability</span></td><td>FiveThirtyEight ranked them 4th-best pollster in 2020 primaries. Historical ~0.8 pt Democratic lean per post-2020 review of 201 state polls. Uses text-to-web + IVR + opt-in panels.</td></tr>
+              <tr><td><a href="https://www.realclearpolling.com/" target="_blank">RealClearPolling</a></td><td><span class="lean lean-right">Lean Right (parent site)</span></td><td>Aggregates polls from multiple firms; the <em>aggregation</em> is methodologically straightforward but the parent RealClearPolitics has a Lean Right editorial line per AllSides.</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:12px; color:var(--muted); margin: 8px 0 0;">Polling caveat: With 60+ candidates and ~20% undecided voters, the difference between #1 and #4 in current polls is often inside the ±3% margin of error.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Campaign sites (used for candidates' own stated positions)</summary>
+        <div>
+          <p style="font-size:13px; margin:6px 0;">For each top candidate's "Key Positions" I drew from <b>their own official campaign sites and their official voter-guide statement</b>. These are <span class="lean partisan">Inherently Partisan</span> — they describe what each candidate <em>says</em> they will do, framed in the most favorable terms. Major sites used:</p>
+          <p style="font-size:12px; color:var(--muted); margin:6px 0;">xavierbecerra2026.com · stevehiltonforgovernor.com · tomsteyer.com · biancoforgovernor.com · katieporter.com · mahanforcalifornia.com · tonythurmond.com · antonio2026.com · bettyyee.com · joshfryday.com · fionama.com · michaeltubbsforca.com · janellekellman.com · robbonta.com · drshirleyweber.com · gates4ag.com · eleniforca.com · benallenca.com · janekim.org · barreraforedu.com · alforcaliforniaschools.com · anthonyrendon.org · shawforca.com — plus many others linked from each candidate&apos;s modal/card.</p>
+          <p style="font-size:13px; margin:6px 0;">Where a position was characterized rather than quoted, I tried to use the nonpartisan sources (CalMatters, KPBS, Ballotpedia) for the framing. The <b>Side-by-Side Compare</b> table relies primarily on these third-party summaries rather than candidate self-description.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Known limitations &amp; what this dashboard does NOT do</summary>
+        <div>
+          <ul style="font-size:13px; padding-left:18px; margin:6px 0;">
+            <li><b>Not an endorsement.</b> No candidate, party, or ballot measure is being recommended. The bias labels above are descriptive, not judgmental.</li>
+            <li><b>Not exhaustive.</b> 63 candidates filed for Governor; deep profiles are only included for the 9 polling above 1%.</li>
+            <li><b>Positions are summarized.</b> Always read a candidate's own platform before voting. The "Key Positions" lists are necessarily condensed.</li>
+            <li><b>Polling is a snapshot.</b> Numbers reflect mid-May 2026 averages; California's open primary often produces surprises.</li>
+            <li><b>Local measures excluded.</b> 113 local ballot measures across 34 counties on the June 2 primary aren&apos;t covered here — check your county registrar.</li>
+            <li><b>Did not verify allegations.</b> The Swalwell sexual-misconduct allegations are reported facts (CNN, SF Chronicle); they are not adjudicated facts. Swalwell denies them. The Becerra chief-of-staff theft case is a court fact; Becerra has not been charged.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>For the most up-to-date info, go directly to:</summary>
+        <div>
+          <p style="font-size:13px; margin:6px 0;">
+            <a href="https://voterguide.sos.ca.gov/" target="_blank">CA Secretary of State Voter Guide</a> ·
+            <a href="https://voterstatus.sos.ca.gov" target="_blank">Check your voter registration</a> ·
+            <a href="https://calmatters.org/california-voter-guide-2026/" target="_blank">CalMatters 2026 Voter Guide</a> ·
+            <a href="https://ballotpedia.org/California_elections,_2026" target="_blank">Ballotpedia 2026 CA Elections</a> ·
+            <a href="https://www.kqed.org/voterguide/california" target="_blank">KQED Voter Guide</a>
+          </p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // Tabs
+  const tabs = document.querySelectorAll('nav.tabs button');
+  const panels = document.querySelectorAll('.panel');
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => x.classList.remove('active'));
+    panels.forEach(p => p.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById(t.dataset.target).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (t.dataset.target === 'overview') animateBars();
+  }));
+
+  // Animate poll bars
+  function animateBars() {
+    document.querySelectorAll('.poll-row .bar > div').forEach(b => {
+      const pct = b.dataset.pct;
+      b.style.width = '0%';
+      setTimeout(() => { b.style.width = pct + '%'; }, 100);
+    });
+  }
+  animateBars();
+
+  // Candidate search/filter
+  const search = document.getElementById('candSearch');
+  const chips = document.querySelectorAll('.filter-bar .chip');
+  let activeParty = 'all';
+  let activeQuery = '';
+
+  chips.forEach(c => c.addEventListener('click', () => {
+    chips.forEach(x => x.classList.remove('active'));
+    c.classList.add('active');
+    activeParty = c.dataset.party;
+    applyFilter();
+  }));
+
+  search.addEventListener('input', e => {
+    activeQuery = e.target.value.toLowerCase().trim();
+    applyFilter();
+  });
+
+  function applyFilter() {
+    document.querySelectorAll('#candCards .card').forEach(card => {
+      const matchesParty = activeParty === 'all' || card.dataset.party === activeParty;
+      const matchesName = !activeQuery || card.dataset.name.includes(activeQuery);
+      card.style.display = (matchesParty && matchesName) ? '' : 'none';
+    });
+  }
+
+  // ====== Other-Race candidate profiles ======
+  const candidates = {
+    // ===== Lt. Governor =====
+    'fiona-ma': {
+      name: 'Fiona Ma', party: 'Democratic', role: 'Lieutenant Governor', tag: 'Current State Treasurer',
+      bio: 'Daughter of immigrants and current California State Treasurer (since 2019). Former state Assemblymember and chair of the Assembly Select Committee on Domestic Violence.',
+      priorities: [
+        'Defend immigrants and women — top stated priority',
+        'Protect birthright citizenship from federal challenges',
+        'Hold ICE accountable for excessive force',
+        'On the Coastal Commission: fight federal offshore-drilling reopening',
+        'Freeze CSU/UC tuition for middle-class families',
+        'Protect reproductive health funding (continued $$ for Title X gap)'
+      ],
+      web: 'https://www.fionama.com'
+    },
+    'josh-fryday': {
+      name: 'Josh Fryday', party: 'Democratic', role: 'Lieutenant Governor', tag: 'Newsom Cabinet member',
+      bio: 'Navy JAG veteran, former mayor of Novato, and California\'s Chief Service Officer in the Newsom administration. Father of three public-school kids; only LG candidate endorsed by both major teachers unions.',
+      priorities: [
+        'Stop Trump misuse of National Guard / "ICE army" in California',
+        'Block new offshore oil drilling via Coastal & State Lands commissions',
+        'Double clean-energy production to cut electric bills',
+        'Build more housing and reduce cost of living for working families',
+        'Defend democracy and Rule of Law (testified vs. Guantanamo abuses)'
+      ],
+      web: 'https://www.joshfryday.com'
+    },
+    'janelle-kellman': {
+      name: 'Janelle Kellman', party: 'Democratic', role: 'Lieutenant Governor', tag: 'Sausalito Mayor',
+      bio: 'Environmental lawyer and climate-risk expert who founded the Center for Sea Rise Solutions. As Mayor of Sausalito, she declared an emergency on homelessness and cut local unsheltered numbers by more than half.',
+      priorities: [
+        'Cut electricity bills in half over 10 years by reforming fire-prevention funding',
+        'Invest in disaster preparedness to stabilize the home insurance market',
+        'Expand career-aligned vocational tracks at community colleges',
+        'Make community colleges free for all California residents',
+        'Use her climate-risk background to drive infrastructure investment'
+      ],
+      web: 'https://janellekellman.com'
+    },
+    'michael-tubbs': {
+      name: 'Michael Tubbs', party: 'Democratic', role: 'Lieutenant Governor', tag: 'Former Stockton Mayor',
+      bio: 'Grew up poor, raised by single mom; attended Stanford; elected Mayor of Stockton at 26 just after the city\'s bankruptcy. Best known nationally for launching the country\'s first city-level guaranteed-income pilot.',
+      priorities: [
+        'Lower cost of higher education (vocational and college)',
+        'Build affordable housing with new, "outside-the-box" approaches',
+        'Champion guaranteed income to end poverty and prevent homelessness',
+        'Drive accountability and accelerate proven solutions',
+        'Endorsed by SEIU California and the Working Families Party'
+      ],
+      web: 'https://michaeltubbsforca.com'
+    },
+    'tim-myers': {
+      name: 'Tim Myers', party: 'Democratic', role: 'Lieutenant Governor', tag: 'OneRepublic co-founder',
+      bio: 'President of Californians For Climate Change and a co-founder of the multi-platinum band OneRepublic. Studied at Harvard; helped pass Prop 28 expanding music & arts education.',
+      priorities: [
+        'Affordability and cleaning up homelessness',
+        'Bring back tech jobs and raise wages',
+        'Lower crime; people-first platform',
+        'Refuses PAC money — "public service should never be bought"',
+        'Defend protesters and oppose ICE excessive force (anti-Trump activism)'
+      ],
+      web: null
+    },
+    'david-fennell': {
+      name: 'David Fennell', party: 'Republican', role: 'Lieutenant Governor', tag: 'Business/farming/tech',
+      bio: 'Republican with background in business, farming, and tech. Frames himself as a real-world operator running to restore the "California dream."',
+      priorities: [
+        'Audit Sacramento to eliminate waste, fraud, and abuse',
+        'On State Lands Commission: secure water for farmers',
+        'Manage forests/lands to prevent and rebuild from wildfires',
+        'Fight for quality K-12 education preparing students for the workforce',
+        'Restore California to prosperity through deregulation'
+      ],
+      web: 'https://www.fennellforcalifornia.com'
+    },
+    'ebie-lynch': {
+      name: 'Ebie Lynch', party: 'Republican', role: 'Lieutenant Governor', tag: 'Veteran, Nurse',
+      bio: 'Self-described "Advocate, Veteran, Nurse." Running on a "California First" message.',
+      priorities: [
+        'California-first messaging',
+        'Limited detailed policy material released in voter guide'
+      ],
+      web: 'https://www.ebielynchforcalifornia.com'
+    },
+    'alice-stek': {
+      name: 'Alice Stek', party: 'Peace and Freedom', role: 'Lieutenant Governor', tag: 'Socialist physician',
+      bio: 'OBGYN and HIV specialist with a 32-year career in California\'s healthcare system; self-described socialist running on the Left Unity Slate.',
+      priorities: [
+        'Socialized single-payer healthcare for all',
+        'Tax billionaires; major redistribution',
+        '"A California for the people, not the billionaires"',
+        'Part of the Left Unity Slate'
+      ],
+      web: 'https://www.alicestek4ca.com'
+    },
+
+    // ===== Attorney General =====
+    'rob-bonta': {
+      name: 'Rob Bonta', party: 'Democratic', role: 'Attorney General', tag: 'Incumbent',
+      bio: 'California Attorney General since 2021 (appointed by Newsom; elected 2022). Former Assemblymember from Alameda. Has filed or joined more than 50 lawsuits against the second Trump administration.',
+      priorities: [
+        'Stop unlawful federal power grabs; lead multi-state litigation',
+        'Defend immigrant communities from ICE overreach',
+        'Protect reproductive freedom and gun-violence prevention',
+        'Hold corporations accountable on consumer protection, privacy, antitrust',
+        'Open investigation into the proposed Paramount–Warner merger',
+        '$28.5M in grants to curb youth tobacco sales (2026–27)'
+      ],
+      web: 'https://robbonta.com'
+    },
+    'michael-gates': {
+      name: 'Michael E. Gates', party: 'Republican', role: 'Attorney General', tag: 'Huntington Beach City Attorney',
+      bio: 'Former City Attorney for Huntington Beach who built a local criminal-prosecution program. Husband and father of five running on a public-safety platform.',
+      priorities: [
+        '"Make crime illegal again" — enforce all laws, including Prop 36',
+        'Aggressively prosecute fraud and corruption in Sacramento',
+        'Defend law enforcement; oppose attacks on police',
+        'Address homelessness by getting people off streets and into treatment',
+        'Keep "boys out of girls\' sports"; support parental rights',
+        'Support Voter ID requirements'
+      ],
+      web: 'https://www.gates4ag.com'
+    },
+    'marjorie-mikels': {
+      name: 'Marjorie Mikels', party: 'Green', role: 'Attorney General', tag: 'Left Unity Slate',
+      bio: 'Attorney (UCLA Law) licensed in CA, the 9th Circuit, and U.S. Supreme Court. Endorsed by the Left Unity Slate and Green Party.',
+      priorities: [
+        'Uphold democracy and prosecute human rights violations',
+        'Protect free speech; restrict Big Tech',
+        'Rapid transition from fossil fuels and nuclear to renewables',
+        'Universal healthcare; tax billionaires; cut military spending',
+        'Stop ICE and "imperialism"'
+      ],
+      web: 'https://marjoriemikels4justice.com'
+    },
+
+    // ===== Secretary of State =====
+    'shirley-weber': {
+      name: 'Shirley N. Weber, Ph.D.', party: 'Democratic', role: 'Secretary of State', tag: 'Incumbent',
+      bio: 'Born to Jim Crow-era sharecroppers in Arkansas; family moved to LA where she became a longtime SDSU professor and Assemblymember before being appointed Secretary of State in 2021. Has run 28 successful elections in her tenure.',
+      priorities: [
+        'Protect voting rights from rollbacks (early voting, vote-by-mail)',
+        'Defend election officials threatened over election outcomes',
+        'Maintain transparent, secure, accessible elections',
+        'Expand outreach to register every eligible Californian',
+        'Won prior court fights to protect voter access'
+      ],
+      web: 'https://www.drshirleyweber.com'
+    },
+    'don-wagner': {
+      name: 'Don Wagner', party: 'Republican', role: 'Secretary of State', tag: 'OC Supervisor',
+      bio: 'Orange County Supervisor; former Mayor of Irvine and state Assemblymember. Small business owner.',
+      priorities: [
+        'Require Voter ID at the polls',
+        'Require mail ballots be returned by Election Day (not just postmarked)',
+        'Prohibit paid "ballot harvesting"',
+        'Modernize the office to be more business-friendly',
+        'Fight to fix California\'s business climate'
+      ],
+      web: 'https://www.wagnerforcalifornia.com'
+    },
+    'michael-feinstein': {
+      name: 'Michael Feinstein', party: 'Green', role: 'Secretary of State', tag: 'Former Santa Monica Mayor',
+      bio: 'Former Mayor of Santa Monica running on a comprehensive "Democracy Bill of Rights" platform.',
+      priorities: [
+        'Ranked Choice Voting statewide',
+        'Multi-party proportional representation',
+        'Public financing of campaigns; democracy vouchers',
+        'Open-source publicly owned voting equipment; paper ballots & audits',
+        'Universal voter registration; expand language access',
+        'Declare Election Day a state holiday'
+      ],
+      web: 'https://www.feinstein4sos.org'
+    },
+    'gary-blenner': {
+      name: 'Gary N. Blenner', party: 'Green', role: 'Secretary of State', tag: 'Left Unity Slate',
+      bio: 'Green Party candidate running on the Left Unity Slate.',
+      priorities: [
+        'Proportional representation; Ranked Choice Voting',
+        'Public financing of campaigns',
+        'End corporate personhood',
+        'Expand democratic participation'
+      ],
+      web: null
+    },
+
+    // ===== Controller =====
+    'malia-cohen': {
+      name: 'Malia M. Cohen', party: 'Democratic', role: 'Controller', tag: 'Incumbent',
+      bio: 'Born and raised in San Francisco; former SF Supervisor and Board of Equalization member. Running for re-election as the state\'s chief fiscal officer.',
+      priorities: [
+        'Strengthen fiscal transparency — expanded public access to financial/payroll data',
+        'Timely monthly cash reports to keep state fiscally strong',
+        'Reunite counties with millions in unclaimed property',
+        'Modernize California\'s outdated payroll system',
+        'Endorsed by teachers, nurses, building trades'
+      ],
+      web: 'https://maliacohenforca.com'
+    },
+    'herb-morgan': {
+      name: 'Herb W. Morgan', party: 'Republican', role: 'Controller', tag: 'Investment professional',
+      bio: 'Nearly four decades overseeing investments and complex financial systems. Running on radical transparency and modernization.',
+      priorities: [
+        'Publish transaction-level state spending online in near real-time',
+        'Use advanced technology to streamline operations',
+        'Drive resources toward classrooms and core programs',
+        'Disciplined stewardship of public dollars'
+      ],
+      web: 'https://herbmorgan.com'
+    },
+    'meghann-adams': {
+      name: 'Meghann Adams', party: 'Peace and Freedom', role: 'Controller', tag: 'SF school bus drivers union pres.',
+      bio: 'President of San Francisco school bus drivers union SMART 1741. Running on a socialist platform with the Left Unity Slate.',
+      priorities: [
+        'Close corporate tax loopholes',
+        '"California Reinvestment Plan" — divest pensions from war, invest in housing & green energy',
+        'Solve the affordability crisis through redistribution',
+        '"California for the people, not the billionaires"'
+      ],
+      web: 'https://meghann4ca.com'
+    },
+
+    // ===== Treasurer =====
+    'eleni-kounalakis': {
+      name: 'Eleni Kounalakis', party: 'Democratic', role: 'Treasurer', tag: 'Current Lt. Governor',
+      bio: 'Daughter of Greek immigrants; businesswoman who spent decades building housing communities; former U.S. Ambassador to Hungary under Obama; California\'s 50th Lieutenant Governor. Endorsed by Newsom, Padilla, Schiff, and Pelosi.',
+      priorities: [
+        'Build affordable housing using public finance tools',
+        'Fight Trump attacks on healthcare and immigrants',
+        'Protect public-employee pensions',
+        'Invest in financial futures of children and families',
+        'Voted to approve 60,000+ new beds on college campuses'
+      ],
+      web: 'https://eleniforca.com'
+    },
+    'anna-caballero': {
+      name: 'Anna M. Caballero', party: 'Democratic', role: 'Treasurer', tag: 'State Senator',
+      bio: 'Born into a family of copper miners; former Mayor of Salinas, state Assemblymember, state Senator (since 2018), and Cabinet member under Gov. Jerry Brown (housing). A relative moderate in the Democratic caucus.',
+      priorities: [
+        'Use Treasurer\'s office for housing finance (her legislative specialty)',
+        'Run an "ICE Out" plan — disentangle state finances from immigration enforcement',
+        'Government bureaucracy reform — wily, experienced manager',
+        'Pragmatic moderate approach to fiscal management',
+        'Strong agriculture and rural ties from Central Valley district'
+      ],
+      web: null
+    },
+    'tony-vazquez': {
+      name: 'Tony Vazquez', party: 'Democratic', role: 'Treasurer', tag: 'BOE Member',
+      bio: '40-year public servant: Santa Monica City Council & Mayor, current Board of Equalization member (Dist. 3 — most populous county), former BOE Chair, served on the Franchise Tax Board.',
+      priorities: [
+        'Affordable housing as top priority',
+        'Streamlined property-tax exemption processes (built at BOE)',
+        'Educational outreach for low-income housing tax exemptions',
+        'Precise fiscal oversight; creative approaches to challenges'
+      ],
+      web: 'https://tonyvazquez.org'
+    },
+    'jennifer-hawks': {
+      name: 'Jennifer Hawks', party: 'Republican', role: 'Treasurer', tag: 'Silicon Valley outsider',
+      bio: 'Silicon Valley resident since 1983 who has worked inside large organizations and served on community/public boards. Self-styled non-politician.',
+      priorities: [
+        'Rigorous oversight and measurable performance standards',
+        'Thorough audits and clear reporting',
+        'Practical financial discipline; independent of political agendas',
+        'Honesty, integrity, transparency as core duties'
+      ],
+      web: 'https://www.hawksforus.com'
+    },
+    'david-serpa': {
+      name: 'David Serpa', party: 'Republican', role: 'Treasurer', tag: 'Veteran businessman',
+      bio: 'Self-described "Husband. Father. Veteran. Businessman. Overtaxed Citizen."',
+      priorities: [
+        'Tax-relief messaging',
+        'Limited policy detail in voter guide'
+      ],
+      web: 'https://www.serpaforCA.com'
+    },
+    'glenn-turner': {
+      name: 'Glenn Turner', party: 'Green', role: 'Treasurer', tag: 'Left Unity Slate',
+      bio: 'Retired small business owner (30+ years); plans 5-10 years ahead. Running on the Left Unity Slate.',
+      priorities: [
+        'Divest CalPERS/CalSTRS from Israel-related companies, weapons makers, and fossil fuels',
+        'Billionaire tax; student debt jubilee',
+        'Healthcare for All; public banks to help fund housing',
+        'Safety net for the 99% — plan for the future, not austerity'
+      ],
+      web: 'https://glennturner26.org'
+    },
+
+    // ===== Insurance Commissioner =====
+    'ben-allen': {
+      name: 'Ben Allen', party: 'Democratic', role: 'Insurance Commissioner', tag: 'State Senator',
+      bio: 'State Senator for over a decade. Lives near the Pacific Palisades fire area; helped hundreds of constituents navigate insurance claims after the January 2025 fire. Endorsed by Sen. Adam Schiff, CA Professional Firefighters, CA Federation of Teachers.',
+      priorities: [
+        'Hold polluters financially responsible for climate-driven insurance costs',
+        'Protect consumers; require insurers to facilitate expedited rebuilding',
+        'Accelerate vegetation/forest management to reduce fire risk',
+        'Refuses insurance industry campaign contributions',
+        'Authored $10B in wildfire prevention & climate-resilience legislation'
+      ],
+      web: 'https://benallenca.com'
+    },
+    'steven-bradford': {
+      name: 'Steven Bradford', party: 'Democratic', role: 'Insurance Commissioner', tag: 'Former State Senator',
+      bio: 'Former State Senator with decades of policy experience; served on the Insurance Committee. Endorsed by Shirley Weber, Fiona Ma, Congressman Adam Gray, and former Senate President Toni Atkins.',
+      priorities: [
+        'Stop insurers from dropping Californians from coverage',
+        'Transparency in insurance pricing; reward homeowners who harden properties',
+        'Rebuild the insurance market in high-risk areas',
+        'Modernize the Department of Insurance; put equity front and center',
+        'Healthcare access and consumer protection'
+      ],
+      web: 'https://www.bradfordforcalifornia.com'
+    },
+    'jane-kim': {
+      name: 'Jane Kim', party: 'Democratic', role: 'Insurance Commissioner', tag: 'Civil rights attorney',
+      bio: 'Civil rights attorney, organizer, and former SF Supervisor who won universal tuition-free community college and California\'s first $15 minimum wage. Endorsed by Sen. Bernie Sanders and Controller Malia Cohen.',
+      priorities: [
+        'Never take a dime of insurance industry money',
+        'Cap excessive insurance profits; freeze your rates when you file a claim',
+        'Create a public Disaster Insurance for All program',
+        'Crack down on illegal price-fixing; stop credit-score-based denials',
+        'Fight for guaranteed healthcare for every child in California'
+      ],
+      web: 'https://janekim.org'
+    },
+    'patrick-wolff': {
+      name: 'Patrick Wolff', party: 'Democratic', role: 'Insurance Commissioner', tag: 'Financial analyst, chess GM',
+      bio: 'Insurance and financial industry veteran (2001–present), former insurance brokerage builder at a major bank, and current financial analyst. Two-time U.S. Chess Champion and grandmaster.',
+      priorities: [
+        'Champion for customers; never accept gifts from corporate/special interests',
+        'Refuses money from insurance and fossil-fuel companies',
+        'Make insurance system fair, efficient, and transparent',
+        'Will never run for any other elected office',
+        'Detailed plan at patrickwolff.com/my-plan'
+      ],
+      web: 'https://patrickwolff.com'
+    },
+    'stacy-korsgaden': {
+      name: 'Stacy Korsgaden', party: 'Republican', role: 'Insurance Commissioner', tag: 'Licensed insurance pro',
+      bio: 'Licensed insurance professional (40 years), small business owner, lifelong Californian.',
+      priorities: [
+        'Unleash a competitive insurance marketplace',
+        'Lower costs and expand consumer choices',
+        'Restore competition by reducing overregulation',
+        'Real-world experience, not ideology'
+      ],
+      web: 'https://stacykorsgaden.com'
+    },
+    'merritt-farren': {
+      name: 'Merritt Farren', party: 'Republican', role: 'Insurance Commissioner', tag: 'Palisades fire survivor',
+      bio: 'California wildfire survivor (Pacific Palisades fire), former Amazon lawyer, and former head of legal/claims/security at Disneyland Resort. Joined State Farm rate-increase proceedings to represent consumers.',
+      priorities: [
+        'Customer-centric innovation in insurance regulation',
+        'Real reform — not "around the edges"',
+        'Expand insurance options; lower costs',
+        '"California Values": optimism, creativity, personal responsibility, safety'
+      ],
+      web: null
+    },
+    'robert-howell': {
+      name: 'Robert P. Howell', party: 'Republican', role: 'Insurance Commissioner', tag: 'Cybersecurity CEO',
+      bio: 'CEO of a Silicon Valley cybersecurity manufacturing company; received 5.4M votes when he ran in 2022.',
+      priorities: [
+        'Pledges to never accept insurance company donations',
+        'Implement an "Insurance Payers Bill of Rights"',
+        'Protect policyholders from unfair cancellations and rate hikes',
+        'Independent watchdog for consumers'
+      ],
+      web: 'https://electroberthowell.com'
+    },
+    'sean-lee': {
+      name: 'Sean Lee', party: 'Republican', role: 'Insurance Commissioner', tag: 'Financial services exec',
+      bio: 'Financial services executive (20+ years); earlier career as a scientific researcher at NASA JPL through Caltech.',
+      priorities: [
+        'Fair insurance rates with clear policy language',
+        'Strong consumer protections and effective oversight',
+        'Responsible use of AI and InsurTech to improve efficiency and combat fraud',
+        'Transparency and accountability'
+      ],
+      web: null
+    },
+    'eric-aarnio': {
+      name: 'Eric Thor Aarnio', party: 'Republican', role: 'Insurance Commissioner', tag: 'No statement submitted',
+      bio: 'Republican candidate; did not submit a candidate statement to the official voter guide.',
+      priorities: ['Limited public information available — see Ballotpedia for filings'],
+      web: null
+    },
+    'lalo-vargas': {
+      name: 'Eduardo "Lalo" Vargas', party: 'Peace and Freedom', role: 'Insurance Commissioner', tag: 'Socialist teacher/EMT',
+      bio: 'Science teacher, union organizer, former firefighter and EMT. Running with the Left Unity Slate.',
+      priorities: [
+        'Freeze insurance rates and lower premiums',
+        'Investigate and hold insurance executives accountable',
+        'Fight for a public insurance system with full, fair coverage for all',
+        'Socialist platform'
+      ],
+      web: 'https://lalovargas4ca.com'
+    },
+
+    // ===== Superintendent of Public Instruction (nonpartisan) =====
+    'richard-barrera': {
+      name: 'Richard Barrera', party: 'Nonpartisan', role: 'Superintendent of Public Instruction', tag: 'San Diego school trustee',
+      bio: 'San Diego Unified School Board President; serves as Deputy Superintendent under Tony Thurmond. Endorsed by Thurmond, CTA classroom teachers, principals (UASC), and Cindy Marten (Biden\'s Dep. Sec. of Education).',
+      priorities: [
+        'Built thousands of affordable homes for educators in SD',
+        'Increased educator salaries by 40%; provided full family healthcare',
+        'Replaced old buildings with sustainable, modern schools',
+        'Keep ICE out of schools; stand up for LGBTQ students',
+        'Fight against Trump cuts to education (testified before Congress)'
+      ],
+      web: 'https://barreraforedu.com'
+    },
+    'al-muratsuchi': {
+      name: 'Al Muratsuchi', party: 'Nonpartisan', role: 'Superintendent of Public Instruction', tag: 'Assemblymember',
+      bio: 'Educator, former school board president, public-school parent, and current Chair of the California Assembly Education Committee. Authored 2024\'s $10B Prop 2 school construction bond. Endorsed by 370,000+ CFT and CSEA members.',
+      priorities: [
+        'Fully fund schools; reduce class sizes',
+        'Expand arts, music, and career technical education',
+        'Phonics-based "science of reading" instruction (coauthored law)',
+        'Universal preschool, school meals for all, student mental-health support',
+        'California Safe Haven Schools Act (keep ICE out)',
+        'Fix aging school facilities statewide'
+      ],
+      web: 'https://www.alforcaliforniaschools.com'
+    },
+    'josh-newman': {
+      name: 'Josh Newman', party: 'Nonpartisan', role: 'Superintendent of Public Instruction', tag: 'Former State Senator',
+      bio: 'Veteran, businessperson, classroom educator, and former State Senator (chaired the Senate Education Committee). Notes most California students don\'t meet grade-level standards.',
+      priorities: [
+        'Add coordination and leadership to CA\'s vast decentralized system',
+        'Expand mental-health supports for students',
+        'Strengthen partnerships with labor and industry',
+        'Align the school day with the work day',
+        'Modernize teacher preparation; expand career-tech pathways'
+      ],
+      web: 'https://www.newmanforspi.com'
+    },
+    'anthony-rendon': {
+      name: 'Anthony Rendon', party: 'Nonpartisan', role: 'Superintendent of Public Instruction', tag: 'Former Assembly Speaker',
+      bio: 'Former Speaker of the California Assembly (2016–2023). Two decades leading preschool and early-childhood programs before the Legislature. Endorsed by the CA Federation of Labor, SEIU, and the CA Association of Professional Firefighters.',
+      priorities: [
+        'Shepherded major K-12 funding increases as Speaker',
+        'Created universal transitional kindergarten',
+        'Strengthened charter school accountability',
+        'Preserve Head Start and early-childhood care against potential federal cuts',
+        'Leverage labor and legislative coalitions for school funding'
+      ],
+      web: 'https://www.anthonyrendon.org'
+    },
+    'sonja-shaw': {
+      name: 'Sonja Shaw', party: 'Nonpartisan', role: 'Superintendent of Public Instruction', tag: 'Chino Valley school board pres.',
+      bio: 'President of the Chino Valley Unified School Board (elected 2022). Mother of two daughters; running on a parental-rights platform that has drawn national conservative attention.',
+      priorities: [
+        'Restore academic focus on reading, writing, and math',
+        'Protect Title IX — keep girls\' sports/locker rooms female-only',
+        'Give parents a "real seat at the table"',
+        'Cut bureaucracy; direct resources back to classrooms',
+        'Promotes Chino Valley as post-COVID recovery model'
+      ],
+      web: 'https://shawforca.com'
+    },
+    'gus-mattammal': {
+      name: 'Gus Mattammal', party: 'Nonpartisan', role: 'Superintendent of Public Instruction', tag: 'Education company exec',
+      bio: 'Full-time educator for 23 years working with 1,000+ students; 19 years as senior executive of a nationally recognized education company. Author of a book on California school reform.',
+      priorities: [
+        'Reform agenda for failing public schools — esp. low-income/students of color',
+        'CA ranks bottom in outcomes despite top-20 spending — change that',
+        'Cross-partisan approach; "Vote Gus for Us"',
+        'Ensure every student can read, do math, and get a job'
+      ],
+      web: 'https://gusforca.com'
+    },
+    'ainye-long': {
+      name: 'Ainye Long', party: 'Nonpartisan', role: 'Superintendent of Public Instruction', tag: 'Classroom teacher',
+      bio: 'Third-generation Californian public-school student and fifth-generation public-school teacher. 19 years teaching math in Oakland, Richmond, LA, and SF; currently 8th grade math teacher at Willie L. Brown Middle School in SF.',
+      priorities: [
+        'Authentic classroom experience as a key qualification',
+        'Strengthen schools through youth and education investment',
+        'Build strong partnerships between schools and families',
+        'Mentor educators; champion instructional excellence'
+      ],
+      web: 'https://ainyelong4ca.com'
+    },
+    'frank-lara': {
+      name: 'Frank Lara', party: 'Nonpartisan', role: 'Superintendent of Public Instruction', tag: 'Union leader, Left Unity',
+      bio: 'Public-school teacher (10+ years) and VP of United Educators of San Francisco. Running on the Left Unity Slate.',
+      priorities: [
+        'Tax corporations and billionaires to fully staff schools',
+        'Modernize crumbling school buildings',
+        'Smaller class sizes; quality special education',
+        'ICE-free schools, ethnic studies, free childcare and college for all'
+      ],
+      web: 'https://frank4caschools.com'
+    },
+    'nichelle-henderson': {
+      name: 'Nichelle M. Henderson', party: 'Nonpartisan', role: 'Superintendent of Public Instruction', tag: 'Educator',
+      bio: 'Nonpartisan candidate for Superintendent of Public Instruction.',
+      priorities: ['Statement details were not provided in the voter guide — see her campaign communications for platform.'],
+      web: null
+    },
+
+    // ===== Board of Equalization =====
+    'nelson-esparza': {
+      name: 'Nelson Esparza', party: 'Democratic', role: 'BOE District 1', tag: 'Fresno City Council',
+      bio: 'Raised in California\'s Central Valley; long-time economics professor; Fresno City Councilmember and Chair of the Finance & Audit Committee. Secured hundreds of millions in community investment.',
+      priorities: [
+        'Make sure corporations and the wealthy pay their fair share',
+        'Close tax loopholes; crack down on tax evaders',
+        'Oppose new taxes on middle- and working-class families',
+        'Push for more tax-system transparency',
+        'Endorsed by teachers, nurses, and law enforcement'
+      ],
+      web: 'https://nelsonesparza.com'
+    },
+    'shannon-grove': {
+      name: 'Shannon Grove', party: 'Republican', role: 'BOE District 1', tag: 'Former State Senator',
+      bio: 'Grew up in Kern County; U.S. Army veteran who started a small business; served in the Assembly and State Senate. Led the bipartisan push to make sex trafficking children a felony.',
+      priorities: [
+        'Help everyday people fight unfair tax assessments',
+        'Strong, bipartisan voice for public safety',
+        'Reduce unfair rules, taxes, and fees for small business, farmers, and ranchers',
+        'Be the office where citizens can turn for help on over-taxation'
+      ],
+      web: null
+    },
+    'donald-williamson': {
+      name: 'Donald Williamson', party: 'Democratic', role: 'BOE District 1', tag: '35+ yrs BOE experience',
+      bio: 'USMC veteran; three-term elected San Bernardino County Assessor with 35+ years of experience and four BOE certifications, including BOE Instructor and Consultant.',
+      priorities: [
+        'Help disaster (fire) victims at evacuation centers and in the field',
+        'Protect cities, businesses, mobile-home and home owners',
+        'Help seniors, churches, disabled veterans, VFW get full exemptions',
+        'Sponsored senior/disabled homeowner/renter assistance increase',
+        'Endorsed by Teamsters AFL-CIO trades, firefighters, nurses'
+      ],
+      web: null
+    },
+    'sally-lieber': {
+      name: 'Sally J. Lieber', party: 'Democratic', role: 'BOE District 2', tag: 'Incumbent',
+      bio: 'Current Board of Equalization member running for re-election. Former Assemblymember who authored the statewide minimum wage law and worked on coastal/Bay protection.',
+      priorities: [
+        'Expand property tax relief outreach; tax credit access for veterans and low-income',
+        'Strengthen consumer protections on homeowners insurance',
+        'Identity theft protection for property owners',
+        'Does not accept corporate PAC contributions',
+        '100% lifetime ratings: Planned Parenthood, Sierra Club, Equality California'
+      ],
+      web: 'https://www.sallylieber.org'
+    },
+    'john-pimentel': {
+      name: 'John Pimentel', party: 'Democratic', role: 'BOE District 2', tag: 'Common-sense Democrat',
+      bio: 'Developed $1.5B+ in renewable energy projects; former CA Deputy Secretary for Transportation (rebuilt earthquake-damaged freeways); former community college Trustee who created Free College program. Berkeley undergrad, Harvard graduate.',
+      priorities: [
+        'End the sales tax on food',
+        'Close tax loopholes so large corporations and the wealthy pay their fair share',
+        'Strengthen transparency and accountability',
+        'Fix California\'s broken taxing and spending policies',
+        'Lower cost of living for working families'
+      ],
+      web: null
+    },
+    'bill-shireman': {
+      name: 'Bill Shireman', party: 'Republican', role: 'BOE District 2', tag: 'Bipartisan recycler',
+      bio: 'Helped build California\'s modern recycling system (over half a trillion items recycled). Self-described "fiscal conservative with a conscience."',
+      priorities: [
+        'Defend taxpayers from unfair assessments',
+        'Promote housing affordability and opportunity',
+        'Protect and modernize Proposition 13',
+        'Ensure taxes are administered competently and transparently',
+        'Cut and shift taxes to deliver more value per dollar'
+      ],
+      web: null
+    },
+    'mike-gipson': {
+      name: 'Mike Gipson', party: 'Democratic', role: 'BOE District 3', tag: 'Assemblymember',
+      bio: 'Longest-serving Assembly Democratic Caucus Chair in state history. Former local councilmember, police officer, and Chief of Staff to a former BOE Chair. Currently Chair of Assembly Revenue & Taxation Committee.',
+      priorities: [
+        'Close tax loopholes used by billionaires and corporations',
+        'Protect California children/families from ICE (championed legislation)',
+        'Get 3-D printed "ghost guns" off the streets',
+        'Bring funds for healthcare, schools, social services',
+        'Endorsed by Gov. Newsom, nurses, building trades, teachers'
+      ],
+      web: 'https://mikegipson.net'
+    },
+    'yvonne-yiu': {
+      name: 'Yvonne Yiu', party: 'Democratic', role: 'BOE District 3', tag: 'Former Monterey Park Mayor',
+      bio: '25 years in finance; immigrant from Hong Kong; UCLA econ, LMU MBA, Wharton compliance certification. Founded an investment company with $1B+ in assets. As Mayor of Monterey Park, saved the city $55M.',
+      priorities: [
+        'Safeguard California\'s finances with audits and transparency',
+        'Use audits to uncover and remove government waste',
+        'Develop programs to help people achieve economic security',
+        'Currently serves on State Treasurer\'s Local Investment Advisory Board'
+      ],
+      web: 'https://www.yvonneyiu.com'
+    },
+    'tom-umberg': {
+      name: 'Tom Umberg', party: 'Democratic', role: 'BOE District 4', tag: 'State Senator',
+      bio: 'State Senator, former federal prosecutor, and Army JAG officer who convicted politicians and government workers of fraud. Author of the "No Kings" law to keep Trump off CA ballots. Supported by Gov. Newsom and Sen. Schiff.',
+      priorities: [
+        'Tax fairness for everyday Californians; corporations pay their share',
+        'Protect homeowners, renters, and small businesses',
+        'Demand accountability from ICE; protect civil rights',
+        'Crack down on special-interest influence in elections',
+        'Endorsed by CA Professional Firefighters and major unions'
+      ],
+      web: 'https://www.tomumberg.com'
+    },
+    'cody-petterson': {
+      name: 'Cody Petterson', party: 'Democratic', role: 'BOE District 4', tag: 'Current BOE Chief Deputy',
+      bio: 'Chief Deputy of BOE District 4; helps oversee annual assessment of $167B in corporate properties statewide. Immediate past President of San Diego Unified School Board; founding Chair of SD Regional Housing Finance Authority. Endorsed by outgoing BOE member Mike Schaefer.',
+      priorities: [
+        'Restore the struggling middle class',
+        'Rebuild infrastructure; reinvest in schools',
+        'Spur production and preservation of housing for working Californians',
+        'Ensure utilities pay their fair share for education and services',
+        'Helped lead approval of 2,800 affordable units for SD teachers/staff'
+      ],
+      web: 'https://www.codyforequalization.com'
+    },
+    'martin-arias': {
+      name: 'Martín Arias', party: 'Democratic', role: 'BOE District 4', tag: 'BOE Taxpayer Advocate',
+      bio: 'Certified BOE tax expert who serves as Taxpayer Advocate. Endorsed by CAL FIRE Local 2881 (firefighters). SDSU graduate.',
+      priorities: [
+        'Saved $31.8M for homeowners and $5.7M for seniors using BOE tax-saving programs',
+        'Saved $36.8M for disabled veterans',
+        'Saved $228M for churches, nonprofits, affordable housing, small business, renters',
+        'Protect renters and homeowners under Prop 13',
+        'Protect wildfire survivors from unfair property taxes when rebuilding'
+      ],
+      web: 'https://www.votemartinarias.com'
+    },
+    'denis-bilodeau': {
+      name: 'Denis Bilodeau', party: 'Republican', role: 'BOE District 4', tag: 'OC Water District',
+      bio: 'President of Orange Taxpayers Association; leader of the Orange County Water District; city councilmember. 25 years of public service. Signed the Howard Jarvis pledge to protect Prop 13.',
+      priorities: [
+        'Protect Prop 13 and oppose tax increases',
+        'Fight the proposed mileage-driven tax',
+        'Independent oversight of California\'s $8.7T property tax system',
+        'Reduce costs for utilities, groceries, prescription medications',
+        'Keep neighborhoods safe; address homelessness'
+      ],
+      web: 'https://bilodeauforboe.com'
+    },
+    'gardner-osborne': {
+      name: 'Gardner C. Osborne', party: 'Libertarian', role: 'BOE District 4', tag: 'Enrolled Agent',
+      bio: '25-year Enrolled Agent tax practice representing individuals and small businesses; 45-year California resident.',
+      priorities: [
+        'Fight excessive state spending',
+        'Protect Proposition 13',
+        'Oppose legislative overreach (e.g., 2017 creation of CDTFA)',
+        'Restore taxing accountability to the elected BOE position'
+      ],
+      web: 'https://osborne4equalization.com'
+    }
+  };
+
+  const partyClass = p => ({
+    'Democratic': 'dem',
+    'Republican': 'rep',
+    'Green': 'green',
+    'Peace and Freedom': 'pf',
+    'Libertarian': 'lib',
+    'No Party Preference': 'npp',
+    'Nonpartisan': 'ghost'
+  }[p] || 'ghost');
+
+  const modal = document.getElementById('candModal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalRole = document.getElementById('modalRole');
+  const modalMeta = document.getElementById('modalMeta');
+  const modalBody = document.getElementById('modalBody');
+
+  function openCandidate(key) {
+    const c = candidates[key];
+    if (!c) return;
+    modalTitle.textContent = c.name;
+    modalRole.textContent = c.role;
+    modalMeta.innerHTML =
+      `<span class="pill ${partyClass(c.party)}">${c.party}</span>` +
+      (c.tag ? `<span class="pill ghost">${c.tag}</span>` : '');
+    let body = `<h3>Background</h3><p>${c.bio}</p>`;
+    if (c.priorities && c.priorities.length) {
+      body += `<h3>Key Priorities</h3><ul>`;
+      c.priorities.forEach(p => body += `<li>${p}</li>`);
+      body += `</ul>`;
+    }
+    if (c.web) {
+      body += `<p class="web"><b>Campaign:</b> <a href="${c.web}" target="_blank" rel="noopener">${c.web.replace(/^https?:\/\//,'')}</a></p>`;
+    } else {
+      body += `<div class="no-info">No campaign website on file. For ballot or filing info, check Ballotpedia or the CA Secretary of State.</div>`;
+    }
+    modalBody.innerHTML = body;
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('.race-card .candlist button[data-cand]');
+    if (btn) { e.preventDefault(); openCandidate(btn.dataset.cand); return; }
+    if (e.target.closest('.modal-close')) { closeModal(); return; }
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
+  });
+
+  // ====== Big Themes expand/collapse ======
+  document.querySelectorAll('#themesGrid .theme-head').forEach(head => {
+    head.addEventListener('click', () => {
+      const theme = head.closest('.theme');
+      const isOpen = theme.classList.toggle('open');
+      head.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+  });
+</script>
+
+</body>
+</html>
