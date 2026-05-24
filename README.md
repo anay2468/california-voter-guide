@@ -2,7 +2,7 @@
 
 A plain-English, interactive dashboard for the June 2, 2026 California Primary Election — covering the Governor's race, statewide races, and ballot measures.
 
-**Live site:** [_add your GitHub Pages URL here once it's live_](https://anay2468.github.io/california-voter-guide/)
+**Live site:** [_Live Site_](https://anay2468.github.io/california-voter-guide/)
 
 ## What's inside
 
