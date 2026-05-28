@@ -805,6 +805,449 @@
     h2.section { font-size: 17px; }
     .modal-header h2 { font-size: 17px; }
   }
+
+  /* ===== Last-updated stamp ===== */
+  .last-updated {
+    display: inline-block;
+    font-size: 11.5px;
+    color: var(--muted);
+    background: #fbfaf3;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px 10px;
+    margin: 0 0 12px;
+  }
+  .last-updated b { color: var(--ink); font-weight: 700; }
+  header.hero .last-updated {
+    background: rgba(255,255,255,0.12);
+    border-color: rgba(255,255,255,0.2);
+    color: #f3e7d6;
+  }
+  header.hero .last-updated b { color: #fff; }
+
+  /* ===== Glossary tooltips ===== */
+  .gloss {
+    border-bottom: 1.5px dotted var(--accent);
+    cursor: help;
+    position: relative;
+    color: inherit;
+    font-weight: inherit;
+  }
+  .gloss:focus { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  .gloss::after {
+    content: attr(data-def);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1a1a1a;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 400;
+    line-height: 1.4;
+    width: max-content;
+    max-width: 280px;
+    white-space: normal;
+    z-index: 60;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .15s;
+    text-align: left;
+    text-transform: none;
+    letter-spacing: normal;
+  }
+  .gloss::before {
+    content: "";
+    position: absolute;
+    bottom: calc(100% + 1px);
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: #1a1a1a;
+    z-index: 61;
+    opacity: 0;
+    transition: opacity .15s;
+  }
+  .gloss:hover::after, .gloss:focus::after, .gloss.open::after,
+  .gloss:hover::before, .gloss:focus::before, .gloss.open::before {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  @media (max-width: 540px) {
+    .gloss::after { left: 0; transform: none; max-width: 240px; }
+    .gloss::before { left: 14px; transform: none; }
+  }
+
+  /* ===== District cards (House + State Legislature) ===== */
+  .district-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .district {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .district h4 { margin: 0 0 4px; font-size: 15px; color: var(--ink); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .district .area { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .district .incumbent { font-size: 13px; }
+  .district .incumbent b { color: var(--ink); }
+  .district .notes { font-size: 12.5px; color: #2c2c2c; margin-top: 6px; }
+  .district .rating {
+    font-size: 11px; text-transform: uppercase; letter-spacing: .5px;
+    padding: 2px 8px; border-radius: 999px; color: #fff; font-weight: 700;
+  }
+  .rating.safe-d { background: var(--dem); }
+  .rating.lean-d { background: #5a7fc7; }
+  .rating.tossup { background: var(--accent); }
+  .rating.lean-r { background: #d68b8b; color: #fff; }
+  .rating.safe-r { background: var(--rep); }
+  .rating.open  { background: var(--muted); }
+
+  /* Region groupings */
+  .region-group {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 2px solid var(--line);
+  }
+  .region-group h3.region-h {
+    margin: 0 0 10px;
+    font-size: 18px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .region-group h3.region-h .rdot {
+    width: 14px; height: 14px; border-radius: 50%; display: inline-block;
+  }
+  .region-group.bay h3 .rdot { background: #2a7d8c; }
+  .region-group.la  h3 .rdot { background: #d4a017; }
+  .region-group.oc  h3 .rdot { background: #c44256; }
+  .region-group.cv  h3 .rdot { background: #7a8c2a; }
+  .region-group.sd  h3 .rdot { background: #2353a5; }
+  .region-group.norcal h3 .rdot { background: #2f7a3e; }
+  .region-group.ie  h3 .rdot { background: #6e3f95; }
+
+  /* ===== OpenStates API integration ===== */
+  .os-block {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid #6e3f95;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 16px 0;
+  }
+  .os-block h3 {
+    margin: 0 0 4px;
+    color: var(--ink);
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .os-block h3 .os-badge {
+    display: inline-block;
+    background: #6e3f95;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+  }
+  .os-block .os-status {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .os-block .os-status.connected { color: #1f6e3c; font-weight: 600; }
+  .os-block .os-status.connected::before { content: "✓ "; }
+  .os-block .os-key-form {
+    display: none;
+    background: #faf6e9;
+    border: 1px solid #e8e1c4;
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-top: 8px;
+  }
+  .os-block .os-key-form.open { display: block; }
+  .os-block .os-key-form label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .os-block .os-key-form input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: 'Menlo', 'Monaco', monospace;
+  }
+  .os-block .os-key-form .os-form-row {
+    display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap;
+  }
+  .os-block .os-key-form button {
+    padding: 7px 14px;
+    border: 0;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .os-block .os-key-form .os-save { background: #6e3f95; color: #fff; }
+  .os-block .os-key-form .os-clear { background: #fbeaea; color: #a02014; }
+  .os-block .os-key-form .os-cancel { background: #efeadb; color: var(--ink); }
+  .os-block .os-key-form .os-help {
+    font-size: 11.5px; color: var(--muted); margin-top: 8px; line-height: 1.4;
+  }
+  .os-block .os-key-form .os-help a { color: #6e3f95; }
+  .os-block .os-toggle {
+    background: transparent; border: 1px solid var(--line);
+    padding: 5px 12px; border-radius: 6px; font-size: 12px;
+    cursor: pointer; color: var(--ink); font-weight: 600;
+  }
+  .os-block .os-toggle:hover { background: var(--line); }
+  .os-search {
+    margin-top: 12px;
+    display: none;
+  }
+  .os-search.enabled { display: block; }
+  .os-search .os-search-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .os-search input {
+    flex: 1; min-width: 180px; padding: 8px 12px; border: 1px solid var(--line);
+    border-radius: 6px; font-size: 13px;
+  }
+  .os-search button {
+    background: #6e3f95; color: #fff; border: 0;
+    padding: 8px 16px; border-radius: 6px; font-size: 13px;
+    font-weight: 700; cursor: pointer;
+  }
+  .os-search .os-hint {
+    font-size: 11.5px; color: var(--muted); margin-top: 4px;
+  }
+  .os-results {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px;
+  }
+  .os-result {
+    background: #fbfaf3;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  .os-result h4 { margin: 0 0 4px; font-size: 14px; color: var(--ink); }
+  .os-result .os-meta { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+  .os-result .os-party { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 700; color: #fff; margin-right: 4px; }
+  .os-result .os-party.dem { background: var(--dem); }
+  .os-result .os-party.rep { background: var(--rep); }
+  .os-result .os-party.other { background: var(--muted); }
+  .os-result .os-contact { font-size: 12px; margin-top: 6px; line-height: 1.5; }
+  .os-result .os-contact a { color: var(--dem); }
+  .os-error {
+    background: #fbeaea; border: 1px solid #ecbcbc;
+    color: #a02014; padding: 8px 12px; border-radius: 6px;
+    font-size: 12.5px; margin-top: 10px;
+  }
+  .os-loading {
+    color: var(--muted); font-style: italic; font-size: 13px; margin-top: 10px;
+  }
+
+  /* ===== Find Your Representatives — launcher widget ===== */
+  .reps-widget {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2b2b2b 55%, #b8252b 170%);
+    color: #fff;
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin: 16px 0;
+  }
+  .reps-widget h3 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    color: #fff;
+  }
+  .reps-widget .reps-sub {
+    color: #f3e7d6;
+    margin: 0 0 14px;
+    font-size: 14px;
+  }
+  .reps-widget .reps-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .reps-widget input[type="text"] {
+    flex: 1 1 200px;
+    padding: 10px 14px;
+    font-size: 14px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 8px;
+    background: rgba(255,255,255,0.95);
+    color: var(--ink);
+    min-width: 0;
+  }
+  .reps-widget input[type="text"]:focus {
+    outline: 2px solid var(--gold);
+    background: #fff;
+  }
+  .reps-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .reps-buttons button, .reps-buttons a {
+    background: rgba(255,255,255,0.95);
+    color: var(--ink);
+    border: 1px solid rgba(255,255,255,0.4);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: left;
+    transition: background .15s, transform .12s;
+  }
+  .reps-buttons button:hover, .reps-buttons a:hover {
+    background: var(--accent);
+    color: #fff;
+    transform: translateY(-1px);
+  }
+  .reps-buttons button .b-label, .reps-buttons a .b-label {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: var(--accent);
+    margin-bottom: 2px;
+  }
+  .reps-buttons button:hover .b-label, .reps-buttons a:hover .b-label {
+    color: #fff;
+  }
+  .reps-widget .reps-note {
+    font-size: 12px;
+    color: #f3e7d6;
+    margin-top: 12px;
+    line-height: 1.4;
+  }
+
+  /* ===== County picker (Local Elections) ===== */
+  .county-picker {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 16px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+  }
+  .county-picker label { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .county-picker select {
+    padding: 9px 14px; font-size: 14px; border: 1px solid var(--line);
+    border-radius: 8px; background: #fff; color: var(--ink); cursor: pointer;
+    min-width: 220px;
+  }
+  .county-detail { display: none; }
+  .county-detail.active { display: block; }
+  .county-hero {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2b2b2b 60%, #b8252b 200%);
+    color: #fff; padding: 18px 22px; border-radius: 12px;
+    margin-bottom: 14px;
+  }
+  .county-hero h3 { margin: 0 0 4px; font-size: 22px; color: #fff; }
+  .county-hero .pop { color: #f3e7d6; font-size: 13px; }
+  .county-hero .soe-link {
+    display: inline-block; margin-top: 10px; padding: 7px 14px;
+    background: var(--gold); color: #1a1a1a; text-decoration: none;
+    border-radius: 999px; font-size: 13px; font-weight: 700;
+  }
+  .county-hero .soe-link:hover { background: #ffd040; }
+  .county-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .county-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .county-card h4 { margin: 0 0 8px; font-size: 15px; color: var(--ink); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .county-card p, .county-card li { font-size: 13.5px; }
+  .county-card ul { padding-left: 18px; margin: 6px 0; }
+  .county-card .meta-pill {
+    display: inline-block; padding: 2px 8px; border-radius: 999px;
+    font-size: 11px; font-weight: 700; color: #fff; margin-left: 4px;
+  }
+  .meta-pill.up { background: var(--accent); }
+  .meta-pill.not-up { background: var(--muted); }
+  .meta-pill.featured { background: var(--gold); color: #1a1a1a; }
+  .race-detail {
+    border-top: 1px dashed var(--line); padding-top: 10px; margin-top: 10px;
+  }
+  .race-detail .race-name { font-weight: 700; color: var(--ink); font-size: 13.5px; margin-bottom: 4px; }
+  .race-detail .race-meta { font-size: 12.5px; color: var(--muted); margin-bottom: 6px; }
+  .race-detail ul { margin: 4px 0 0; }
+  .quick-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .quick-links a {
+    font-size: 12px; padding: 5px 11px; border-radius: 999px;
+    background: #fafaf2; border: 1px solid var(--line); color: var(--dem);
+    text-decoration: none;
+  }
+  .quick-links a:hover { background: #efeadb; color: var(--accent); }
+
+  /* ===== Endorsement / Finance / Dig-Deeper sections on candidate cards ===== */
+  .cand-section {
+    border-radius: 8px; padding: 10px 12px; margin-top: 10px;
+    border: 1px solid var(--line);
+    font-size: 13px;
+  }
+  .cand-section h5 { margin: 0 0 4px; font-size: 12.5px; text-transform: uppercase; letter-spacing: .5px; }
+  .cand-section p { margin: 4px 0; font-size: 12.5px; line-height: 1.45; }
+  .cand-section.endorsements {
+    background: #fff8e1; border-color: #f1e2a8; border-left: 4px solid var(--gold);
+  }
+  .cand-section.endorsements h5 { color: #6b4f00; }
+  .cand-section.endorsements .endor-none { color: var(--muted); font-style: italic; }
+  .cand-section.finance {
+    background: #eaf4ee; border-color: #b7dec5; border-left: 4px solid #2e8b57;
+  }
+  .cand-section.finance h5 { color: #14543c; }
+  .cand-section.finance .fin-source { font-size: 11.5px; margin-top: 4px; color: var(--muted); }
+  .cand-section.finance .fin-source a { color: #2e8b57; text-decoration: none; border-bottom: 1px dotted #2e8b57; }
+  .cand-section.deeper {
+    background: #fbf3e7; border-color: #e5d6b4; border-left: 4px solid var(--accent);
+  }
+  .cand-section.deeper h5 { color: var(--accent); }
+  .cand-section.deeper .deep-links {
+    display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 6px;
+  }
+  .cand-section.deeper .deep-links a {
+    font-size: 12px; color: var(--dem); text-decoration: none;
+    border-bottom: 1px dotted var(--dem);
+  }
+  .cand-section.deeper .deep-links a:hover {
+    color: var(--accent); border-bottom-color: var(--accent);
+  }
+
+  /* ===== Generic lean pill (for sources) ===== */
+  .lean {
+    display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; color: #fff;
+  }
+  .lean.official { background: #1a1a1a; }
+  .lean.center { background: #6b6b6b; }
+  .lean.lean-left { background: #6a8cd9; }
+  .lean.left { background: var(--dem); }
+  .lean.lean-right { background: #d68b8b; }
+  .lean.right { background: var(--rep); }
+  .lean.partisan { background: var(--accent); }
 </style>
 </head>
 <body>
@@ -825,17 +1268,21 @@
 <main>
   <nav class="tabs" role="tablist">
     <button class="tab active" data-target="overview">Overview</button>
-    <button class="tab" data-target="candidates">Governor Candidates</button>
+    <button class="tab" data-target="candidates">Governor</button>
     <button class="tab" data-target="compare">Compare Issues</button>
-    <button class="tab" data-target="races">Other Races</button>
+    <button class="tab" data-target="races">Other Statewide</button>
+    <button class="tab" data-target="house">U.S. House</button>
+    <button class="tab" data-target="legislature">State Legislature</button>
+    <button class="tab" data-target="local">Local Elections</button>
     <button class="tab" data-target="props">Ballot Measures</button>
     <button class="tab" data-target="vote">How to Vote</button>
   </nav>
 
   <!-- OVERVIEW -->
   <section id="overview" class="panel active">
+    <span class="last-updated"><b>This guide updated:</b> May 28, 2026 · polling current through late May</span>
     <h2 class="section">The Race at a Glance</h2>
-    <p class="lede">Gov. Gavin Newsom is term-limited, leaving California's top job wide open for the first time since 2018. With 63 names on the gubernatorial ballot, the top-two primary on June 2 will narrow the field to two finalists, regardless of party.</p>
+    <p class="lede">Gov. Gavin Newsom is term-limited, leaving California's top job wide open for the first time since 2018. With 63 names on the gubernatorial ballot, the <span class="gloss" data-def="A 'jungle primary' where all candidates from every party appear on one ballot. The top two vote-getters — even if same-party — advance to the November general election. Created by Prop 14 in 2010.">top-two primary</span> on June 2 will narrow the field to two finalists, regardless of party.</p>
 
     <div class="callout">
       <b>How California's primary works:</b> All candidates appear on a single ballot. The <b>top two vote-getters</b> — even if they're from the same party — advance to the November general election.
@@ -870,6 +1317,21 @@
         <li><b>May:</b> San Francisco Chronicle and McClatchy California papers (Sacramento Bee + 4 others) endorse Katie Porter.</li>
       </ul>
     </div>
+
+    <h2 class="section" style="margin-top: 26px;">Race Ratings (Governor)</h2>
+    <p class="lede">Independent forecasters all rate California's gubernatorial general election as solidly Democratic — Democrats hold an ~22-point voter-registration edge — but with an unusually open primary and a GOP base energized by President Trump's endorsement of Steve Hilton, the <em>primary</em> is genuinely unsettled.</p>
+    <div class="compare-wrap">
+      <table class="compare">
+        <thead><tr><th>Forecaster</th><th>Rating (Nov general)</th><th>As of</th></tr></thead>
+        <tbody>
+          <tr><td>Cook Political Report</td><td>Solid Democratic</td><td>April 2026</td></tr>
+          <tr><td>Sabato's Crystal Ball</td><td>Safe Democratic</td><td>March 2026</td></tr>
+          <tr><td>Inside Elections</td><td>Solid Democratic</td><td>April 2026</td></tr>
+          <tr><td>DDHQ / The Hill</td><td>Likely Democratic</td><td>May 2026</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12px; color: var(--muted); margin-top: 8px;">Ratings will tighten if (a) the top-two primary produces a same-party Dem-vs-Dem November runoff (no R on the ballot), or (b) a GOP candidate consolidates with Trump backing. The last GOP governor was Arnold Schwarzenegger (out of office Jan 2011).</p>
 
     <h2 class="section" style="margin-top: 26px;">The Big Themes of 2026</h2>
     <p class="lede" style="margin-top:-8px;">Click any theme to expand a breakdown of who-thinks-what. Positions are grouped by approach so you can scan the field quickly.</p>
@@ -1174,9 +1636,25 @@
             <li><b>Reproductive Rights:</b> Strong defender of abortion access.</li>
           </ul>
         </details>
-        <div class="links">
-          <a href="https://www.xavierbecerra2026.com/priorities/" target="_blank">Campaign site</a>
-          <a href="https://ballotpedia.org/Xavier_Becerra" target="_blank">Ballotpedia</a>
+        <div class="cand-section endorsements">
+          <h5>★ Endorsements</h5>
+          <p>Fmr. Energy Sec. <b>Jennifer Granholm</b> · Fmr. DNC chair <b>Tom Perez</b> · Fmr. Labor Sec. <b>Julie Su</b> · <b>California Faculty Association</b> (split with Thurmond) · Latino civic and immigrant-advocacy groups · share of Biden-era cabinet network.</p>
+        </div>
+        <div class="cand-section finance">
+          <h5>💰 Money (most recent reporting period)</h5>
+          <p>Raised ~<b>$1.0M</b> in Q1 2026 — trailing Porter ($2.8M), Mahan ($13M), and Steyer's self-funded blitz. Has overlap with parts of the Swalwell donor network (21+ shared donors per SF Chronicle analysis).</p>
+          <p class="fin-source">Source: <a href="https://calmatters.org/politics/2026/04/california-governor-race-financials/" target="_blank">CalMatters finance roundup</a> · <a href="https://cal-access.sos.ca.gov/" target="_blank">CA Secretary of State Cal-Access</a></p>
+        </div>
+        <div class="cand-section deeper">
+          <h5>📚 Dig deeper</h5>
+          <div class="deep-links">
+            <a href="https://www.xavierbecerra2026.com/priorities/" target="_blank">Campaign site</a>
+            <a href="https://ballotpedia.org/Xavier_Becerra" target="_blank">Ballotpedia</a>
+            <a href="https://en.wikipedia.org/wiki/Xavier_Becerra" target="_blank">Wikipedia</a>
+            <a href="https://calmatters.org/california-voter-guide-2026/governor/" target="_blank">CalMatters guide</a>
+            <a href="https://www.kqed.org/voterguide/california/governor" target="_blank">KQED voter guide</a>
+            <a href="https://www.fec.gov/data/candidate/H2CA30143/" target="_blank">FEC (House file)</a>
+          </div>
         </div>
       </div>
 
@@ -1197,8 +1675,24 @@
             <li><b>Immigration:</b> Cooperate with federal immigration enforcement.</li>
           </ul>
         </details>
-        <div class="links">
-          <a href="https://stevehiltonforgovernor.com/" target="_blank">Campaign site</a>
+        <div class="cand-section endorsements">
+          <h5>★ Endorsements</h5>
+          <p><b>President Donald Trump</b> (Apr 6, 2026 — first Trump endorsement in the race) · <b>Vivek Ramaswamy</b> (2024 GOP presidential candidate / Ohio gov candidate) · Rep. <b>Tom McClintock</b> (R, CA-5) · Rep. <b>Kevin Kiley</b> (I, formerly R) · Running mate for Lt. Gov: former State Sen. <b>Gloria Romero</b>.</p>
+        </div>
+        <div class="cand-section finance">
+          <h5>💰 Money (through April 18, 2026)</h5>
+          <p>Total contributions ~<b>$9.76M</b> · Total expenditures ~<b>$8.91M</b> · Cash on hand ~<b>$2.86M</b>. By far the best-funded Republican; Trump-aligned outside groups expected to add air-cover in the closing days.</p>
+          <p class="fin-source">Source: <a href="https://www.transparencyusa.org/ca/committee/steve-hilton-for-governor-2026-1480425-cao/contributions" target="_blank">Transparency USA</a> · <a href="https://cal-access.sos.ca.gov/" target="_blank">CA Cal-Access</a></p>
+        </div>
+        <div class="cand-section deeper">
+          <h5>📚 Dig deeper</h5>
+          <div class="deep-links">
+            <a href="https://stevehiltonforgovernor.com/" target="_blank">Campaign site</a>
+            <a href="https://ballotpedia.org/Steve_Hilton" target="_blank">Ballotpedia</a>
+            <a href="https://en.wikipedia.org/wiki/Steve_Hilton" target="_blank">Wikipedia</a>
+            <a href="https://calmatters.org/california-voter-guide-2026/governor/" target="_blank">CalMatters guide</a>
+            <a href="https://cagovtracker.com/candidates/steve-hilton" target="_blank">CA Gov Tracker</a>
+          </div>
         </div>
       </div>
 
@@ -1219,9 +1713,24 @@
             <li><b>Education:</b> Make corporations pay more; channel funds to make CA a top-10 state for K-12.</li>
           </ul>
         </details>
-        <div class="links">
-          <a href="https://www.tomsteyer.com/issues" target="_blank">Issues page</a>
-          <a href="https://en.wikipedia.org/wiki/Tom_Steyer" target="_blank">Wikipedia</a>
+        <div class="cand-section endorsements">
+          <h5>★ Endorsements</h5>
+          <p><b>Our Revolution</b> (Bernie Sanders-aligned national group — an unusual progressive alliance for a billionaire candidate) · share of <b>California Federation of Labor</b> support · environmental and climate groups dating back to his NextGen days.</p>
+        </div>
+        <div class="cand-section finance">
+          <h5>💰 Money (through late April 2026)</h5>
+          <p>Total spent: <b>~$132 million</b> — largely self-funded. By far the most-funded campaign in the race; CalMatters has called the size of the ad buy "unprecedented" for a California primary. Drives nearly all the broadcast and digital ad volume currently visible statewide.</p>
+          <p class="fin-source">Source: <a href="https://calmatters.org/politics/2026/04/california-governor-race-financials/" target="_blank">CalMatters "Billionaire blitz" investigation</a></p>
+        </div>
+        <div class="cand-section deeper">
+          <h5>📚 Dig deeper</h5>
+          <div class="deep-links">
+            <a href="https://www.tomsteyer.com/issues" target="_blank">Campaign issues page</a>
+            <a href="https://ballotpedia.org/Tom_Steyer" target="_blank">Ballotpedia</a>
+            <a href="https://en.wikipedia.org/wiki/Tom_Steyer" target="_blank">Wikipedia</a>
+            <a href="https://calmatters.org/california-voter-guide-2026/governor/" target="_blank">CalMatters guide</a>
+            <a href="https://www.nbcnews.com/politics/2026-election/tom-steyer-unexpected-alliance-progressives-california-governor-race-rcna342878" target="_blank">NBC News profile</a>
+          </div>
         </div>
       </div>
 
@@ -1242,8 +1751,23 @@
             <li><b>Wildfires:</b> Blames overgrowth and logging restrictions for fire severity.</li>
           </ul>
         </details>
-        <div class="links">
-          <a href="https://biancoforgovernor.com/priorities/" target="_blank">Campaign site</a>
+        <div class="cand-section endorsements">
+          <h5>★ Endorsements</h5>
+          <p>California sheriffs (multiple individual sheriff endorsements) · law-enforcement associations · grassroots Trump-aligned conservative groups. <em>Notably</em>, President Trump did <b>not</b> endorse Bianco — he endorsed Steve Hilton on April 6, 2026, leaving Bianco competing for the same lane without the official seal.</p>
+        </div>
+        <div class="cand-section finance">
+          <h5>💰 Money (most recent reporting period)</h5>
+          <p>Raised <b>~$1.5M</b> — well behind Hilton (~$9.8M) on the GOP side. Bianco has emphasized small-dollar fundraising and is leaning on the Riverside County / sheriffs network for ground game rather than a paid-media blitz.</p>
+          <p class="fin-source">Source: <a href="https://calmatters.org/politics/2026/04/california-governor-race-financials/" target="_blank">CalMatters finance roundup</a> · <a href="https://cal-access.sos.ca.gov/" target="_blank">CA Cal-Access</a></p>
+        </div>
+        <div class="cand-section deeper">
+          <h5>📚 Dig deeper</h5>
+          <div class="deep-links">
+            <a href="https://biancoforgovernor.com/priorities/" target="_blank">Campaign site</a>
+            <a href="https://ballotpedia.org/Chad_Bianco" target="_blank">Ballotpedia</a>
+            <a href="https://en.wikipedia.org/wiki/Chad_Bianco" target="_blank">Wikipedia</a>
+            <a href="https://calmatters.org/california-voter-guide-2026/governor/" target="_blank">CalMatters guide</a>
+          </div>
         </div>
       </div>
 
@@ -1264,8 +1788,25 @@
             <li><b>Trump:</b> Will "go toe-to-toe" with the Trump administration.</li>
           </ul>
         </details>
-        <div class="links">
-          <a href="https://katieporter.com" target="_blank">Campaign site</a>
+        <div class="cand-section endorsements">
+          <h5>★ Endorsements</h5>
+          <p><b>Editorial boards (May 2026):</b> <em>San Francisco Chronicle</em>, <em>McClatchy California</em> (Sacramento Bee, Modesto Bee, Fresno Bee, Merced Sun-Star, San Luis Obispo Tribune), <em>Bay Area Reporter</em> (LGBTQ).<br><b>Organizations:</b> EMILY's List · California Environmental Voters · Consumer Federation of California · IUEC Local 8 · Teamsters California · share of California Federation of Labor.</p>
+        </div>
+        <div class="cand-section finance">
+          <h5>💰 Money (Q1 2026)</h5>
+          <p>Raised <b>~$2.8M</b> in Q1 — strongest small-dollar haul of the Democratic field. Porter refuses corporate and lobbyist PAC money; ActBlue dominates the donor list. Mid-tier vs. Mahan ($13M) and Steyer's $132M, but strong-grassroots-cash story is central to her pitch.</p>
+          <p class="fin-source">Source: <a href="https://calmatters.org/politics/2026/04/california-governor-race-financials/" target="_blank">CalMatters finance roundup</a> · <a href="https://cal-access.sos.ca.gov/" target="_blank">CA Cal-Access</a></p>
+        </div>
+        <div class="cand-section deeper">
+          <h5>📚 Dig deeper</h5>
+          <div class="deep-links">
+            <a href="https://katieporter.com" target="_blank">Campaign site</a>
+            <a href="https://katieporter.com/priorities/" target="_blank">Priorities page</a>
+            <a href="https://ballotpedia.org/Katie_Porter" target="_blank">Ballotpedia</a>
+            <a href="https://en.wikipedia.org/wiki/Katie_Porter" target="_blank">Wikipedia</a>
+            <a href="https://calmatters.org/california-voter-guide-2026/governor/" target="_blank">CalMatters guide</a>
+            <a href="https://www.opensecrets.org/members-of-congress/katie-porter" target="_blank">OpenSecrets (House file)</a>
+          </div>
         </div>
       </div>
 
@@ -1286,8 +1827,24 @@
             <li><b>Public Safety:</b> Made shelter rejection grounds for arrest in San Jose.</li>
           </ul>
         </details>
-        <div class="links">
-          <a href="https://www.mahanforcalifornia.com/" target="_blank">Campaign site</a>
+        <div class="cand-section endorsements">
+          <h5>★ Endorsements</h5>
+          <p>Silicon Valley business and moderate-Dem network · several South Bay elected officials · centrist civic groups focused on housing/homelessness policy. Has positioned himself as the "pragmatic problem-solver" pulling moderates from both parties.</p>
+        </div>
+        <div class="cand-section finance">
+          <h5>💰 Money (cumulative through Q1 2026)</h5>
+          <p>Raised <b>~$12.7M</b> across <b>~615 contributions</b> — the largest war chest among Democrats (excluding Steyer's self-funding). Backed heavily by Silicon Valley tech money; CalMatters has called him "the tech-backed San Jose mayor" dominating fellow Dems in fundraising.</p>
+          <p class="fin-source">Source: <a href="https://calmatters.org/politics/2026/04/california-governor-race-financials/" target="_blank">CalMatters finance roundup</a> · <a href="https://www.kron4.com/news/politics/inside-california-politics/how-much-money-has-each-2026-california-governor-candidate-raised/" target="_blank">KRON4 finance summary</a></p>
+        </div>
+        <div class="cand-section deeper">
+          <h5>📚 Dig deeper</h5>
+          <div class="deep-links">
+            <a href="https://www.mahanforcalifornia.com/" target="_blank">Campaign site</a>
+            <a href="https://ballotpedia.org/Matt_Mahan" target="_blank">Ballotpedia</a>
+            <a href="https://en.wikipedia.org/wiki/Matt_Mahan" target="_blank">Wikipedia</a>
+            <a href="https://calmatters.org/california-voter-guide-2026/governor/" target="_blank">CalMatters guide</a>
+            <a href="https://www.sanjoseca.gov/your-government/departments-offices/mayor" target="_blank">San Jose mayor's office</a>
+          </div>
         </div>
       </div>
 
@@ -1308,8 +1865,24 @@
             <li><b>Guns:</b> Get "weapons of war" off the streets.</li>
           </ul>
         </details>
-        <div class="links">
-          <a href="https://tonythurmond.com" target="_blank">Campaign site</a>
+        <div class="cand-section endorsements">
+          <h5>★ Endorsements</h5>
+          <p><b>California Faculty Association</b> (split with Becerra) · teachers and education unions historically aligned with the Department of Education · progressive education-focused groups. Thurmond's path is heavily union-and-teacher-network dependent given his low cash haul.</p>
+        </div>
+        <div class="cand-section finance">
+          <h5>💰 Money (Q1 2026)</h5>
+          <p>Q1 raise <b>~$62K</b> — the smallest of any top-polling candidate. Cumulative haul <b>~$1.6M</b> across <b>~1,769 contributions</b>. Running a "name ID + organized-labor" race; conspicuously trailing in advertising and earned media.</p>
+          <p class="fin-source">Source: <a href="https://calmatters.org/politics/2026/04/california-governor-race-financials/" target="_blank">CalMatters finance roundup</a> · <a href="https://www.kron4.com/news/politics/inside-california-politics/how-much-money-has-each-2026-california-governor-candidate-raised/" target="_blank">KRON4 finance summary</a></p>
+        </div>
+        <div class="cand-section deeper">
+          <h5>📚 Dig deeper</h5>
+          <div class="deep-links">
+            <a href="https://tonythurmond.com" target="_blank">Campaign site</a>
+            <a href="https://ballotpedia.org/Tony_Thurmond" target="_blank">Ballotpedia</a>
+            <a href="https://en.wikipedia.org/wiki/Tony_Thurmond" target="_blank">Wikipedia</a>
+            <a href="https://www.cde.ca.gov/eo/" target="_blank">CDE Office of the Superintendent</a>
+            <a href="https://calmatters.org/california-voter-guide-2026/governor/" target="_blank">CalMatters guide</a>
+          </div>
         </div>
       </div>
 
@@ -1329,9 +1902,23 @@
             <li><b>Style:</b> Self-described pragmatist; emphasizes Black/Brown coalition building.</li>
           </ul>
         </details>
-        <div class="links">
-          <a href="https://www.antonio2026.com/plan" target="_blank">My Plan</a>
-          <a href="https://ballotpedia.org/Antonio_Villaraigosa" target="_blank">Ballotpedia</a>
+        <div class="cand-section endorsements">
+          <h5>★ Endorsements</h5>
+          <p>Building-trades and pipe-trades unions · share of California Federation of Labor (claimed) · former LA-political-machine allies from his mayoral years. Lt. Gov. candidate <b>Anna Caballero</b> (Latina Central Valley senator) is part of his ticket framing.</p>
+        </div>
+        <div class="cand-section finance">
+          <h5>💰 Money (cumulative through Q1 2026)</h5>
+          <p>Raised <b>~$6.96M</b> across <b>~1,471 contributions</b>; <b>~$707K</b> in Q1 specifically. Notable donors: <b>Chevron</b>, <b>California State Association of Electrical Workers</b>, <b>California State Pipe Trades Council PAC</b>, and <b>Clean Energy</b> — an unusual oil + building-trades coalition that's drawn criticism from progressives.</p>
+          <p class="fin-source">Source: <a href="https://calmatters.org/politics/2026/04/california-governor-race-financials/" target="_blank">CalMatters finance roundup</a> · <a href="https://cal-access.sos.ca.gov/" target="_blank">CA Cal-Access</a></p>
+        </div>
+        <div class="cand-section deeper">
+          <h5>📚 Dig deeper</h5>
+          <div class="deep-links">
+            <a href="https://www.antonio2026.com/plan" target="_blank">"My Plan"</a>
+            <a href="https://ballotpedia.org/Antonio_Villaraigosa" target="_blank">Ballotpedia</a>
+            <a href="https://en.wikipedia.org/wiki/Antonio_Villaraigosa" target="_blank">Wikipedia</a>
+            <a href="https://calmatters.org/california-voter-guide-2026/governor/" target="_blank">CalMatters guide</a>
+          </div>
         </div>
       </div>
 
@@ -1350,8 +1937,23 @@
             <li><b>Endorsements (pre-exit):</b> Progressive Democrats of America, AAPI Victory Fund, California Women's List.</li>
           </ul>
         </details>
-        <div class="links">
-          <a href="https://www.bettyyee.com" target="_blank">Campaign site</a>
+        <div class="cand-section endorsements">
+          <h5>★ Endorsements (pre-exit)</h5>
+          <p>Progressive Democrats of America · AAPI Victory Fund · California Women's List · scattered local AAPI civic groups. After exiting in April, Yee did <em>not</em> issue a re-endorsement of any remaining candidate.</p>
+        </div>
+        <div class="cand-section finance">
+          <h5>💰 Money</h5>
+          <p>Yee's exit was explicitly tied to fundraising — her end-of-Q1 numbers were among the lowest in the top tier, and donor outreach failed to consolidate around her despite her statewide-office résumé. Per <a href="https://calmatters.org/" target="_blank">CalMatters</a>, the McGuire-Limón Pro Tem transition further drained the establishment donor pool.</p>
+          <p class="fin-source">Source: <a href="https://cal-access.sos.ca.gov/" target="_blank">CA Cal-Access</a></p>
+        </div>
+        <div class="cand-section deeper">
+          <h5>📚 Dig deeper</h5>
+          <div class="deep-links">
+            <a href="https://www.bettyyee.com" target="_blank">Campaign site (archived)</a>
+            <a href="https://ballotpedia.org/Betty_Yee" target="_blank">Ballotpedia</a>
+            <a href="https://en.wikipedia.org/wiki/Betty_Yee" target="_blank">Wikipedia</a>
+            <a href="https://calmatters.org/california-voter-guide-2026/governor/" target="_blank">CalMatters guide</a>
+          </div>
         </div>
       </div>
 
@@ -1638,6 +2240,831 @@
     </div>
   </div>
 
+  <!-- ========== U.S. HOUSE ========== -->
+  <section id="house" class="panel">
+    <span class="last-updated"><b>This tab updated:</b> May 28, 2026 · first cycle under <span class="gloss" data-def="Approved by 64% of voters in Nov 2025, Prop 50 replaced the bipartisan Citizens Redistricting Commission's congressional map with a legislatively drawn map that converts several R-leaning seats into D-leaning ones. In effect through the 2030 elections.">Prop 50</span> map</span>
+    <h2 class="section">U.S. House — All 52 California Districts</h2>
+    <p class="lede">All 52 House seats are on the June 2 top-two primary and the Nov 3 general. The current delegation is 43 Democrats and 9 Republicans after the 2024 gains. Independent forecasters expect Democrats to net <b>3–5 additional seats</b> under the new <span class="gloss" data-def="The November 2025 ballot measure that replaced California's bipartisan-commission map with a Democratic-friendly congressional map for 2026–2030. Trump backed a legal challenge; courts have so far left the new map in place.">Prop 50 map</span>, putting them on track for a 46–48 seat majority.</p>
+
+    <div class="callout">
+      <b>Notable incumbent moves under Prop 50:</b>
+      <ul style="margin: 6px 0 0; padding-left: 18px; font-size: 13px;">
+        <li><b>Ami Bera (D)</b> shifts from CA-06 to a redrawn CA-03.</li>
+        <li><b>Ken Calvert (R)</b> moves from CA-41 (now bluer) into CA-40, joining incumbent <b>Young Kim (R)</b> on the same top-two primary ballot — guaranteed Republican-on-Republican showdown.</li>
+        <li><b>CA-15</b> is vacant after <b>Eric Swalwell (D)</b> resigned in spring 2026 (he ran briefly for Governor, suspended his campaign in April).</li>
+        <li><b>James Gallagher (R)</b>, Assembly Republican Leader, is running for U.S. House in the Sacramento Valley.</li>
+      </ul>
+    </div>
+
+    <!-- Bay Area -->
+    <div class="region-group bay">
+      <h3 class="region-h"><span class="rdot"></span>Bay Area &amp; North Coast (CA-2, 4, 5, 8, 10, 11, 12, 14, 15, 16, 17, 18, 19, 20)</h3>
+      <div class="district-grid">
+        <div class="district"><h4>CA-2 <span class="rating safe-d">Safe D</span></h4><div class="area">North Coast — Marin, Sonoma, Mendocino, Humboldt</div><div class="incumbent">Incumbent: <b>Jared Huffman</b> (D)</div><div class="notes">Re-elected with ~71% in 2024. No serious challenger.</div></div>
+        <div class="district"><h4>CA-4 <span class="rating safe-d">Safe D</span></h4><div class="area">Wine Country — Napa, Sonoma, Solano, Lake</div><div class="incumbent">Incumbent: <b>Mike Thompson</b> (D)</div><div class="notes">Senior member; safe Dem seat.</div></div>
+        <div class="district"><h4>CA-5 <span class="rating safe-r">Safe R</span></h4><div class="area">Sacramento Valley / Sierra foothills</div><div class="incumbent">Incumbent: <b>Tom McClintock</b> (R)</div><div class="notes">Conservative stalwart; safe R despite Prop 50 changes.</div></div>
+        <div class="district"><h4>CA-8 <span class="rating safe-d">Safe D</span></h4><div class="area">East Bay — Contra Costa</div><div class="incumbent">Incumbent: <b>John Garamendi</b> (D)</div><div class="notes">Long-time member; safe Dem seat.</div></div>
+        <div class="district"><h4>CA-10 <span class="rating safe-d">Safe D</span></h4><div class="area">Tri-Valley — Pleasanton, Livermore, San Ramon</div><div class="incumbent">Incumbent: <b>Mark DeSaulnier</b> (D)</div><div class="notes">Re-elected with ~67% in 2024.</div></div>
+        <div class="district"><h4>CA-11 <span class="rating safe-d">Safe D</span></h4><div class="area">San Francisco</div><div class="incumbent">Incumbent: <b>Nancy Pelosi</b> (D)</div><div class="notes">Former Speaker; re-elected with 81% in 2024. Running again.</div></div>
+        <div class="district"><h4>CA-12 <span class="rating safe-d">Safe D</span></h4><div class="area">East Bay — Oakland, Berkeley</div><div class="incumbent">Incumbent: <b>Lateefah Simon</b> (D)</div><div class="notes">Took seat from Barbara Lee in 2024. Safe D.</div></div>
+        <div class="district"><h4>CA-14 <span class="rating safe-d">Safe D</span></h4><div class="area">Peninsula — San Mateo / South SF</div><div class="incumbent">Incumbent: <b>Eric Swalwell</b> (D) — <b>seat now vacant</b></div><div class="notes">Swalwell resigned spring 2026. Special-election timing TBD; the regular cycle still runs.</div></div>
+        <div class="district"><h4>CA-15 <span class="rating safe-d">Safe D</span></h4><div class="area">Peninsula — San Mateo coast</div><div class="incumbent">Incumbent: <b>Kevin Mullin</b> (D)</div><div class="notes">Re-elected with ~73% in 2024.</div></div>
+        <div class="district"><h4>CA-16 <span class="rating safe-d">Safe D</span></h4><div class="area">Silicon Valley — Palo Alto, Mountain View</div><div class="incumbent">Incumbent: <b>Sam Liccardo</b> (D)</div><div class="notes">Former San Jose mayor, freshman elected 2024 with 58%.</div></div>
+        <div class="district"><h4>CA-17 <span class="rating safe-d">Safe D</span></h4><div class="area">Silicon Valley — Sunnyvale, Santa Clara, Cupertino</div><div class="incumbent">Incumbent: <b>Ro Khanna</b> (D)</div><div class="notes">Re-elected with ~68% in 2024.</div></div>
+        <div class="district"><h4>CA-18 <span class="rating safe-d">Safe D</span></h4><div class="area">South Bay — San Jose, parts of Santa Clara</div><div class="incumbent">Incumbent: <b>Zoe Lofgren</b> (D)</div><div class="notes">Senior member; safe seat.</div></div>
+        <div class="district"><h4>CA-19 <span class="rating safe-d">Safe D</span></h4><div class="area">Central Coast — Santa Cruz, Monterey, San Benito</div><div class="incumbent">Incumbent: <b>Jimmy Panetta</b> (D)</div><div class="notes">Re-elected with ~69% in 2024.</div></div>
+        <div class="district"><h4>CA-20 <span class="rating safe-r">Safe R</span></h4><div class="area">San Joaquin Valley (parts) / Central Coast hills</div><div class="incumbent">Incumbent: <b>Vince Fong</b> (R)</div><div class="notes">Replaced McCarthy in 2024; rural Central Valley district.</div></div>
+      </div>
+    </div>
+
+    <!-- Central Valley -->
+    <div class="region-group cv">
+      <h3 class="region-h"><span class="rdot"></span>Central Valley (CA-3, 6, 9, 13, 21, 22)</h3>
+      <div class="district-grid">
+        <div class="district"><h4>CA-3 <span class="rating lean-d">Lean D</span></h4><div class="area">Sacramento &amp; northern Sierra (redrawn)</div><div class="incumbent">Incumbent: <b>Ami Bera</b> (D, shifted from CA-06)</div><div class="notes">Bera moved into the redrawn CA-3 under Prop 50.</div></div>
+        <div class="district"><h4>CA-6 <span class="rating safe-d">Safe D</span></h4><div class="area">Sacramento area (redrawn)</div><div class="incumbent">Open seat</div><div class="notes">Bera's old seat; under Prop 50 redrawn as a safe-D Sacramento district. Multiple Dem candidates filed.</div></div>
+        <div class="district"><h4>CA-9 <span class="rating lean-d">Lean D</span></h4><div class="area">San Joaquin — Stockton, Tracy</div><div class="incumbent">Incumbent: <b>Josh Harder</b> (D)</div><div class="notes">Re-elected in 2024; competitive valley seat made bluer under Prop 50.</div></div>
+        <div class="district"><h4>CA-13 <span class="rating tossup">Toss-up</span></h4><div class="area">Central Valley — Merced, Madera, parts of Fresno</div><div class="incumbent">Incumbent: <b>Adam Gray</b> (D)</div><div class="notes">Flipped from John Duarte by ~187 votes in 2024 — closest House race nationally. Rematch likely.</div></div>
+        <div class="district"><h4>CA-21 <span class="rating safe-d">Safe D</span></h4><div class="area">Fresno / Bakersfield region</div><div class="incumbent">Incumbent: <b>Jim Costa</b> (D)</div><div class="notes">Long-serving Valley Democrat.</div></div>
+        <div class="district"><h4>CA-22 <span class="rating tossup">Toss-up</span></h4><div class="area">Kings &amp; western Tulare — Hanford, Visalia</div><div class="incumbent">Incumbent: <b>David Valadao</b> (R)</div><div class="notes">Dem field: Assemblymember <b>Jasmeet Bains</b> (party-backed moderate) vs. school-board member <b>Randy Villegas</b> (progressive). Valadao leads in cash (~$2.9M).</div></div>
+      </div>
+    </div>
+
+    <!-- LA County -->
+    <div class="region-group la">
+      <h3 class="region-h"><span class="rdot"></span>Los Angeles County (CA-23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 34, 35, 36, 37, 38, 42, 43, 44)</h3>
+      <div class="district-grid">
+        <div class="district"><h4>CA-23 <span class="rating safe-r">Safe R</span></h4><div class="area">Eastern LA County / Antelope Valley</div><div class="incumbent">Incumbent: <b>Jay Obernolte</b> (R)</div><div class="notes">Re-elected comfortably in 2024.</div></div>
+        <div class="district"><h4>CA-24 <span class="rating safe-d">Safe D</span></h4><div class="area">Central Coast — Santa Barbara, San Luis Obispo</div><div class="incumbent">Incumbent: <b>Salud Carbajal</b> (D)</div><div class="notes">Senior Dem; safe seat.</div></div>
+        <div class="district"><h4>CA-25 <span class="rating safe-d">Safe D</span></h4><div class="area">Inland Empire (part) — Riverside / SB border</div><div class="incumbent">Incumbent: <b>Raul Ruiz</b> (D)</div><div class="notes">Coachella Valley anchor; safer under Prop 50.</div></div>
+        <div class="district"><h4>CA-26 <span class="rating safe-d">Safe D</span></h4><div class="area">Ventura County</div><div class="incumbent">Incumbent: <b>Julia Brownley</b> (D)</div><div class="notes">Re-elected in 2024; Ventura coastal seat.</div></div>
+        <div class="district"><h4>CA-27 <span class="rating tossup">Toss-up</span></h4><div class="area">NW LA County — Santa Clarita, Antelope Valley fringe</div><div class="incumbent">Incumbent: <b>George Whitesides</b> (D)</div><div class="notes">Flipped seat from Mike Garcia with 51.3% in 2024. GOP fielding multiple challengers. Watched closely nationally.</div></div>
+        <div class="district"><h4>CA-28 <span class="rating safe-d">Safe D</span></h4><div class="area">San Gabriel Valley</div><div class="incumbent">Incumbent: <b>Judy Chu</b> (D)</div><div class="notes">Re-elected comfortably; Chair of CAPAC.</div></div>
+        <div class="district"><h4>CA-29 <span class="rating safe-d">Safe D</span></h4><div class="area">East San Fernando Valley</div><div class="incumbent">Incumbent: <b>Luz Rivas</b> (D)</div><div class="notes">Took over from Tony Cárdenas in 2024.</div></div>
+        <div class="district"><h4>CA-30 <span class="rating safe-d">Safe D</span></h4><div class="area">West LA / Hollywood</div><div class="incumbent">Incumbent: <b>Laura Friedman</b> (D)</div><div class="notes">Took over the Schiff seat in 2024.</div></div>
+        <div class="district"><h4>CA-31 <span class="rating safe-d">Safe D</span></h4><div class="area">East San Gabriel Valley — West Covina, Pomona</div><div class="incumbent">Incumbent: <b>Gil Cisneros</b> (D)</div><div class="notes">Re-elected 2024.</div></div>
+        <div class="district"><h4>CA-32 <span class="rating safe-d">Safe D</span></h4><div class="area">SW LA County — El Segundo, Torrance area</div><div class="incumbent">Incumbent: <b>Brad Sherman</b> (D)</div><div class="notes">Long-time Valley Democrat.</div></div>
+        <div class="district"><h4>CA-34 <span class="rating safe-d">Safe D</span></h4><div class="area">Downtown LA / Eastside</div><div class="incumbent">Incumbent: <b>Jimmy Gomez</b> (D)</div><div class="notes">Safe Dem seat.</div></div>
+        <div class="district"><h4>CA-35 <span class="rating safe-d">Safe D</span></h4><div class="area">Inland Empire (part) — Ontario, Pomona</div><div class="incumbent">Incumbent: <b>Norma Torres</b> (D)</div><div class="notes">Re-elected 2024.</div></div>
+        <div class="district"><h4>CA-36 <span class="rating safe-d">Safe D</span></h4><div class="area">West LA — Beverly Hills, Santa Monica</div><div class="incumbent">Incumbent: <b>Ted Lieu</b> (D)</div><div class="notes">Democratic Caucus Vice Chair.</div></div>
+        <div class="district"><h4>CA-37 <span class="rating safe-d">Safe D</span></h4><div class="area">South LA / Crenshaw</div><div class="incumbent">Incumbent: <b>Sydney Kamlager-Dove</b> (D)</div><div class="notes">Safe Dem seat.</div></div>
+        <div class="district"><h4>CA-38 <span class="rating safe-d">Safe D</span></h4><div class="area">SE LA County — Whittier, Norwalk</div><div class="incumbent">Incumbent: <b>Linda Sánchez</b> (D)</div><div class="notes">Senior member; safe seat.</div></div>
+        <div class="district"><h4>CA-42 <span class="rating safe-d">Safe D</span></h4><div class="area">Long Beach / South Bay</div><div class="incumbent">Incumbent: <b>Robert Garcia</b> (D)</div><div class="notes">Re-elected 2024.</div></div>
+        <div class="district"><h4>CA-43 <span class="rating safe-d">Safe D</span></h4><div class="area">South LA — Inglewood, Hawthorne</div><div class="incumbent">Incumbent: <b>Maxine Waters</b> (D)</div><div class="notes">Senior Financial Services Dem.</div></div>
+        <div class="district"><h4>CA-44 <span class="rating safe-d">Safe D</span></h4><div class="area">LA Harbor — San Pedro, Carson</div><div class="incumbent">Incumbent: <b>Nanette Barragán</b> (D)</div><div class="notes">CHC chair; safe seat.</div></div>
+      </div>
+    </div>
+
+    <!-- Orange County / Inland Empire -->
+    <div class="region-group oc">
+      <h3 class="region-h"><span class="rdot"></span>Orange County &amp; Inland Empire (CA-39, 40, 41, 45, 46, 47, 49)</h3>
+      <div class="district-grid">
+        <div class="district"><h4>CA-39 <span class="rating safe-r">Safe R</span></h4><div class="area">South OC — San Clemente, Mission Viejo</div><div class="incumbent">Incumbent: <b>Mike Levin</b> (D)</div><div class="notes">Re-elected in 2024; redrawn to be safer under Prop 50.</div></div>
+        <div class="district"><h4>CA-40 <span class="rating lean-r">Lean R</span></h4><div class="area">Inland OC / Riverside border</div><div class="incumbent">Incumbent: <b>Young Kim</b> (R) — <b>Ken Calvert (R) also running here</b></div><div class="notes">After Prop 50 made his old CA-41 a Dem-leaning seat, Calvert moved into CA-40 alongside Kim. Guaranteed Republican-on-Republican top-two showdown.</div></div>
+        <div class="district"><h4>CA-41 <span class="rating lean-d">Lean D</span></h4><div class="area">Riverside / Coachella Valley (redrawn)</div><div class="incumbent">Open (Calvert moved out)</div><div class="notes">Made more Democratic under Prop 50. Multiple Dem candidates filed.</div></div>
+        <div class="district"><h4>CA-45 <span class="rating tossup">Toss-up</span></h4><div class="area">Little Saigon — Garden Grove, Westminster</div><div class="incumbent">Incumbent: <b>Derek Tran</b> (D)</div><div class="notes">Flipped from Michelle Steel in 2024. Steel running for state Senate; new GOP challenger field forming.</div></div>
+        <div class="district"><h4>CA-46 <span class="rating safe-d">Safe D</span></h4><div class="area">Central OC — Anaheim, Santa Ana</div><div class="incumbent">Incumbent: <b>Lou Correa</b> (D)</div><div class="notes">Re-elected 2024.</div></div>
+        <div class="district"><h4>CA-47 <span class="rating lean-d">Lean D</span></h4><div class="area">Coastal OC — Huntington Beach, Newport Beach, Irvine</div><div class="incumbent">Incumbent: <b>Dave Min</b> (D)</div><div class="notes">Freshman, won 2024 by narrow margin. Made bluer under Prop 50.</div></div>
+        <div class="district"><h4>CA-49 <span class="rating safe-d">Safe D</span></h4><div class="area">North San Diego coast / Camp Pendleton</div><div class="incumbent">Incumbent: <b>Mike Levin</b>* (D)</div><div class="notes">*Note: Some renumbering under Prop 50. Levin remains a North County Dem.</div></div>
+      </div>
+    </div>
+
+    <!-- San Diego -->
+    <div class="region-group sd">
+      <h3 class="region-h"><span class="rdot"></span>San Diego County (CA-48, 50, 51, 52)</h3>
+      <div class="district-grid">
+        <div class="district"><h4>CA-48 <span class="rating safe-r">Safe R</span></h4><div class="area">East San Diego County — El Cajon, Santee</div><div class="incumbent">Incumbent: <b>Darrell Issa</b> (R)</div><div class="notes">Re-elected 2024; one of CA's most conservative seats.</div></div>
+        <div class="district"><h4>CA-50 <span class="rating safe-d">Safe D</span></h4><div class="area">North-Coastal SD — La Jolla, Del Mar</div><div class="incumbent">Incumbent: <b>Scott Peters</b> (D)</div><div class="notes">Re-elected 2024.</div></div>
+        <div class="district"><h4>CA-51 <span class="rating safe-d">Safe D</span></h4><div class="area">Central SD — La Mesa, Chula Vista north</div><div class="incumbent">Incumbent: <b>Sara Jacobs</b> (D)</div><div class="notes">Re-elected 2024.</div></div>
+        <div class="district"><h4>CA-52 <span class="rating safe-d">Safe D</span></h4><div class="area">South SD — Chula Vista, Imperial Beach</div><div class="incumbent">Incumbent: <b>Juan Vargas</b> (D)</div><div class="notes">Senior border-area Dem.</div></div>
+      </div>
+    </div>
+
+    <h2 class="section" style="margin-top: 26px;">Forecaster Ratings — All Competitive CA Seats</h2>
+    <div class="compare-wrap">
+      <table class="compare">
+        <thead><tr><th>District</th><th>Incumbent</th><th>Cook</th><th>Sabato</th><th>Inside Elections</th></tr></thead>
+        <tbody>
+          <tr><td>CA-13</td><td>Adam Gray (D)</td><td>Toss-up</td><td>Toss-up</td><td>Tilt D</td></tr>
+          <tr><td>CA-22</td><td>David Valadao (R)</td><td>Toss-up</td><td>Toss-up</td><td>Tilt R</td></tr>
+          <tr><td>CA-27</td><td>George Whitesides (D)</td><td>Toss-up</td><td>Lean D</td><td>Tilt D</td></tr>
+          <tr><td>CA-40</td><td>Young Kim / Ken Calvert (R)</td><td>Lean R</td><td>Lean R</td><td>Likely R</td></tr>
+          <tr><td>CA-41</td><td>Open (D-leaning redraw)</td><td>Lean D</td><td>Lean D</td><td>Tilt D</td></tr>
+          <tr><td>CA-45</td><td>Derek Tran (D)</td><td>Toss-up</td><td>Toss-up</td><td>Tilt D</td></tr>
+          <tr><td>CA-47</td><td>Dave Min (D)</td><td>Lean D</td><td>Lean D</td><td>Likely D</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12px; color: var(--muted); margin-top: 8px;">All other 45 districts rated <b>Safe</b> by all three forecasters. Ratings as of May 2026; will shift as the top-two primary narrows the field on June 2 and as Prop 50 litigation plays out.</p>
+  </section>
+
+  <!-- ========== STATE LEGISLATURE ========== -->
+  <section id="legislature" class="panel">
+    <span class="last-updated"><b>This tab updated:</b> May 28, 2026</span>
+    <h2 class="section">California State Legislature</h2>
+    <p class="lede">All 80 Assembly seats and the 20 even-numbered State Senate seats are on the June 2 top-two primary. Democrats hold a <span class="gloss" data-def="A two-thirds majority that lets the majority party pass tax increases, override vetoes, and place constitutional amendments on the ballot without any minority-party votes. Senate needs 27 of 40; Assembly needs 54 of 80.">supermajority</span> in both chambers — and the central question of 2026 is whether the GOP can flip enough Senate seats to break the 27-vote D supermajority.</p>
+
+    <!-- OpenStates API integration -->
+    <div class="os-block" id="osBlock">
+      <h3>Live CA Legislator Lookup <span class="os-badge">OpenStates API</span></h3>
+      <div class="os-status" id="osStatus">No API key set — using the curated cards below. Connect OpenStates to enable live name-based search of all 120 current CA legislators.</div>
+      <button type="button" class="os-toggle" id="osToggle">🔑 Connect OpenStates</button>
+      <div class="os-key-form" id="osKeyForm">
+        <label for="osKeyInput">OpenStates API key</label>
+        <input type="password" id="osKeyInput" placeholder="Paste your key (starts with letters/numbers)" autocomplete="off" />
+        <div class="os-form-row">
+          <button type="button" class="os-save" id="osSave">Save key</button>
+          <button type="button" class="os-cancel" id="osCancel">Cancel</button>
+          <button type="button" class="os-clear" id="osClear">Remove saved key</button>
+        </div>
+        <div class="os-help">
+          Free at <a href="https://open.pluralpolicy.com/accounts/profile/" target="_blank">open.pluralpolicy.com</a> — sign up and copy your API key.
+          <b>Where the key is stored:</b> Only in <i>your</i> browser (localStorage). The key never leaves your computer except when you click "Search" — at which point it's sent directly to <code>v3.openstates.org</code> over HTTPS. Remove it any time.
+        </div>
+      </div>
+      <div class="os-search" id="osSearch">
+        <div class="os-search-row">
+          <input type="text" id="osSearchInput" placeholder="Search CA legislators by name (e.g., 'Limón', 'Rivas', 'Newman')" />
+          <button type="button" id="osSearchBtn">Search</button>
+        </div>
+        <div class="os-hint">Tip: last name works best. The free tier is ~500 calls/day.</div>
+        <div id="osResults" class="os-results"></div>
+      </div>
+    </div>
+
+    <h2 class="section" style="margin-top: 24px;">Chamber Leadership (2025–2026)</h2>
+    <div class="cards">
+      <div class="card"><div class="meta"><span class="pill dem">Democratic</span><span class="pill ghost">Senate Pro Tem</span></div><h3>Monique Limón</h3><div class="summary">Senate President pro Tempore (sworn Jan 5, 2026). Represents SD-19 (Santa Barbara/Ventura). First Latina and first mom in the role. Replaced Mike McGuire, who is now running for Congress.</div></div>
+      <div class="card"><div class="meta"><span class="pill dem">Democratic</span><span class="pill ghost">Assembly Speaker</span></div><h3>Robert Rivas</h3><div class="summary">Speaker of the Assembly since 2023. Represents AD-29 (Salinas/Hollister). Endorsed Katie Porter for governor.</div></div>
+      <div class="card"><div class="meta"><span class="pill rep">Republican</span><span class="pill ghost">Senate Minority Leader</span></div><h3>Brian Jones</h3><div class="summary">Senate Republican Leader. Represents SD-40 (East San Diego County). <b>Term-limited</b> in 2026.</div></div>
+      <div class="card"><div class="meta"><span class="pill rep">Republican</span><span class="pill ghost">Assembly Minority Leader</span></div><h3>James Gallagher</h3><div class="summary">Assembly Republican Leader. Represents AD-3 (Sacramento Valley). <b>Term-limited</b>; running for U.S. House in 2026.</div></div>
+      <div class="card"><div class="meta"><span class="pill dem">Democratic</span><span class="pill ghost">Senate Majority Leader</span></div><h3>Angelique Ashby</h3><div class="summary">Installed as Majority Leader by Limón in Dec 2025. Represents SD-8 (Sacramento).</div></div>
+      <div class="card"><div class="meta"><span class="pill dem">Democratic</span><span class="pill ghost">Senate Budget Chair</span></div><h3>John Laird</h3><div class="summary">Chairs Senate Budget. Represents SD-17 (Santa Cruz/Monterey).</div></div>
+    </div>
+
+    <h2 class="section" style="margin-top: 26px;">Notable State Senate Races (even-numbered seats, 2026)</h2>
+    <p class="lede">The Democratic Senate supermajority (currently 30D–10R) survives a 4-seat GOP flip. Below are the seats most likely to swing or open up — all on the June 2 top-two primary.</p>
+    <div class="cards">
+      <div class="card"><div class="meta"><span class="pill rep">GOP Target</span><span class="pill ghost">SD-38 — San Diego coast</span></div><h3>Catherine Blakespear (D) vs. Laura Bassett (R)</h3><div class="summary">Blakespear flipped this seat from red to blue in 2022 and is seeking her first re-election. Bassett, a small-business owner, is the leading Republican. <b>One of the GOP's best supermajority-breaker shots.</b></div></div>
+      <div class="card"><div class="meta"><span class="pill dem">Open D Seat</span><span class="pill ghost">SD-10 — South Bay</span></div><h3>Open — successor to Aisha Wahab</h3><div class="summary">Sen. Wahab is leaving to run for Congress. Five major Dems are in the primary. Safe D, but the open-seat scramble is one of the most expensive Dem-on-Dem fights of the cycle.</div></div>
+      <div class="card"><div class="meta"><span class="pill dem">Open D Seat</span><span class="pill ghost">SD-26 — Los Angeles</span></div><h3>Open — successor to María Elena Durazo</h3><div class="summary">Durazo is termed out and running for LA County Supervisor. Field includes L.A. Community College trustee <b>Sara Hernandez</b> and former Assemblymember <b>Wendy Carrillo</b>.</div></div>
+      <div class="card"><div class="meta"><span class="pill dem">Lean D</span><span class="pill ghost">SD-32 — Anza-Borrego / Inland Empire</span></div><h3>Kelly Seyarto (R) vs. open Democratic field</h3><div class="summary">SD-32 is a GOP-held but trending-Dem inland seat. Several Dems filed; Republicans hope to hold the line here as part of supermajority defense.</div></div>
+      <div class="card"><div class="meta"><span class="pill rep">GOP Target</span><span class="pill ghost">SD-40 — East San Diego County</span></div><h3>Open — Brian Jones termed out</h3><div class="summary">The Senate Minority Leader's seat. Solid-R district; expected to stay R. Multiple Republicans in the top-two field.</div></div>
+      <div class="card"><div class="meta"><span class="pill rep">GOP Target</span><span class="pill ghost">SD-36 — North OC</span></div><h3>Rep. Michelle Steel (R) — running here after losing CA-45</h3><div class="summary">Former Rep. Steel filed for state Senate after losing her congressional seat to Derek Tran in 2024. North OC R-leaning district.</div></div>
+    </div>
+
+    <h2 class="section" style="margin-top: 26px;">Notable State Assembly Races</h2>
+    <p class="lede">All 80 Assembly seats are on the ballot. Democrats hold 60 seats — well over the 54-seat supermajority — but several open seats and a handful of competitive matchups are worth watching.</p>
+    <div class="cards">
+      <div class="card"><div class="meta"><span class="pill rep">Open R Seat</span><span class="pill ghost">AD-3 — Sacramento Valley</span></div><h3>Open — James Gallagher termed out</h3><div class="summary">Assembly GOP Leader Gallagher is running for U.S. House. The seat is solid R but represents a notable leadership transition.</div></div>
+      <div class="card"><div class="meta"><span class="pill dem">Toss-up</span><span class="pill ghost">AD-22 — Inland Empire</span></div><h3>Competitive D-vs-R</h3><div class="summary">One of the few Assembly seats genuinely in play; both parties are spending here.</div></div>
+      <div class="card"><div class="meta"><span class="pill dem">Open D Seat</span><span class="pill ghost">AD-29 — Salinas Valley</span></div><h3>Open — Robert Rivas termed out in 2030; this is the start of his last term</h3><div class="summary">Rivas is on the ballot again in 2026 (his term ends 2028); he'd be replaced as Speaker after a likely successor fight in 2027–28.</div></div>
+      <div class="card"><div class="meta"><span class="pill rep">GOP Target</span><span class="pill ghost">AD-47 — High Desert</span></div><h3>D incumbent in trending-R territory</h3><div class="summary">Watch this race for whether Dems can hold suburban-rural fringe seats.</div></div>
+    </div>
+  </section>
+
+  <!-- ========== LOCAL ELECTIONS ========== -->
+  <section id="local" class="panel">
+    <span class="last-updated"><b>This tab updated:</b> May 28, 2026 · top 5 most populous counties only</span>
+    <h2 class="section">Local Elections — By County</h2>
+    <p class="lede">Beyond statewide races, your June 2 ballot includes county supervisor, sheriff, district attorney, school board, and judicial races — plus dozens of local ballot measures. Select your county for a snapshot.</p>
+    <div class="callout">
+      <b>Coverage scope:</b> California's <b>top 5 most populous counties</b> plus the <b>major Bay Area counties</b> — together home to roughly 28 million Californians, ~70% of the state. Voters elsewhere should check their county registrar's site for full local ballots.
+    </div>
+    <div class="county-picker">
+      <label for="countySelect">Select your county:</label>
+      <select id="countySelect">
+        <option value="">— Choose a county —</option>
+        <optgroup label="Top 5 most populous">
+          <option value="los-angeles">Los Angeles (~9.7M)</option>
+          <option value="san-diego">San Diego (~3.3M)</option>
+          <option value="orange">Orange (~3.2M)</option>
+          <option value="riverside">Riverside (~2.5M)</option>
+          <option value="san-bernardino">San Bernardino (~2.2M)</option>
+        </optgroup>
+        <optgroup label="Bay Area">
+          <option value="santa-clara">Santa Clara (~1.9M)</option>
+          <option value="alameda">Alameda (~1.6M)</option>
+          <option value="contra-costa">Contra Costa (~1.16M)</option>
+          <option value="san-francisco">San Francisco (~810K)</option>
+          <option value="san-mateo">San Mateo (~730K)</option>
+        </optgroup>
+      </select>
+    </div>
+    <div id="countyDetailWrap">
+      <p class="lede" id="countyPlaceholder" style="text-align:center; padding: 40px 20px; background: var(--surface); border: 1px dashed var(--line); border-radius: 12px;">
+        ⬆ Pick a county above to see its 2026 races, registrar of voters, and ballot details.
+      </p>
+
+      <!-- LOS ANGELES -->
+      <div class="county-detail" id="county-los-angeles">
+        <div class="county-hero">
+          <h3>Los Angeles County (Los Angeles)</h3>
+          <div class="pop">Population: ~9.7M · The most populous county in the U.S. · 5-member Board of Supervisors</div>
+          <a class="soe-link" href="https://www.lavote.gov/" rel="noopener" target="_blank">Visit lavote.gov →</a>
+        </div>
+        <div class="county-grid">
+          <div class="county-card">
+            <h4>🏛 2026 Ballot Offices <span class="meta-pill up">On the Ballot</span></h4>
+            <ul>
+              <li><b>Board of Supervisors</b> — Districts 1 &amp; 3 (Districts 2, 4, 5 are 2028)</li>
+              <li><b>Sheriff</b> — Robert Luna (D, incumbent) seeking re-election</li>
+              <li><b>Assessor</b></li>
+              <li><b>Superior Court Judges</b> — multiple seats</li>
+              <li><b>Local school boards, community college boards, water districts</b></li>
+            </ul>
+            <p style="font-size:12px; color:var(--muted); margin-top:8px;">D.A. Nathan Hochman (elected Nov 2024) is up in 2028, not 2026.</p>
+          </div>
+          <div class="county-card">
+            <h4>📅 Key Dates</h4>
+            <p><b>Primary:</b> Tue, June 2, 2026</p>
+            <p><b>General (if needed):</b> Tue, Nov 3, 2026</p>
+            <p style="font-size:12px; color:var(--muted);">Local nonpartisan races: majority winner takes the seat in June; otherwise top 2 advance to November.</p>
+          </div>
+          <div class="county-card">
+            <h4>📍 Registrar-Recorder/County Clerk</h4>
+            <p><b>Dean C. Logan</b></p>
+            <p>12400 Imperial Hwy, Norwalk, CA 90650</p>
+            <p>Phone: (800) 815-2666</p>
+            <div class="quick-links">
+              <a href="https://www.lavote.gov/home/voting-elections/upcoming-election" target="_blank">Upcoming elections</a>
+              <a href="https://locator.lavote.gov/locations/vc" target="_blank">Vote Centers</a>
+              <a href="https://lavote.gov/home/voting-elections/voter-education/sample-ballot" target="_blank">Sample ballot</a>
+            </div>
+          </div>
+          <div class="county-card">
+            <h4>🔥 Races to Watch</h4>
+            <div class="race-detail">
+              <div class="race-name">Sheriff — Robert Luna vs. crowded challenger field</div>
+              <div class="race-meta">Incumbent Luna faces former Sheriff <b>Alex Villanueva</b>, retired captain <b>Mike Bornman</b>, and Lts. <b>Eric Strong</b> &amp; <b>Oscar Martinez</b>. Villanueva is attempting a comeback after losing to Luna in 2022.</div>
+            </div>
+            <div class="race-detail">
+              <div class="race-name">Supervisor District 1 — Open seat (Hilda Solis termed out)</div>
+              <div class="race-meta">Top contenders: State Sen. <b>María Elena Durazo</b>, Elaine Alaniz, David Argudo. Solis's exit creates the most competitive supervisor race in years; covers East LA, San Gabriel Valley.</div>
+            </div>
+            <div class="race-detail">
+              <div class="race-name">Supervisor District 3 — Lindsey Horvath seeking re-election</div>
+              <div class="race-meta">Incumbent Horvath faces Tonia Arey and Tomás Sidenfaden. Covers West LA, Santa Monica, the San Fernando Valley west side.</div>
+            </div>
+          </div>
+          <div class="county-card">
+            <h4>🇺🇸 Major Federal &amp; State Districts Overlapping LA</h4>
+            <div class="race-detail">
+              <div class="race-name">U.S. House — Toss-up: CA-27 (Whitesides, D)</div>
+              <div class="race-meta">Northern LA county / Santa Clarita Valley. National GOP target.</div>
+            </div>
+            <div class="race-detail">
+              <div class="race-name">State Senate — Open: SD-26 (Durazo's seat)</div>
+              <div class="race-meta">Hernandez vs. Carrillo headline the Dem primary.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SAN DIEGO -->
+      <div class="county-detail" id="county-san-diego">
+        <div class="county-hero">
+          <h3>San Diego County (San Diego)</h3>
+          <div class="pop">Population: ~3.3M · 2nd most populous county · 5-member Board of Supervisors</div>
+          <a class="soe-link" href="https://www.sdvote.com/" rel="noopener" target="_blank">Visit sdvote.com →</a>
+        </div>
+        <div class="county-grid">
+          <div class="county-card">
+            <h4>🏛 2026 Ballot Offices <span class="meta-pill up">On the Ballot</span></h4>
+            <ul>
+              <li><b>Board of Supervisors</b> — District 5 (special-election cycle plus regular)</li>
+              <li><b>Assessor-Recorder-Clerk</b></li>
+              <li><b>Treasurer-Tax Collector</b></li>
+              <li><b>County Board of Education</b></li>
+              <li><b>Superior Court Judges</b></li>
+              <li><b>San Diego City Council</b> — 4 of 9 seats (primary June, general Nov)</li>
+            </ul>
+          </div>
+          <div class="county-card">
+            <h4>📅 Key Dates</h4>
+            <p><b>Primary:</b> Tue, June 2, 2026</p>
+            <p><b>General:</b> Tue, Nov 3, 2026</p>
+            <p style="font-size:12px; color:var(--muted);">Top-two advance for partisan; majority-or-runoff for many county offices.</p>
+          </div>
+          <div class="county-card">
+            <h4>📍 Registrar of Voters</h4>
+            <p><b>Cynthia L. Paes</b></p>
+            <p>5600 Overland Ave., San Diego, CA 92123</p>
+            <p>Phone: (858) 565-5800</p>
+            <div class="quick-links">
+              <a href="https://www.sdvote.com/sdvote/en/elections.html" target="_blank">Upcoming elections</a>
+              <a href="https://www.sdvote.com/sdvote/en/voting/where-to-vote.html" target="_blank">Where to vote</a>
+              <a href="https://www.sdvote.com/sdvote/en/voting/voter-information.html" target="_blank">Voter portal</a>
+            </div>
+          </div>
+          <div class="county-card">
+            <h4>🔥 Races to Watch</h4>
+            <div class="race-detail">
+              <div class="race-name">Supervisor District 5 — North County</div>
+              <div class="race-meta">Open seat covering Escondido, Vista, Oceanside. Closely contested between Republican and Democratic candidates; flagged by KPBS as one of San Diego's most consequential 2026 races.</div>
+            </div>
+            <div class="race-detail">
+              <div class="race-name">SD-38 (state Senate) — Catherine Blakespear (D) vs. Laura Bassett (R)</div>
+              <div class="race-meta">North coastal SD County. The most likely Democratic flip target for Republicans in the entire state Senate map.</div>
+            </div>
+            <div class="race-detail">
+              <div class="race-name">San Diego City Council — 4 seats up</div>
+              <div class="race-meta">Districts 2, 4, 6, 8 — could shift Council balance under Mayor Todd Gloria.</div>
+            </div>
+          </div>
+          <div class="county-card">
+            <h4>🇺🇸 Major Federal Districts Overlapping San Diego</h4>
+            <div class="race-detail">
+              <div class="race-name">U.S. House — CA-48 (Issa, R) · CA-50 (Peters, D) · CA-51 (Jacobs, D) · CA-52 (Vargas, D)</div>
+              <div class="race-meta">All rated Safe by major forecasters under Prop 50 map.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ORANGE -->
+      <div class="county-detail" id="county-orange">
+        <div class="county-hero">
+          <h3>Orange County (Santa Ana)</h3>
+          <div class="pop">Population: ~3.2M · 3rd most populous · 5-member Board of Supervisors · Politically pivotal swing region</div>
+          <a class="soe-link" href="https://ocvote.gov/" rel="noopener" target="_blank">Visit ocvote.gov →</a>
+        </div>
+        <div class="county-grid">
+          <div class="county-card">
+            <h4>🏛 2026 Ballot Offices <span class="meta-pill up">On the Ballot</span></h4>
+            <ul>
+              <li><b>Board of Supervisors</b> — Districts on rotating cycle</li>
+              <li><b>Assessor</b>, <b>Auditor-Controller</b>, <b>Clerk-Recorder</b>, <b>Treasurer-Tax Collector</b></li>
+              <li><b>County Board of Education</b> &amp; Superintendent</li>
+              <li><b>Superior Court Judges</b></li>
+            </ul>
+            <p style="font-size:12px; color:var(--muted); margin-top:8px;">Sheriff Don Barnes (R) was re-elected in 2022; next on ballot 2026 or 2028 depending on cycle.</p>
+          </div>
+          <div class="county-card">
+            <h4>📅 Key Dates</h4>
+            <p><b>Primary:</b> Tue, June 2, 2026</p>
+            <p><b>General:</b> Tue, Nov 3, 2026</p>
+          </div>
+          <div class="county-card">
+            <h4>📍 Registrar of Voters</h4>
+            <p><b>Bob Page</b></p>
+            <p>1300 S. Grand Ave., Bldg C, Santa Ana, CA 92705</p>
+            <p>Phone: (714) 567-7600</p>
+            <div class="quick-links">
+              <a href="https://ocvote.gov/voting" target="_blank">Voting info</a>
+              <a href="https://ocvote.gov/elections" target="_blank">Elections</a>
+              <a href="https://ocvote.gov/registration" target="_blank">Registration</a>
+            </div>
+          </div>
+          <div class="county-card">
+            <h4>🔥 Races to Watch</h4>
+            <div class="race-detail">
+              <div class="race-name">CA-45 (Tran, D) — National toss-up</div>
+              <div class="race-meta">Little Saigon / Garden Grove. Republican Michelle Steel left for state Senate. New GOP field competing to face Rep. Tran.</div>
+            </div>
+            <div class="race-detail">
+              <div class="race-name">CA-40 (Kim, R) — R-on-R top-two</div>
+              <div class="race-meta">Ken Calvert moved into Kim's district after Prop 50 made his old seat Dem-leaning. Likely two Republicans advance.</div>
+            </div>
+            <div class="race-detail">
+              <div class="race-name">SD-36 — Rep. Michelle Steel (R) running for state Senate</div>
+              <div class="race-meta">North OC R-leaning seat; Steel's congressional loss redirected here.</div>
+            </div>
+          </div>
+          <div class="county-card">
+            <h4>🇺🇸 Federal Districts Overlapping OC</h4>
+            <div class="race-detail">
+              <div class="race-name">CA-39, 40, 45, 46, 47</div>
+              <div class="race-meta">CA-45 (toss-up) and CA-47 (lean D) are the most-watched; CA-40 is a guaranteed GOP showdown.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIVERSIDE -->
+      <div class="county-detail" id="county-riverside">
+        <div class="county-hero">
+          <h3>Riverside County (Riverside)</h3>
+          <div class="pop">Population: ~2.5M · 4th most populous · Fast-growing Inland Empire county · 5-member Board of Supervisors</div>
+          <a class="soe-link" href="https://www.voteinfo.net/" rel="noopener" target="_blank">Visit voteinfo.net →</a>
+        </div>
+        <div class="county-grid">
+          <div class="county-card">
+            <h4>🏛 2026 Ballot Offices <span class="meta-pill up">On the Ballot</span></h4>
+            <ul>
+              <li><b>Board of Supervisors</b> — districts on rotating cycle</li>
+              <li><b>Sheriff-Coroner</b> — Chad Bianco (R) is <b>running for Governor</b>; the sheriff's seat will be contested</li>
+              <li><b>Assessor-Clerk-Recorder</b></li>
+              <li><b>Superior Court Judges</b></li>
+              <li><b>District Attorney</b></li>
+            </ul>
+          </div>
+          <div class="county-card">
+            <h4>📅 Key Dates</h4>
+            <p><b>Primary:</b> Tue, June 2, 2026</p>
+            <p><b>General:</b> Tue, Nov 3, 2026</p>
+          </div>
+          <div class="county-card">
+            <h4>📍 Registrar of Voters</h4>
+            <p><b>Art Tinoco</b></p>
+            <p>2724 Gateway Dr., Riverside, CA 92507</p>
+            <p>Phone: (951) 486-7200</p>
+            <div class="quick-links">
+              <a href="https://www.voteinfo.net/Home/Elections" target="_blank">Upcoming elections</a>
+              <a href="https://www.voteinfo.net/Home/VoterRegistration" target="_blank">Register / update</a>
+              <a href="https://www.voteinfo.net/Home/Maps-and-Districts" target="_blank">Districts</a>
+            </div>
+          </div>
+          <div class="county-card">
+            <h4>🔥 Races to Watch</h4>
+            <div class="race-detail">
+              <div class="race-name">Sheriff — Open seat (Bianco running for Governor)</div>
+              <div class="race-meta">Bianco's gubernatorial run leaves a high-profile open sheriff race; multiple deputies and former chiefs expected to file.</div>
+            </div>
+            <div class="race-detail">
+              <div class="race-name">CA-41 — Open congressional seat (Calvert moved to CA-40)</div>
+              <div class="race-meta">Prop 50 redrew this Riverside-anchored district to lean Democratic. Multiple Dems competing.</div>
+            </div>
+            <div class="race-detail">
+              <div class="race-name">SD-32 (Anza-Borrego / Inland Empire) — competitive</div>
+              <div class="race-meta">Open Dem field running against Sen. Kelly Seyarto (R) in a slowly-trending-Dem inland seat.</div>
+            </div>
+          </div>
+          <div class="county-card">
+            <h4>🇺🇸 Federal Districts Overlapping Riverside</h4>
+            <div class="race-detail">
+              <div class="race-name">CA-25 (Ruiz, D, Coachella) · CA-41 (Open, Lean D) · CA-39 (Levin, D)</div>
+              <div class="race-meta">Watch CA-41 closely — the highest-profile newly-competitive seat in California.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SANTA CLARA -->
+      <div class="county-detail" id="county-santa-clara">
+        <div class="county-hero">
+          <h3>Santa Clara County (San Jose)</h3>
+          <div class="pop">Population: ~1.9M · Most populous Bay Area county · Heart of Silicon Valley · 5-member Board of Supervisors</div>
+          <a class="soe-link" href="https://www.sccvote.org/" rel="noopener" target="_blank">Visit sccvote.org →</a>
+        </div>
+        <div class="county-grid">
+          <div class="county-card">
+            <h4>🏛 2026 Ballot Offices <span class="meta-pill up">On the Ballot</span></h4>
+            <ul>
+              <li><b>Board of Supervisors</b> — Districts 1 &amp; 4 (even districts in 2028)</li>
+              <li><b>Sheriff</b></li>
+              <li><b>Assessor</b></li>
+              <li><b>District Attorney</b></li>
+              <li><b>Superior Court Judges</b></li>
+              <li><b>San Jose City Council &amp; School boards</b></li>
+            </ul>
+          </div>
+          <div class="county-card">
+            <h4>📅 Key Dates</h4>
+            <p><b>Primary:</b> Tue, June 2, 2026</p>
+            <p><b>General:</b> Tue, Nov 3, 2026</p>
+          </div>
+          <div class="county-card">
+            <h4>📍 Registrar of Voters</h4>
+            <p><b>Shannon Bushey</b></p>
+            <p>1555 Berger Dr., Bldg 2, San Jose, CA 95112</p>
+            <p>Phone: (408) 299-VOTE (8683)</p>
+            <div class="quick-links">
+              <a href="https://www.sccvote.org/elections" target="_blank">Upcoming elections</a>
+              <a href="https://www.sccvote.org/voting" target="_blank">Voting info</a>
+              <a href="https://www.sccvote.org/candidates" target="_blank">Candidates</a>
+            </div>
+          </div>
+          <div class="county-card">
+            <h4>🔥 Races to Watch</h4>
+            <div class="race-detail">
+              <div class="race-name">Sheriff — Open after Bob Jonsen era</div>
+              <div class="race-meta">Watch for reform-vs-traditional split that drove the 2022 election cycle.</div>
+            </div>
+            <div class="race-detail">
+              <div class="race-name">SD-10 (South Bay) — Open Dem field</div>
+              <div class="race-meta">Sen. Aisha Wahab is leaving to run for Congress; five major Dems competing.</div>
+            </div>
+            <div class="race-detail">
+              <div class="race-name">San Jose Council seats</div>
+              <div class="race-meta">Mayor Matt Mahan is running for Governor; council races could shape the next mayoral race in 2028.</div>
+            </div>
+          </div>
+          <div class="county-card">
+            <h4>🇺🇸 Federal Districts Overlapping Santa Clara</h4>
+            <div class="race-detail">
+              <div class="race-name">CA-16 (Liccardo, D) · CA-17 (Khanna, D) · CA-18 (Lofgren, D) · CA-19 (Panetta, D)</div>
+              <div class="race-meta">All Safe D. Liccardo is the freshman to watch as a moderate Dem in his first re-election.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALAMEDA -->
+      <div class="county-detail" id="county-alameda">
+        <div class="county-hero">
+          <h3>Alameda County (Oakland)</h3>
+          <div class="pop">Population: ~1.6M · East Bay · 5-member Board of Supervisors · Recent home of high-profile recalls</div>
+          <a class="soe-link" href="https://www.acvote.org/" rel="noopener" target="_blank">Visit acvote.org →</a>
+        </div>
+        <div class="county-grid">
+          <div class="county-card">
+            <h4>🏛 2026 Ballot Offices <span class="meta-pill up">On the Ballot</span></h4>
+            <ul>
+              <li><b>Board of Supervisors</b> — Districts on rotating cycle</li>
+              <li><b>District Attorney</b> — successor to Pamela Price (recalled Nov 2024)</li>
+              <li><b>Sheriff</b></li>
+              <li><b>Superior Court Judges</b></li>
+              <li><b>Oakland Mayor &amp; City Council</b> — special-election cycle after Sheng Thao's recall</li>
+              <li><b>Berkeley, Hayward, Fremont local offices</b></li>
+            </ul>
+          </div>
+          <div class="county-card">
+            <h4>📅 Key Dates</h4>
+            <p><b>Primary:</b> Tue, June 2, 2026</p>
+            <p><b>General:</b> Tue, Nov 3, 2026</p>
+            <p style="font-size:12px; color:var(--muted);">Several special-election questions may appear on the June ballot.</p>
+          </div>
+          <div class="county-card">
+            <h4>📍 Registrar of Voters</h4>
+            <p><b>Tim Dupuis</b></p>
+            <p>1225 Fallon St., Rm G-1, Oakland, CA 94612</p>
+            <p>Phone: (510) 272-6973</p>
+            <div class="quick-links">
+              <a href="https://www.acvote.org/elections-upcoming" target="_blank">Upcoming elections</a>
+              <a href="https://www.acvote.org/voters" target="_blank">Voter info</a>
+              <a href="https://www.acvote.org/candidates" target="_blank">Candidates</a>
+            </div>
+          </div>
+          <div class="county-card">
+            <h4>🔥 Races to Watch</h4>
+            <div class="race-detail">
+              <div class="race-name">District Attorney — successor to recalled Pamela Price</div>
+              <div class="race-meta">After voters recalled progressive DA Pamela Price in Nov 2024, an appointee has been holding the seat. 2026 sees a full election; will be a referendum on prosecutorial reform.</div>
+            </div>
+            <div class="race-detail">
+              <div class="race-name">Oakland Mayor — Post-recall special-election cycle</div>
+              <div class="race-meta">Mayor Sheng Thao was recalled in Nov 2024. The 2026 cycle continues the rebuilding of Oakland city government.</div>
+            </div>
+            <div class="race-detail">
+              <div class="race-name">CA-12 (Simon, D) — first re-election</div>
+              <div class="race-meta">Freshman who succeeded Barbara Lee in 2024; Safe D but a watched freshman race.</div>
+            </div>
+          </div>
+          <div class="county-card">
+            <h4>🇺🇸 Federal Districts Overlapping Alameda</h4>
+            <div class="race-detail">
+              <div class="race-name">CA-10 (DeSaulnier) · CA-12 (Simon) · CA-14/15 (Swalwell seat vacant) · CA-17 (Khanna)</div>
+              <div class="race-meta">Special-election timing for the vacant Swalwell seat is still TBD.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTRA COSTA -->
+      <div class="county-detail" id="county-contra-costa">
+        <div class="county-hero">
+          <h3>Contra Costa County (Martinez)</h3>
+          <div class="pop">Population: ~1.16M · Inner East Bay · 5-member Board of Supervisors</div>
+          <a class="soe-link" href="https://www.contracostavote.gov/" rel="noopener" target="_blank">Visit contracostavote.gov →</a>
+        </div>
+        <div class="county-grid">
+          <div class="county-card">
+            <h4>🏛 2026 Ballot Offices <span class="meta-pill up">On the Ballot</span></h4>
+            <ul>
+              <li><b>Board of Supervisors</b> — districts on rotating cycle</li>
+              <li><b>Sheriff-Coroner</b></li>
+              <li><b>District Attorney</b></li>
+              <li><b>Assessor</b></li>
+              <li><b>Superior Court Judges</b></li>
+              <li><b>Local school district &amp; city races</b></li>
+            </ul>
+          </div>
+          <div class="county-card">
+            <h4>📅 Key Dates</h4>
+            <p><b>Primary:</b> Tue, June 2, 2026</p>
+            <p><b>General:</b> Tue, Nov 3, 2026</p>
+          </div>
+          <div class="county-card">
+            <h4>📍 County Clerk-Recorder &amp; Elections</h4>
+            <p><b>Kristin B. Connelly</b></p>
+            <p>555 Escobar St., Martinez, CA 94553</p>
+            <p>Phone: (925) 335-7800</p>
+            <div class="quick-links">
+              <a href="https://www.contracostavote.gov/elections/upcoming/" target="_blank">Upcoming elections</a>
+              <a href="https://www.contracostavote.gov/voting/" target="_blank">Voting</a>
+              <a href="https://www.contracostavote.gov/candidates/" target="_blank">Candidates</a>
+            </div>
+          </div>
+          <div class="county-card">
+            <h4>🔥 Races to Watch</h4>
+            <div class="race-detail">
+              <div class="race-name">DA Diana Becton seeking re-election (or successor)</div>
+              <div class="race-meta">Becton is one of the prominent progressive-leaning DAs; rematch dynamics from prior cycles likely.</div>
+            </div>
+            <div class="race-detail">
+              <div class="race-name">Supervisor races — East County growth politics</div>
+              <div class="race-meta">Brentwood, Antioch, and Oakley growth issues frequently drive these contests.</div>
+            </div>
+          </div>
+          <div class="county-card">
+            <h4>🇺🇸 Federal Districts Overlapping Contra Costa</h4>
+            <div class="race-detail">
+              <div class="race-name">CA-8 (Garamendi) · CA-10 (DeSaulnier) · CA-14/15 (Swalwell seat vacant)</div>
+              <div class="race-meta">All Safe D. Special-election timing for the Swalwell seat is TBD.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SAN FRANCISCO -->
+      <div class="county-detail" id="county-san-francisco">
+        <div class="county-hero">
+          <h3>San Francisco County (San Francisco)</h3>
+          <div class="pop">Population: ~810K · Consolidated city-county · 11-member Board of Supervisors · Five seats up in 2026</div>
+          <a class="soe-link" href="https://sfelections.sfgov.org/" rel="noopener" target="_blank">Visit sfelections.sfgov.org →</a>
+        </div>
+        <div class="county-grid">
+          <div class="county-card">
+            <h4>🏛 2026 Ballot Offices <span class="meta-pill up">On the Ballot</span></h4>
+            <ul>
+              <li><b>Board of Supervisors — 5 of 11 seats</b></li>
+              <li><b>Special election (June 2):</b> Districts 2 &amp; 4 — to fill mayoral appointments</li>
+              <li><b>November regular election:</b> Districts 2, 4, 6, 8, 10 — full 4-year terms</li>
+              <li><b>BART Board, School Board, Community College Board</b></li>
+              <li><b>Superior Court Judges</b></li>
+            </ul>
+            <p style="font-size:12px; color:var(--muted); margin-top:8px;">Mayor Daniel Lurie was elected in Nov 2024; next on ballot 2028.</p>
+          </div>
+          <div class="county-card">
+            <h4>📅 Key Dates</h4>
+            <p><b>Special election:</b> Tue, June 2, 2026</p>
+            <p><b>Regular general:</b> Tue, Nov 3, 2026</p>
+            <p style="font-size:12px; color:var(--muted);">SF uses ranked-choice voting for most local offices.</p>
+          </div>
+          <div class="county-card">
+            <h4>📍 Department of Elections</h4>
+            <p><b>John Arntz</b></p>
+            <p>City Hall Rm 48, 1 Dr. Carlton B. Goodlett Pl, SF 94102</p>
+            <p>Phone: (415) 554-4375</p>
+            <div class="quick-links">
+              <a href="https://www.sf.gov/upcoming-elections" target="_blank">Upcoming elections</a>
+              <a href="https://www.sf.gov/candidates" target="_blank">Candidates</a>
+              <a href="https://sfelections.sfgov.org/" target="_blank">Elections home</a>
+            </div>
+          </div>
+          <div class="county-card">
+            <h4>🔥 Races to Watch</h4>
+            <div class="race-detail">
+              <div class="race-name">Supervisor District 2 special — Stephen Sherrill (incumbent appointee)</div>
+              <div class="race-meta">Lurie's appointee Sherrill faces Lori Brooke and Jeremy Kirshner. Marina/Pacific Heights/Cow Hollow.</div>
+            </div>
+            <div class="race-detail">
+              <div class="race-name">Supervisor District 4 special — Alan Wong (incumbent appointee)</div>
+              <div class="race-meta">Lurie's appointee Wong faces Albert Chow, Natalie Gee, Jeremy Greco, and David Lee. Sunset/Outer Richmond.</div>
+            </div>
+            <div class="race-detail">
+              <div class="race-name">Districts 6, 8, 10 — Regular November races</div>
+              <div class="race-meta">D6 (Tenderloin/SoMa), D8 (Castro/Noe Valley), D10 (Bayview/Visitacion Valley) all on the November ballot.</div>
+            </div>
+          </div>
+          <div class="county-card">
+            <h4>🇺🇸 Federal Districts</h4>
+            <div class="race-detail">
+              <div class="race-name">CA-11 — Nancy Pelosi (D)</div>
+              <div class="race-meta">Re-elected with 81% in 2024. Running again. Safe D.</div>
+            </div>
+            <div class="race-detail">
+              <div class="race-name">CA-15 — Kevin Mullin (D) covers parts of SF</div>
+              <div class="race-meta">Daly City / San Mateo coastal areas. Safe D.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SAN MATEO -->
+      <div class="county-detail" id="county-san-mateo">
+        <div class="county-hero">
+          <h3>San Mateo County (Redwood City)</h3>
+          <div class="pop">Population: ~730K · Peninsula · 5-member Board of Supervisors (recently expanded to 5)</div>
+          <a class="soe-link" href="https://www.smcacre.gov/elections" rel="noopener" target="_blank">Visit smcacre.gov →</a>
+        </div>
+        <div class="county-grid">
+          <div class="county-card">
+            <h4>🏛 2026 Ballot Offices <span class="meta-pill up">On the Ballot</span></h4>
+            <ul>
+              <li><b>Board of Supervisors</b> — districts on rotating cycle</li>
+              <li><b>Assessor-County Clerk-Recorder</b></li>
+              <li><b>Sheriff</b></li>
+              <li><b>District Attorney</b></li>
+              <li><b>Superior Court Judges</b></li>
+              <li><b>Local city councils &amp; school boards</b></li>
+            </ul>
+          </div>
+          <div class="county-card">
+            <h4>📅 Key Dates</h4>
+            <p><b>Primary:</b> Tue, June 2, 2026</p>
+            <p><b>General:</b> Tue, Nov 3, 2026</p>
+          </div>
+          <div class="county-card">
+            <h4>📍 Assessor-County Clerk-Recorder &amp; Chief Elections Officer</h4>
+            <p><b>Mark Church</b></p>
+            <p>40 Tower Rd., San Mateo, CA 94402</p>
+            <p>Phone: (650) 312-5222</p>
+            <div class="quick-links">
+              <a href="https://www.smcacre.gov/elections/upcoming-elections" target="_blank">Upcoming elections</a>
+              <a href="https://www.smcacre.gov/elections/voting-options" target="_blank">Voting options</a>
+              <a href="https://www.smcacre.gov/elections/candidate-services" target="_blank">Candidates</a>
+            </div>
+          </div>
+          <div class="county-card">
+            <h4>🔥 Races to Watch</h4>
+            <div class="race-detail">
+              <div class="race-name">DA — Steve Wagstaffe seeking re-election (or successor)</div>
+              <div class="race-meta">Long-serving DA in a county that has stayed centrist on criminal-justice policy.</div>
+            </div>
+            <div class="race-detail">
+              <div class="race-name">Sheriff race — post-Christina Corpus saga</div>
+              <div class="race-meta">San Mateo County's sheriff position has been the subject of major controversy; 2026 cycle sees the next chapter.</div>
+            </div>
+          </div>
+          <div class="county-card">
+            <h4>🇺🇸 Federal Districts</h4>
+            <div class="race-detail">
+              <div class="race-name">CA-14 / CA-15 — Mullin (D) covers most of San Mateo</div>
+              <div class="race-meta">Safe D Peninsula seat.</div>
+            </div>
+            <div class="race-detail">
+              <div class="race-name">CA-16 — Liccardo (D) covers southern San Mateo (Atherton, Menlo Park area)</div>
+              <div class="race-meta">Safe D.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SAN BERNARDINO -->
+      <div class="county-detail" id="county-san-bernardino">
+        <div class="county-hero">
+          <h3>San Bernardino County (San Bernardino)</h3>
+          <div class="pop">Population: ~2.2M · 5th most populous · Largest county by area in the lower 48 · 5-member Board of Supervisors</div>
+          <a class="soe-link" href="https://elections.sbcounty.gov/" rel="noopener" target="_blank">Visit elections.sbcounty.gov →</a>
+        </div>
+        <div class="county-grid">
+          <div class="county-card">
+            <h4>🏛 2026 Ballot Offices <span class="meta-pill up">On the Ballot</span></h4>
+            <ul>
+              <li><b>Board of Supervisors</b> — Districts 1, 3, 5 (even districts in 2028)</li>
+              <li><b>Sheriff</b> — Shannon Dicus (R, incumbent)</li>
+              <li><b>District Attorney</b></li>
+              <li><b>Assessor-Recorder-Clerk</b></li>
+              <li><b>Superintendent of Schools</b></li>
+              <li><b>Superior Court Judges</b></li>
+            </ul>
+          </div>
+          <div class="county-card">
+            <h4>📅 Key Dates</h4>
+            <p><b>Primary:</b> Tue, June 2, 2026</p>
+            <p><b>General:</b> Tue, Nov 3, 2026</p>
+          </div>
+          <div class="county-card">
+            <h4>📍 Registrar of Voters</h4>
+            <p><b>Stephenie Shea</b></p>
+            <p>777 E. Rialto Ave., San Bernardino, CA 92415</p>
+            <p>Phone: (909) 387-8300</p>
+            <div class="quick-links">
+              <a href="https://elections.sbcounty.gov/elections/" target="_blank">Upcoming elections</a>
+              <a href="https://elections.sbcounty.gov/voters/" target="_blank">Voter info</a>
+              <a href="https://elections.sbcounty.gov/candidates/" target="_blank">Candidates</a>
+            </div>
+          </div>
+          <div class="county-card">
+            <h4>🔥 Races to Watch</h4>
+            <div class="race-detail">
+              <div class="race-name">Sheriff Dicus (R) seeking re-election</div>
+              <div class="race-meta">Dicus has emphasized ICE cooperation and pushed back against sanctuary policy — a flashpoint with state Democratic leadership.</div>
+            </div>
+            <div class="race-detail">
+              <div class="race-name">Supervisor races — Districts 1, 3, 5</div>
+              <div class="race-meta">Board of Supervisors is officially nonpartisan but elections often divide on partisan lines in trending-Republican High Desert vs. urban San Bernardino.</div>
+            </div>
+            <div class="race-detail">
+              <div class="race-name">AD-47 (High Desert)</div>
+              <div class="race-meta">Identified by both parties as a potentially competitive Assembly seat.</div>
+            </div>
+          </div>
+          <div class="county-card">
+            <h4>🇺🇸 Federal Districts Overlapping San Bernardino</h4>
+            <div class="race-detail">
+              <div class="race-name">CA-23 (Obernolte, R) · CA-25 (Ruiz, D) · CA-31 (Cisneros, D) · CA-35 (Torres, D)</div>
+              <div class="race-meta">Mostly Safe-rated under Prop 50. CA-23 anchors the High Desert.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
   <!-- PROPS -->
   <section id="props" class="panel">
     <h2 class="section">Statewide Ballot Measures</h2>
@@ -1776,6 +3203,35 @@
   <section id="vote" class="panel">
     <h2 class="section">How to Vote</h2>
     <p class="lede">California makes it easy. Every active registered voter automatically receives a vote-by-mail ballot, with multiple ways to return it.</p>
+
+    <div class="reps-widget" id="repsWidget">
+      <h3>🔍 Find Your Representatives &amp; What's on Your Ballot</h3>
+      <p class="reps-sub">Enter your address or ZIP code below, then click any button to look up your federal, state, and local representatives — plus your polling place. We open the lookup on the most accurate official source for each level.</p>
+      <div class="reps-form">
+        <input type="text" id="repsAddress" placeholder="123 Main St, Los Angeles, CA 90012   (or just ZIP code)" autocomplete="street-address" />
+      </div>
+      <div class="reps-buttons">
+        <button type="button" data-rep-target="ca-voter">
+          <span class="b-label">CA Secretary of State</span>
+          Check my registration &amp; polling place
+        </button>
+        <button type="button" data-rep-target="congress">
+          <span class="b-label">Congress.gov</span>
+          Find my U.S. House Representative
+        </button>
+        <button type="button" data-rep-target="open-states">
+          <span class="b-label">Open States</span>
+          Find my state legislators &amp; their bills
+        </button>
+        <button type="button" data-rep-target="calmatters">
+          <span class="b-label">CalMatters Voter Guide</span>
+          See full 2026 ballot rundown
+        </button>
+      </div>
+      <div class="reps-note">
+        <b>Privacy note:</b> Your address never touches this page's server (we don't have one). It only gets sent to the official lookup site you click. The single most useful tool is <b>CA Secretary of State</b> — it shows your registration status, every district you're in, and your polling place.
+      </div>
+    </div>
 
     <div class="vote-grid">
       <div class="vote-card">
@@ -2690,6 +4146,206 @@
       const isOpen = theme.classList.toggle('open');
       head.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     });
+  });
+
+  // ====== County selector (Local Elections tab) ======
+  const countySelect = document.getElementById('countySelect');
+  const countyPlaceholder = document.getElementById('countyPlaceholder');
+  const countyDetails = document.querySelectorAll('.county-detail');
+  if (countySelect) {
+    countySelect.addEventListener('change', () => {
+      const val = countySelect.value;
+      countyDetails.forEach(d => d.classList.remove('active'));
+      if (!val) {
+        if (countyPlaceholder) countyPlaceholder.style.display = '';
+        return;
+      }
+      if (countyPlaceholder) countyPlaceholder.style.display = 'none';
+      const target = document.getElementById('county-' + val);
+      if (target) target.classList.add('active');
+    });
+  }
+
+  // ====== OpenStates API integration (State Legislature tab) ======
+  // Free tier requires a key from open.pluralpolicy.com/accounts/profile/
+  // Key stored in localStorage. Never sent anywhere except v3.openstates.org.
+  const OS_STORAGE_KEY = 'openstates_api_key_ca';
+
+  function osGetKey() {
+    try { return localStorage.getItem(OS_STORAGE_KEY) || ''; } catch (e) { return ''; }
+  }
+  function osSetKey(key) {
+    try {
+      if (key) localStorage.setItem(OS_STORAGE_KEY, key);
+      else localStorage.removeItem(OS_STORAGE_KEY);
+    } catch (e) { /* localStorage may be blocked */ }
+  }
+  function osRefreshUI() {
+    const key = osGetKey();
+    const statusEl = document.getElementById('osStatus');
+    const searchEl = document.getElementById('osSearch');
+    const toggleBtn = document.getElementById('osToggle');
+    if (!statusEl) return;
+    if (key) {
+      statusEl.textContent = 'Connected to OpenStates — live legislator lookup enabled.';
+      statusEl.classList.add('connected');
+      searchEl.classList.add('enabled');
+      toggleBtn.textContent = '🔑 Manage API key';
+    } else {
+      statusEl.textContent = 'No API key set — using the curated cards below. Connect OpenStates to enable live name-based search of all 120 current CA legislators.';
+      statusEl.classList.remove('connected');
+      searchEl.classList.remove('enabled');
+      toggleBtn.textContent = '🔑 Connect OpenStates';
+    }
+  }
+
+  document.getElementById('osToggle')?.addEventListener('click', () => {
+    document.getElementById('osKeyForm').classList.toggle('open');
+    document.getElementById('osKeyInput').value = osGetKey();
+  });
+  document.getElementById('osCancel')?.addEventListener('click', () => {
+    document.getElementById('osKeyForm').classList.remove('open');
+  });
+  document.getElementById('osSave')?.addEventListener('click', () => {
+    const v = document.getElementById('osKeyInput').value.trim();
+    if (!v) { alert('Please paste a key first.'); return; }
+    osSetKey(v);
+    document.getElementById('osKeyForm').classList.remove('open');
+    osRefreshUI();
+  });
+  document.getElementById('osClear')?.addEventListener('click', () => {
+    if (confirm('Remove the saved OpenStates key from this browser?')) {
+      osSetKey('');
+      document.getElementById('osKeyInput').value = '';
+      document.getElementById('osKeyForm').classList.remove('open');
+      osRefreshUI();
+    }
+  });
+
+  async function osSearchCALegislators(query) {
+    const key = osGetKey();
+    if (!key) throw new Error('No API key set.');
+    const url = 'https://v3.openstates.org/people'
+      + '?jurisdiction=ca'
+      + '&name=' + encodeURIComponent(query)
+      + '&per_page=20'
+      + '&include=offices';
+    const res = await fetch(url, { headers: { 'X-API-KEY': key } });
+    if (res.status === 401 || res.status === 403) {
+      throw new Error('Key was rejected by OpenStates (401/403). Double-check that the key is active.');
+    }
+    if (res.status === 429) {
+      throw new Error('Rate limited by OpenStates (free tier ~500/day). Try again later.');
+    }
+    if (!res.ok) {
+      throw new Error('OpenStates returned ' + res.status + '. Try again or check status.');
+    }
+    return res.json();
+  }
+  function osRenderResults(data) {
+    const container = document.getElementById('osResults');
+    if (!container) return;
+    if (!data || !data.results || data.results.length === 0) {
+      container.innerHTML = '<div class="os-error">No legislators matched your search. Try a last name only, or a partial spelling.</div>';
+      return;
+    }
+    container.innerHTML = data.results.map(p => {
+      const party = (p.party || '').toLowerCase();
+      const partyClass = party.includes('dem') ? 'dem' : party.includes('rep') ? 'rep' : 'other';
+      const role = p.current_role ? `${p.current_role.title || ''} — District ${p.current_role.district || '?'} (${p.current_role.org_classification || ''})` : '';
+      const offices = (p.offices || []).filter(o => o.address || o.voice || o.email).map(o =>
+        `<div><b>${o.classification || 'Office'}:</b> ${o.address || ''}${o.voice ? ' · ☎ ' + o.voice : ''}${o.email ? ' · ✉ <a href="mailto:' + o.email + '">' + o.email + '</a>' : ''}</div>`
+      ).join('');
+      const emailLine = p.email && !(p.offices || []).some(o => o.email === p.email)
+        ? `<div><b>Email:</b> <a href="mailto:${p.email}">${p.email}</a></div>` : '';
+      const link = p.openstates_url ? `<div style="margin-top:6px;"><a href="${p.openstates_url}" target="_blank">Full profile on OpenStates →</a></div>` : '';
+      return `
+        <div class="os-result">
+          <h4>${p.name || 'Unknown'}</h4>
+          <div class="os-meta">${role}</div>
+          <span class="os-party ${partyClass}">${p.party || '—'}</span>
+          <div class="os-contact">${emailLine}${offices}</div>
+          ${link}
+        </div>`;
+    }).join('');
+  }
+  async function osDoSearch() {
+    const input = document.getElementById('osSearchInput');
+    const container = document.getElementById('osResults');
+    const query = (input.value || '').trim();
+    if (!query) { container.innerHTML = ''; return; }
+    container.innerHTML = '<div class="os-loading">Searching OpenStates…</div>';
+    try {
+      const data = await osSearchCALegislators(query);
+      osRenderResults(data);
+    } catch (e) {
+      container.innerHTML = '<div class="os-error">' + e.message + '</div>';
+    }
+  }
+  document.getElementById('osSearchBtn')?.addEventListener('click', osDoSearch);
+  document.getElementById('osSearchInput')?.addEventListener('keydown', e => {
+    if (e.key === 'Enter') osDoSearch();
+  });
+  osRefreshUI();
+
+  // ====== Find Your Representatives — launcher widget ======
+  document.querySelectorAll('.reps-buttons button[data-rep-target]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const input = document.getElementById('repsAddress');
+      const raw = (input?.value || '').trim();
+      const target = btn.getAttribute('data-rep-target');
+      let url;
+      switch (target) {
+        case 'ca-voter':
+          url = 'https://voterstatus.sos.ca.gov/';
+          break;
+        case 'congress':
+          if (/^\d{5}$/.test(raw)) {
+            url = 'https://www.house.gov/representatives/find-your-representative?ZIP=' + raw;
+          } else if (raw) {
+            const zipMatch = raw.match(/\b\d{5}\b/);
+            url = zipMatch
+              ? 'https://www.house.gov/representatives/find-your-representative?ZIP=' + zipMatch[0]
+              : 'https://www.house.gov/representatives/find-your-representative';
+          } else {
+            url = 'https://www.house.gov/representatives/find-your-representative';
+          }
+          break;
+        case 'open-states':
+          url = raw
+            ? 'https://openstates.org/find_your_legislator/?address=' + encodeURIComponent(raw)
+            : 'https://openstates.org/find_your_legislator/';
+          break;
+        case 'calmatters':
+          url = 'https://calmatters.org/california-voter-guide-2026/';
+          break;
+        default:
+          return;
+      }
+      window.open(url, '_blank', 'noopener');
+    });
+  });
+
+  // ====== Glossary tooltips — tap to toggle on touch devices ======
+  document.querySelectorAll('.gloss').forEach(g => {
+    if (!g.hasAttribute('tabindex')) g.setAttribute('tabindex', '0');
+    g.addEventListener('click', e => {
+      e.stopPropagation();
+      const wasOpen = g.classList.contains('open');
+      document.querySelectorAll('.gloss.open').forEach(o => o.classList.remove('open'));
+      if (!wasOpen) g.classList.add('open');
+    });
+    g.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        g.click();
+      } else if (e.key === 'Escape') {
+        g.classList.remove('open');
+      }
+    });
+  });
+  document.addEventListener('click', () => {
+    document.querySelectorAll('.gloss.open').forEach(o => o.classList.remove('open'));
   });
 </script>
 
